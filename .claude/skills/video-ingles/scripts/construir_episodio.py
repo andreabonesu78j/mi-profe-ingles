@@ -53,6 +53,9 @@ def leer_planos(md: Path) -> dict:
             planos["test"][k] = pid
             if "Tu turno" in momento:
                 planos["turno"] = pid
+        mn = re.search(r"Narración (\d+)", momento)
+        if mn:
+            planos.setdefault("narr", {})[int(mn.group(1))] = pid
         for n in re.findall(r"(\d+) ·", momento):
             planos["frase"][int(n)] = pid
     return planos
@@ -132,7 +135,10 @@ def main() -> None:
                                     "en": fr["en"], "es": fr["es"], "camara": camara(kt)})
             continue
         fila = b["lineas"][0]
-        if k == narraciones[0]:
+        idx_narr = narraciones.index(k) + 1 if k in narraciones else None
+        if idx_narr and idx_narr in planos.get("narr", {}):
+            pid = planos["narr"][idx_narr]
+        elif k == narraciones[0]:
             pid = planos.get("gancho")
         elif len(narraciones) > 1 and k == narraciones[1]:
             pid = planos.get("presentacion")

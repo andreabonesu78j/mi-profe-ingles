@@ -47,12 +47,13 @@ const C = {
 const FUENTE = "'DejaVu Sans', 'Segoe UI', sans-serif";
 
 const segs = (e: Escena) => e.dur + e.pausa + (e.espera ?? 0);
+const COLA = 45; // fotogramas extra al final para el botón de suscripción
 
 export const calcularLeccion: CalculateMetadataFunction<LeccionProps> = async ({ props }) => {
   const res = await fetch(staticFile(`${props.episodio}/episodio.json`));
   const datos: Datos = await res.json();
   const frames = datos.escenas.reduce((t, e) => t + Math.round(segs(e) * datos.fps), 0);
-  return { durationInFrames: frames + 45, fps: datos.fps, props: { ...props, datos } };
+  return { durationInFrames: frames + COLA, fps: datos.fps, props: { ...props, datos } };
 };
 
 /** Tramos visuales: escenas seguidas con el mismo plano comparten imagen y movimiento de cámara. */
@@ -69,11 +70,14 @@ const tramos = (escenas: Escena[], fps: number) => {
     }
     t += f;
   });
+  if (out.length) out[out.length - 1].frames += COLA;
   return out;
 };
 
 const Fondo: React.FC<{ e: Escena; frames: number }> = ({ e, frames }) => {
   const frame = useCurrentFrame();
+  const { width, height } = useVideoConfig();
+  const vertical = height > width;
   const p = interpolate(frame, [0, frames], [0, 1], { extrapolateRight: "clamp", easing: Easing.inOut(Easing.sin) });
   const [s0, x0, y0] = e.camara.desde;
   const [s1, x1, y1] = e.camara.hasta;
@@ -103,7 +107,11 @@ const Fondo: React.FC<{ e: Escena; frames: number }> = ({ e, frames }) => {
       <AbsoluteFill style={{ transform: `scale(${s})`, transformOrigin: `${ox}% ${oy}%` }}>
         <Img
           src={staticFile(`personajes/${quien}.png`)}
-          style={{ position: "absolute", height: 900, bottom: -40, left: 1150 - (quien === "maya" ? 60 : 0) }}
+          style={
+            vertical
+              ? { position: "absolute", height: 1150, bottom: -40, left: "50%", transform: "translateX(-50%)" }
+              : { position: "absolute", height: 900, bottom: -40, left: 1150 - (quien === "maya" ? 60 : 0) }
+          }
         />
       </AbsoluteFill>
       <div style={{ position: "absolute", left: 40, bottom: 30, fontFamily: FUENTE, fontSize: 26, color: "#0006" }}>
@@ -122,7 +130,8 @@ const Insignia: React.FC<{ n: number; total: number; color: string }> = ({ n, to
 
 const Cabecera: React.FC<{ e: Escena }> = ({ e }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, width, height } = useVideoConfig();
+  const vertical = height > width;
   const entra = spring({ frame, fps, config: { damping: 18 } });
   const etiqueta = e.paso === "lenta" ? "🐢 Despacio" : e.paso === "traduccion" ? "🇪🇸 Significa" : "🔁 ¡Repite!";
   const color = e.habla === "mia" ? C.rosa : e.habla === "maya" ? C.morado : C.azul;
@@ -130,10 +139,11 @@ const Cabecera: React.FC<{ e: Escena }> = ({ e }) => {
     <div
       style={{
         position: "absolute",
-        top: 40,
-        left: 60,
-        right: 60,
+        top: vertical ? 170 : 40,
+        left: vertical ? 40 : 60,
+        right: vertical ? 40 : 60,
         display: "flex",
+        flexWrap: vertical ? "wrap" : "nowrap",
         gap: 24,
         alignItems: "center",
         transform: `translateY(${(1 - entra) * -160}px)`,
@@ -141,7 +151,16 @@ const Cabecera: React.FC<{ e: Escena }> = ({ e }) => {
       }}
     >
       <Insignia n={e.n ?? 0} total={e.total ?? 0} color={color} />
-      <div style={{ background: "#FFFFFFF2", borderRadius: 28, padding: "18px 32px", boxShadow: "0 10px 30px #0003", flex: 1 }}>
+      <div
+        style={{
+          background: "#FFFFFFF2",
+          borderRadius: 28,
+          padding: "18px 32px",
+          boxShadow: "0 10px 30px #0003",
+          flex: vertical ? "1 1 100%" : 1,
+          order: vertical ? 3 : 0,
+        }}
+      >
         <div style={{ fontSize: 62, fontWeight: 800, color: C.tinta, lineHeight: 1.1 }}>{e.en}</div>
         <div style={{ fontSize: 40, color: C.morado, marginTop: 6 }}>{e.es}</div>
       </div>
@@ -154,10 +173,12 @@ const Cabecera: React.FC<{ e: Escena }> = ({ e }) => {
 
 const BarraPausa: React.FC<{ desde: number; frames: number; color: string; texto: string }> = ({ desde, frames, color, texto }) => {
   const frame = useCurrentFrame();
+  const { width } = useVideoConfig();
+  const margen = width > 1500 ? 460 : 80;
   const p = interpolate(frame, [desde, desde + frames], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   if (frame < desde) return null;
   return (
-    <div style={{ position: "absolute", bottom: 60, left: 460, right: 460, fontFamily: FUENTE, textAlign: "center" }}>
+    <div style={{ position: "absolute", bottom: 60, left: margen, right: margen, fontFamily: FUENTE, textAlign: "center" }}>
       <div style={{ fontSize: 44, fontWeight: 800, color: "white", textShadow: "0 3px 10px #000a", marginBottom: 12 }}>{texto}</div>
       <div style={{ height: 18, background: "#FFFFFF66", borderRadius: 9 }}>
         <div style={{ width: `${p * 100}%`, height: "100%", background: color, borderRadius: 9 }} />
@@ -168,7 +189,7 @@ const BarraPausa: React.FC<{ desde: number; frames: number; color: string; texto
 
 const Test: React.FC<{ e: Escena }> = ({ e }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, width } = useVideoConfig();
   const espera = Math.round((e.espera ?? 3) * fps);
   const revelado = frame >= espera;
   const entra = spring({ frame, fps, config: { damping: 15 } });
@@ -180,7 +201,8 @@ const Test: React.FC<{ e: Escena }> = ({ e }) => {
           background: "#FFFFFFF5",
           borderRadius: 40,
           padding: "40px 70px",
-          width: 1300,
+          width: Math.min(1300, width - 80),
+          boxSizing: "border-box",
           textAlign: "center",
           boxShadow: "0 20px 60px #0004",
           transform: `scale(${0.85 + 0.15 * entra})`,
@@ -200,17 +222,18 @@ const Test: React.FC<{ e: Escena }> = ({ e }) => {
 
 const Titulo: React.FC<{ texto: string }> = ({ texto }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, width, height } = useVideoConfig();
   const entra = spring({ frame, fps, config: { damping: 14 } });
   const sale = interpolate(frame, [75, 90], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
-    <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "center", paddingTop: 70, opacity: sale }}>
+    <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "center", paddingTop: height > width ? 200 : 70, opacity: sale }}>
       <div
         style={{
           fontFamily: FUENTE,
           background: C.morado,
           color: "white",
-          fontSize: 64,
+          fontSize: height > width ? 56 : 64,
+          maxWidth: width - 100,
           fontWeight: 800,
           textAlign: "center",
           padding: "20px 48px",
@@ -221,6 +244,31 @@ const Titulo: React.FC<{ texto: string }> = ({ texto }) => {
       >
         <div style={{ fontSize: 30, opacity: 0.8, fontWeight: 600 }}>{texto.split(" — ")[0]}</div>
         <div>{(texto.split(" — ")[1] ?? texto).replace(/ \(.*\)$/, "")}</div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+const Suscribete: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const entra = spring({ frame, fps, config: { damping: 12 } });
+  return (
+    <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 140 }}>
+      <div
+        style={{
+          fontFamily: FUENTE,
+          background: "#E62117",
+          color: "white",
+          fontSize: 58,
+          fontWeight: 800,
+          padding: "18px 44px",
+          borderRadius: 40,
+          transform: `scale(${entra})`,
+          boxShadow: "0 12px 40px #0006",
+        }}
+      >
+        🔔 Suscríbete
       </div>
     </AbsoluteFill>
   );
@@ -240,7 +288,7 @@ export const Leccion: React.FC<LeccionProps> = ({ datos }) => {
         </Sequence>
       ))}
       {datos.escenas.map((e, i) => {
-        const frames = Math.round(segs(e) * fps);
+        const frames = Math.round(segs(e) * fps) + (i === datos.escenas.length - 1 ? COLA : 0);
         const desde = t;
         t += frames;
         const espera = Math.round((e.espera ?? 0) * fps);
@@ -270,6 +318,7 @@ export const Leccion: React.FC<LeccionProps> = ({ datos }) => {
             <Sequence from={espera} layout="none">
               <Audio src={staticFile(e.audio)} />
             </Sequence>
+            {i === datos.escenas.length - 1 ? <Suscribete /> : null}
           </Sequence>
         );
       })}
