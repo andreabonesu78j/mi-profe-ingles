@@ -1,9 +1,10 @@
 {
-  "maya":      {"motor": "elevenlabs", "voice_id": "XrExE9yKIg1WjnnlVkGX", "nota": "Miss Maya (Matilda, elegida) — explica en español y modela inglés"},
-  "leo":       {"motor": "elevenlabs", "voice_id": "TX3LPaxmHKxFdv7VOQHJ", "nota": "Leo (Liam, elegida)"},
-  "leo_lenta": {"motor": "elevenlabs", "voice_id": "TX3LPaxmHKxFdv7VOQHJ", "velocidad": 0.8, "nota": "Leo despacio, para repetir"},
-  "mia":       {"motor": "elevenlabs", "voice_id": "cgSgspJ2msm6clMCkdW9", "nota": "Mia (Jessica, elegida)"},
-  "mia_lenta": {"motor": "elevenlabs", "voice_id": "cgSgspJ2msm6clMCkdW9", "velocidad": 0.8, "nota": "Mia despacio, para repetir"},
-  "staff":     {"motor": "elevenlabs", "voice_id": "JBFqnCBsd6RMkjVDRZzb", "nota": "Cajera/banco/chofer, solo voz (provisional: George)"},
-  "piper_maya": {"motor": "piper", "modelo": "es_MX-claude-high", "nota": "Respaldo gratis"}
+  "maya":      {"motor": "kokoro", "voz": "ef_dora",    "idioma": "es",    "velocidad": 1.0,  "nota": "Miss Maya, explica en español (Kokoro, gratis)"},
+  "leo":       {"motor": "kokoro", "voz": "am_michael", "idioma": "en-us", "velocidad": 1.0,  "nota": "Leo, inglés EE. UU."},
+  "leo_lenta": {"motor": "kokoro", "voz": "am_michael", "idioma": "en-us", "velocidad": 0.75, "nota": "Leo despacio, para repetir"},
+  "mia":       {"motor": "kokoro", "voz": "af_heart",   "idioma": "en-us", "velocidad": 1.0,  "nota": "Mia, inglés EE. UU."},
+  "mia_lenta": {"motor": "kokoro", "voz": "af_heart",   "idioma": "en-us", "velocidad": 0.75, "nota": "Mia despacio"},
+  "staff":     {"motor": "kokoro", "voz": "am_eric",    "idioma": "en-us", "velocidad": 1.0,  "nota": "Cajera/banco/chofer, solo voz"},
+  "staff_lenta": {"motor": "kokoro", "voz": "am_eric",  "idioma": "en-us", "velocidad": 0.75, "nota": "Personal despacio"},
+  "maya_elevenlabs": {"motor": "elevenlabs", "voice_id": "XrExE9yKIg1WjnnlVkGX", "nota": "Antigua voz de pago (no usar)"}
 }

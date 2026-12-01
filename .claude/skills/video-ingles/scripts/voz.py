@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Genera los MP3 de un episodio con ElevenLabs (motor "elevenlabs") o Piper (motor "piper", gratis).
+"""Genera los MP3 de un episodio con Kokoro (motor "kokoro", gratis y sin conexión, el principal),
+Piper (motor "piper", gratis) o ElevenLabs (motor "elevenlabs", de pago, ya no se usa).
 
 Uso:
     python3 voz.py contenido/<ep>/lineas.tsv
@@ -23,6 +24,28 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[4]
 MODELOS = RAIZ / ".cache" / "piper"
+
+
+_KOKORO = None
+
+
+def kokoro(cfg: dict, texto: str, destino: Path) -> None:
+    global _KOKORO
+    import numpy as np
+    import soundfile as sf
+    from kokoro_onnx import Kokoro
+    if _KOKORO is None:
+        d = RAIZ / ".cache" / "kokoro"
+        if not (d / "kokoro-v1.0.onnx").exists():
+            sys.exit(f"Faltan los modelos de Kokoro en {d}: ejecuta scripts/preparar.sh")
+        _KOKORO = Kokoro(str(d / "kokoro-v1.0.onnx"), str(d / "voices-v1.0.bin"))
+    audio, sr = _KOKORO.create(texto, voice=cfg["voz"], speed=float(cfg.get("velocidad", 1.0)),
+                               lang=cfg.get("idioma", "es"))
+    audio = np.concatenate([np.zeros(int(0.05 * sr), dtype=audio.dtype), audio])
+    with tempfile.NamedTemporaryFile(suffix=".wav") as wav:
+        sf.write(wav.name, audio, sr)
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", wav.name, "-c:a", "libmp3lame", "-q:a", "3",
+                        str(destino)], check=True)
 
 
 def elevenlabs(cfg: dict, texto: str, destino: Path) -> None:
@@ -49,11 +72,15 @@ def main() -> None:
     for n, linea in enumerate(tsv.read_text(encoding="utf-8").splitlines(), 1):
         if not linea.strip() or linea.startswith("#"):
             continue
-        archivo, voz, texto = linea.split("\t", 2)
+        archivo, voz, texto = linea.split("\t")[:3]
         destino = salida / archivo
         if destino.exists():
             continue
         cfg = voces[voz]
+        if cfg.get("motor") == "kokoro":
+            kokoro(cfg, texto, destino)
+            hechos += 1
+            continue
         if cfg.get("motor") == "elevenlabs":
             elevenlabs(cfg, texto, destino)
             hechos += 1

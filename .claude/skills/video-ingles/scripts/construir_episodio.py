@@ -77,8 +77,12 @@ def main() -> None:
             continue
         if not l.strip() or l.startswith("#"):
             continue
-        archivo, voz, texto = l.split("\t", 2)
-        filas.append({"archivo": archivo, "voz": voz, "texto": texto})
+        cols = l.split("\t")
+        archivo, voz, texto = cols[:3]
+        fila = {"archivo": archivo, "voz": voz, "texto": texto}
+        if len(cols) > 3 and cols[3].startswith("con="):
+            fila["con"] = [c for c in cols[3][4:].split(",") if c]
+        filas.append(fila)
 
     # agrupar en bloques: frase (lenta+es+normal) o línea suelta
     bloques, i, n_frase = [], 0, 0
@@ -155,11 +159,15 @@ def main() -> None:
             esc["en"] = fila["texto"]
         if fila.get("pausa"):
             esc["cuenta_atras"] = True
+        if fila.get("con"):
+            esc["presenta"] = fila["con"]
         escenas.append(esc)
 
     titulo = (ep / "guion.md").read_text(encoding="utf-8").splitlines()[0].lstrip("# ").split(" — Nivel")[0]
     datos = {"episodio": ep.name, "titulo": titulo, "fps": 30, "escenas": escenas,
              "personajes": "personajes", "sfx": "sfx"}
+    if (RAIZ / "estudio" / "public" / "sfx" / "musica.mp3").exists():
+        datos["musica"] = "sfx/musica.mp3"
     (pub / "episodio.json").write_text(json.dumps(datos, ensure_ascii=False, indent=1), encoding="utf-8")
     seg = sum(e["dur"] + e["pausa"] + e.get("espera", 0) for e in escenas)
     faltan = sorted({e["plano"] for e in escenas if e.get("plano") and not e.get("imagen")})

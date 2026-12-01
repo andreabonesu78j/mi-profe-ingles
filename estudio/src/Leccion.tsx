@@ -30,9 +30,10 @@ type Escena = {
   paso?: "lenta" | "traduccion" | "normal";
   test?: number;
   cuenta_atras?: boolean;
+  presenta?: string[];
   camara: Camara;
 };
-type Datos = { episodio: string; titulo: string; fps: number; escenas: Escena[] };
+type Datos = { episodio: string; titulo: string; fps: number; escenas: Escena[]; musica?: string };
 export type LeccionProps = { episodio: string; datos?: Datos };
 
 const C = {
@@ -117,6 +118,77 @@ const Fondo: React.FC<{ e: Escena; frames: number }> = ({ e, frames }) => {
       <div style={{ position: "absolute", left: 40, bottom: 30, fontFamily: FUENTE, fontSize: 26, color: "#0006" }}>
         {e.plano ?? "—"} · imagen provisional
       </div>
+    </AbsoluteFill>
+  );
+};
+
+const FICHAS: Record<string, { nombre: string; rol: string; color: string }> = {
+  maya: { nombre: "Miss Maya", rol: "Tu profesora", color: C.morado },
+  leo: { nombre: "Leo", rol: "Recién llegado · ¡eres tú!", color: C.azul },
+  mia: { nombre: "Mia", rol: "Su vecina · ya habla inglés", color: C.rosa },
+};
+
+const Etiqueta: React.FC<{ id: string; entra: number }> = ({ id, entra }) => {
+  const f = FICHAS[id];
+  if (!f) return null;
+  return (
+    <div
+      style={{
+        fontFamily: FUENTE,
+        background: f.color,
+        color: "white",
+        borderRadius: 26,
+        padding: "12px 30px",
+        textAlign: "center",
+        boxShadow: "0 10px 30px #0004",
+        transform: `scale(${entra})`,
+        whiteSpace: "nowrap",
+      }}
+    >
+      <div style={{ fontSize: 56, fontWeight: 800, lineHeight: 1.1 }}>{f.nombre}</div>
+      <div style={{ fontSize: 28, opacity: 0.9 }}>{f.rol}</div>
+    </div>
+  );
+};
+
+/** Miss Maya presenta a un personaje: ambos en pantalla con su nombre. */
+const Presentacion: React.FC<{ presenta: string[] }> = ({ presenta }) => {
+  const frame = useCurrentFrame();
+  const { fps, width, height } = useVideoConfig();
+  const vertical = height > width;
+  const invitados = presenta.filter((p) => p !== "maya");
+  const soloMaya = invitados.length === 0;
+  const entraMaya = spring({ frame, fps, config: { damping: 16 } });
+  const entraInv = spring({ frame: frame - 8, fps, config: { damping: 13 } });
+  const alto = vertical ? 1000 : 860;
+  const balanceo = Math.sin(frame / 18) * 4;
+  const persona = (id: string, x: number, entra: number, desdeDerecha: boolean, k: number) => (
+    <div
+      key={id}
+      style={{
+        position: "absolute",
+        left: x,
+        bottom: vertical ? 260 : 120,
+        transform: `translateX(-50%) translateX(${(1 - entra) * (desdeDerecha ? 600 : -600)}px) translateY(${k ? -balanceo : balanceo}px)`,
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+      }}
+    >
+      <Img src={staticFile(`personajes/${id}.png`)} style={{ height: alto }} />
+      <div style={{ marginTop: -60 }}>
+        <Etiqueta id={id} entra={entra} />
+      </div>
+    </div>
+  );
+  return (
+    <AbsoluteFill style={{ background: `radial-gradient(circle at 50% 35%, #FFFFFF 0%, ${C.crema} 45%, #E9DDF7 100%)` }}>
+      {soloMaya
+        ? persona("maya", width / 2, entraMaya, false, 0)
+        : [
+            persona("maya", width * (vertical ? 0.28 : 0.3), entraMaya, false, 0),
+            ...invitados.map((id, j) => persona(id, width * (vertical ? 0.72 : 0.68) + j * 260, entraInv, true, 1)),
+          ]}
     </AbsoluteFill>
   );
 };
@@ -281,6 +353,7 @@ export const Leccion: React.FC<LeccionProps> = ({ datos }) => {
   let t = 0;
   return (
     <AbsoluteFill style={{ background: C.crema }}>
+      {datos.musica ? <Audio src={staticFile(datos.musica)} volume={0.07} loop /> : null}
       {visual.map((v, i) => (
         <Sequence key={`v${i}`} from={v.desde} durationInFrames={v.frames} name={`Plano ${v.e.plano ?? "-"}`}>
           <Fondo e={v.e} frames={v.frames} />
@@ -295,6 +368,7 @@ export const Leccion: React.FC<LeccionProps> = ({ datos }) => {
         const finAudio = Math.round((e.dur + (e.espera ?? 0)) * fps);
         return (
           <Sequence key={`e${i}`} from={desde} durationInFrames={frames} name={`${e.tipo} ${e.n ?? ""}`}>
+            {e.presenta?.length ? <Presentacion presenta={e.presenta} /> : null}
             {e.tipo === "frase" ? <Cabecera e={e} /> : null}
             {e.tipo === "frase" && e.paso === "normal" ? (
               <BarraPausa desde={finAudio} frames={frames - finAudio} color={C.mostaza} texto="Tu turno: ¡repítelo!" />

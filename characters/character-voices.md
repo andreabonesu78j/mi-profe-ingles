@@ -1,21 +1,14 @@
-# Voces de los personajes (inglés americano)
+# Voces de los personajes (inglés americano) — Kokoro, gratis
 
-Motor principal: **ElevenLabs** (modelo `eleven_multilingual_v2`, habla español e inglés con la misma voz).
-La clave está guardada en el entorno; el proxy la añade sola. Respaldo gratis: Piper.
+Motor: **Kokoro** (`kokoro-onnx`, código abierto, sin conexión), el mismo que usa el canal de GTA 6. Sin
+herramientas de pago. Modelos en `.cache/kokoro/` (los descarga `scripts/preparar.sh`).
 
-| Personaje | Voz ElevenLabs | voice_id | Clave en `contenido/voces.json` |
+| Personaje | Voz Kokoro | Idioma | Clave en `contenido/voces.json` |
 |---|---|---|---|
-| Miss Maya | **Matilda** ✅ elegida | `XrExE9yKIg1WjnnlVkGX` | `maya` |
-| Leo | **Liam** ✅ elegida | `TX3LPaxmHKxFdv7VOQHJ` | `leo`, `leo_lenta` |
-| Mia | **Jessica** ✅ elegida | `cgSgspJ2msm6clMCkdW9` | `mia`, `mia_lenta` |
-| Personal (cajera, banco, chofer), solo voz | George (provisional) | `JBFqnCBsd6RMkjVDRZzb` | `staff` |
+| Miss Maya | `ef_dora` | español | `maya` |
+| Leo | `am_michael` (alternativa: `am_liam`) | inglés EE. UU. | `leo`, `leo_lenta` |
+| Mia | `af_heart` (alternativa: `af_bella`) | inglés EE. UU. | `mia`, `mia_lenta` |
+| Personal (cajera, banco, chofer), solo voz | `am_eric` | inglés EE. UU. | `staff`, `staff_lenta` |
 
-`_lenta` = velocidad 0,8 para la versión de "repite conmigo".
-Una vez elegidas, **no se cambian**: la voz es parte de la identidad del personaje.
-
-## Límites de la clave actual
-- Puede generar audio con las voces estándar de ElevenLabs.
-- No tiene permiso para listar voces (`voices_read`) ni para leer la suscripción.
-- Las voces de la biblioteca de la comunidad piden un plan de pago (la prueba con una devolvió `paid_plan_required`).
-- Revisa el plan: para un canal monetizado hace falta un plan con licencia comercial, y un episodio de
-  25 min son unos 20-25 mil caracteres.
+`_lenta` = velocidad 0,75 para "repite conmigo". Una vez elegidas no se cambian: la voz es parte del personaje.
+Kokoro solo tiene una voz femenina en español (`ef_dora`).

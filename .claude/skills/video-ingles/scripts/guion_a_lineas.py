@@ -6,6 +6,7 @@
 Reconoce:
   > MAYA: ...                         gancho (solo el primero, el elegido)
   MAYA: ...                           narración (puede seguir en varias líneas)
+  MAYA (con Leo): ...                 narración mientras salen Miss Maya y Leo en pantalla con sus nombres
   - LEO|MIA|CAJERA|EMPLEADO|CHOFER: EN — ES   diálogo (solo se dice el inglés)
   | n | EN (Personaje) | ES |         frase: EN lenta → ES (Maya) → EN normal
   💬 ...: "texto"  /  💬 MAYA: "texto"  nota de Miss Maya
@@ -19,7 +20,7 @@ from pathlib import Path
 
 VOZ = {"leo": "leo", "mia": "mia", "maya": "maya", "cajera": "staff", "empleado": "staff",
        "empleada": "staff", "chofer": "staff"}
-LENTA = {"leo": "leo_lenta", "mia": "mia_lenta", "staff": "staff"}
+LENTA = {"leo": "leo_lenta", "mia": "mia_lenta", "staff": "staff_lenta"}
 
 
 def main() -> None:
@@ -34,6 +35,9 @@ def main() -> None:
         if t:
             filas.append((voz, t, extra))
 
+    def add_con(voz, t, con):
+        add(voz, t, "con=" + ",".join(c.strip().lower() for c in con.split(",")) if con else "")
+
     while i < len(texto):
         l = texto[i].rstrip()
         if l.startswith("## Estimación"):
@@ -46,12 +50,12 @@ def main() -> None:
             if not gancho_hecho:
                 add("maya", " ".join(partes)); gancho_hecho = True
             i += 1; continue
-        m = re.match(r"^MAYA: (.+)", l)
+        m = re.match(r"^MAYA(?: \(con ([^)]+)\))?: (.+)", l)
         if m:
-            partes = [m.group(1)]
-            while i + 1 < len(texto) and texto[i + 1].strip() and not re.match(r"^(\[|#|-|\||💬|>)", texto[i + 1]):
+            partes = [m.group(2)]
+            while i + 1 < len(texto) and texto[i + 1].strip() and not re.match(r"^(\[|#|-|\||💬|>|MAYA)", texto[i + 1]):
                 i += 1; partes.append(texto[i].strip())
-            add("maya", " ".join(partes)); i += 1; continue
+            add_con("maya", " ".join(partes), m.group(1)); i += 1; continue
         m = re.match(r"^\| (\d+) \| (.+?) \((\w+)\) \| (.+?) \|$", l)
         if m:
             n, en, quien, es = m.groups()
@@ -93,7 +97,8 @@ def main() -> None:
             if voz == "PAUSA4":
                 f.write("# pausa 4 s\n"); continue
             n += 1
-            f.write(f"{n:04d}.mp3\t{voz}\t{t}\n")
+            col = f"\t{extra}" if extra.startswith("con=") else ""
+            f.write(f"{n:04d}.mp3\t{voz}\t{t}{col}\n")
     chars = sum(len(t) for v, t, _ in filas if v != "PAUSA4")
     por_voz = {}
     for v, t, _ in filas:

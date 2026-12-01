@@ -2,7 +2,7 @@
 
 - **Uso:** tráiler del canal de YouTube (16:9) y presentación en Shorts, Reels y TikTok (9:16).
 - **Duración objetivo:** 60-80 s · **Límite de voz:** ≤ 1.000 caracteres.
-- **Personajes:** Miss Maya · Leo · Mia.
+- **Personajes:** Miss Maya · Leo · Mia. Voces: Kokoro (gratis).
 - **Revisado por (persona):** pedido por la creadora del canal en el chat — 2026-12-01 (revisar antes de publicar).
 
 ---
@@ -13,7 +13,11 @@
 (Puntuación del gancho: 61/100.)
 
 ## PRESENTACIÓN
-MAYA: Soy Miss Maya, y esto es Inglés para la vida real. Él es Leo: acaba de llegar a Estados Unidos y empieza desde cero. Leo eres tú. Y ella es Mia, su vecina: ya habla inglés y le va a ayudar.
+MAYA (con Maya): Soy Miss Maya, y esto es Inglés para la vida real.
+
+MAYA (con Leo): Él es Leo: acaba de llegar a Estados Unidos y empieza desde cero. Leo eres tú.
+
+MAYA (con Mia): Y ella es Mia, su vecina: ya habla inglés y le va a ayudar.
 
 MAYA: Aquí no hay gramática aburrida. Aprendes las frases que vas a usar mañana: en el súper, en el banco, en el médico y en el trabajo. Mira cómo funciona.
 

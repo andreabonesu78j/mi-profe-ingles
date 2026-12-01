@@ -54,14 +54,15 @@ Inglés del canal: americano (EE. UU.).
 Muestra el guion y pide al usuario que lo revise y corrija. No sigas hasta que lo apruebe; anota quién y
 cuándo en la cabecera.
 
-### 4. Voces — ElevenLabs (respaldo gratis: Piper)
-- Voces fijas por personaje en `contenido/voces.json` y `characters/character-voices.md`. No las cambies.
-- Divide el guion en `lineas.tsv` (`archivo<TAB>voz<TAB>texto`, una línea por frase de una sola voz) y genera:
-  `python3 .claude/skills/video-ingles/scripts/voz.py contenido/<ep>/lineas.tsv` → `audio/NNN.mp3`.
-  Los audios que ya existen no se regeneran (no se gastan caracteres dos veces).
-- Antes de generar un episodio completo, cuenta los caracteres de `lineas.tsv` y díselo al usuario.
-- Pausa de repetición: `pausa_entre_escenas` o una escena de silencio
-  (`ffmpeg -f lavfi -i anullsrc=r=48000:cl=stereo -t 4 -c:a libmp3lame audio/pausa4.mp3`).
+### 4. Voces — Kokoro (gratis, sin conexión; el mismo motor que el canal de GTA 6)
+- No uses herramientas de pago (ni ElevenLabs ni vidIQ). Voces en `contenido/voces.json`: Miss Maya `ef_dora`
+  (español), Leo `am_michael`, Mia `af_heart`, personal `am_eric` (inglés EE. UU.); `_lenta` = velocidad 0,75.
+- `python3 .claude/skills/video-ingles/scripts/guion_a_lineas.py contenido/<ep>/guion.md` →
+  `python3 .claude/skills/video-ingles/scripts/voz.py contenido/<ep>/lineas.tsv`. Los audios que ya existen no se
+  regeneran: para rehacerlos, borra `audio/`.
+- Presentar personajes: en el guion escribe `MAYA (con Leo): Él es Leo…` y en el vídeo salen Miss Maya y Leo con su
+  nombre y su papel (`MAYA (con Maya):` para ella sola).
+- Pausa de repetición: la pone el montaje (3 s tras cada frase, 4 s en "Tu turno").
 
 ### 5. Montaje — Remotion (estudio/), como la competencia
 Ver `docs/04-analisis-competencia-video.md`: una ilustración por frase, cámara en movimiento, cortes, cabecera
@@ -76,7 +77,10 @@ con la frase, mini-test cada 5 frases y sonidos.
 4. **Render:** `cd estudio && npx remotion render Leccion out/<ep>.mp4 --props='{"episodio":"<ep>"}'
    --browser-executable=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome` (la red de este entorno no deja
    a Remotion descargar su navegador). ~2 min por cada 50 s de vídeo.
-5. Plantilla visual: `estudio/src/Leccion.tsx` (cabecera, insignia NN/20, etiquetas Despacio/Significa/Repite,
+5. Música de fondo original (sin derechos de terceros): `python3 .claude/skills/video-ingles/scripts/musica.py
+   estudio/public/sfx/musica.mp3` (ya generada; `construir_episodio.py` la añade sola a volumen bajo).
+6. Vertical (Shorts, Reels, TikTok): misma orden con la composición `LeccionVertical`.
+7. Plantilla visual: `estudio/src/Leccion.tsx` (cabecera, insignia NN/20, etiquetas Despacio/Significa/Repite,
    barra de pausa, mini-test con cuenta atrás y campanita, título inicial). Usa las skills **remotion-*** para
    cambiarla. Licencia de Remotion: gratis para equipos de hasta 3 personas.
 - Shorts: usa la skill **yt-shorts** para elegir momentos y renderiza un tramo con `--frames=inicio-fin`
@@ -98,13 +102,15 @@ con la frase, mini-test cada 5 frases y sonidos.
   - 💳 vidIQ (22 créditos), recomendado para los primeros vídeos, donde la miniatura pesa más:
     `vidiq_generate_thumbnail` (landscape, con `title`), siguiendo el estilo de las anteriores.
 
-### 7. Subida
-- **Gratis y sin depender de vidIQ:** el usuario sube `video.mp4`, la miniatura y los Shorts en YouTube
-  Studio copiando `publicacion.md` (título, descripción, etiquetas y capítulos), y sube `subtitulos.srt` como
-  subtítulos. Son unos 5 minutos.
-- Con vidIQ (0 créditos, pero necesita la cuenta de vidIQ con el canal conectado): `vidiq_video_upload`
-  (`localFile`) → `vidiq_social_account_list` → `vidiq_social_post_draft_create` (YOUTUBE, `categoryId` 27,
-  `privacyStatus` preguntado al usuario) → enséñalo → `vidiq_social_post_publish` solo con su "sí".
+### 7. Publicación — Composio (YouTube), como el canal de GTA 6
+- Cuenta de YouTube del canal de inglés en Composio: **alias "Canal de ingles"** (`youtube_pip-vagas`).
+  **Nunca** publiques con la cuenta "Modo Leonida" (`youtube_stases-warded`): es el canal de GTA 6. Pasa siempre
+  `account` explícito.
+- Herramienta: `YOUTUBE_MULTIPART_UPLOAD_VIDEO` (título, descripción de `publicacion.md`, etiquetas, `categoryId`
+  27 = Educación, `privacyStatus`). Antes de la primera subida de cada vídeo, enseña título, descripción y
+  privacidad al usuario y espera su "sí". Miniatura con `YOUTUBE_UPDATE_THUMBNAIL`; lista de reproducción con
+  `YOUTUBE_ADD_VIDEO_TO_PLAYLIST`.
+- No publiques vídeos con imágenes provisionales ("imagen provisional") sin que el usuario lo pida expresamente.
 
 ### 8. Registro y mejora
 - Añade una línea a `contenido/registro.csv`:
