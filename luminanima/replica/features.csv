@@ -1,0 +1,33 @@
+feature,area,priority,original,clone,notes
+Free daily card with flip animation and meaning,daily,must,yes,no,Labyrinthos + Witch; the habit hook
+Ask a question in free text,reading,must,yes,no,Witch "Ask the cards"
+Choose a topic (love / work / money / spiritual),reading,must,yes,no,
+Choose a spread (1 card / past-present-future / love / Celtic cross),reading,must,yes,no,Labyrinthos 70+ spreads; we start with 6
+Shuffle and pick cards face down,reading,must,yes,no,
+Reveal cards with upright and reversed,reading,must,yes,no,
+AI reading per card plus a synthesis tied to the question,reading,must,yes,no,Witch + Labyrinthos AI readings
+Reading streams in as it is written,reading,should,partial,no,
+Unlock a reading by watching a rewarded ad,monetization,must,partial,no,Witch has ad-for-gift; user wants it for the first reading
+Buy reading credits (one-off),monetization,must,yes,no,Co-Star Void question bundles
+Monthly subscription with unlimited daily readings,monetization,must,yes,no,Labyrinthos/Witch premium
+Cancel subscription in one click from the account,monetization,must,partial,no,complaint: cannot cancel
+Reading history saved automatically,journal,must,yes,no,Witch calendar / Labyrinthos journal
+Add personal notes to a reading,journal,should,yes,no,Labyrinthos journal (paywalled there)
+Card library with 78 meanings upright and reversed,learn,must,yes,no,
+Card detail page,learn,must,yes,no,
+Account with email sign up and magic link,account,must,yes,no,
+Delete account and data,account,must,yes,no,GDPR + Apple
+Daily streak counter,engagement,could,yes,no,Witch; complaint: streak reset bug
+Reminder notification for the daily card,engagement,should,yes,no,web push or email
+Reading statistics (suits / reversals / majors),journal,could,yes,no,praised in Labyrinthos reviews
+Custom spread builder,reading,could,yes,no,Labyrinthos
+Freeform reading,reading,could,yes,no,Labyrinthos
+Follow-up question on the same reading,reading,should,partial,no,
+Birth date and sign in profile for zodiac flavour,profile,should,yes,no,
+Switch deck look,customize,could,yes,no,
+Tarot quiz,learn,could,yes,no,Witch
+Compatibility reading for two people,reading,could,yes,no,Witch/Co-Star
+Runes and Lenormand,reading,could,yes,skip,later; out of the first slice
+Friends graph and contacts sync,social,could,yes,skip,Co-Star social network; not our product and a privacy risk
+Live human psychics marketplace,monetization,could,yes,skip,Nebula/Kasamba network; Madame Luna is AI only
+Their deck artwork and written card meanings,content,must,yes,skip,owned content; we use public-domain 1909 deck scans or our own art and write our own meanings
