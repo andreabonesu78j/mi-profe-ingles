@@ -17,3 +17,13 @@ Notas
 - Fuentes: meinspiel.de/tarotkarten-komplett-individuell-gestalten-drucken, qpmarketnetwork.com (página de tarot),
   makeplayingcards.com/design/design-your-own-tarot-cards.html, wagner-druck.de/kartensets-und-affirmationskarten,
   spielkartendrucken.com.
+
+## Público internacional (EE. UU., Centro y Sudamérica, resto del mundo)
+
+La web está en español y el público no es alemán, así que la imprenta principal tiene que enviar a todo el mundo:
+- **QPMN**: envía a todo el mundo (hasta 6 opciones de envío; a EE. UU. desde 13,99 US$, 10–14 días hábiles)
+  y se conecta a WooCommerce: cada pedido se imprime y se envía solo. Es la candidata principal.
+- **MakePlayingCards**: también envía a todo el mundo, pero sin conexión a la tienda (pedidos a mano).
+- **MeinSpiel**: solo Alemania, UE y Suiza. Útil solo para clientes europeos.
+- En Latinoamérica el comprador puede pagar aranceles e impuestos de importación al recibir el paquete
+  (dependen del país); hay que avisarlo en la ficha del producto.
