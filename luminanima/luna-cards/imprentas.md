@@ -1,0 +1,19 @@
+# Imprentas para el mazo físico de Madame Luna (comparación, 3 dic 2026)
+
+Precios leídos hoy en las webs de cada imprenta. Mazo de 78 cartas, tamaño tarot 70 × 120 mm.
+
+| Imprenta | 1 mazo | 10 | 25–50 | 100 | Caja | Cantos dorados | Envío a DE | Plazo | Conexión WooCommerce |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| MeinSpiel.de (Alemania) | 34,95 € (80 cartas, IVA incl.) | 29,95 € | 25,95 € / 23,95 € | 21,95 € | caja impresa incluida | no ofrecido | 4,95–5,95 € | 2–5 días hábiles | no indicada |
+| QPMN (Hong Kong) | 24,33 US$ (sin envío ni impuestos, sin caja) | – | – | 9,81 US$ a 500 | extra | sí, desde 1 mazo (extra) | no indicado (EE. UU. desde 13,99 US$) | 2–5 días + envío | sí: Shopify, Etsy, WooCommerce, API |
+| MakePlayingCards (Hong Kong) | 26,10 US$ (retractilado, sin caja) | 20,90 US$ | 18,25 / 16,00 US$ | 14,80 US$ | extra (tuck, rígida, magnética, lata, bolsa de terciopelo) | sí (extra) | no indicado | no indicado | no |
+| Wagner Druck (Wetzlar) | — | — | mínimo 20 juegos, por presupuesto | por presupuesto (máx. 300–500) | Faltschachtel / Stülpschachtel | no indicado | — | 7–14 días hábiles tras aprobar | no |
+| spielkartendrucken.com (Alemania) | — | desde 10 uds. (presupuesto) | digital desde 50 | — | sí | no indicado | — | rápido (sin cifras) | no |
+
+Notas
+- Desde Hong Kong: al importar a Alemania se paga IVA (19 %) y puede haber gastos de gestión; comprobar en el carrito.
+- MeinSpiel: 80 cartas = 78 + 2 libres (portada y carta con datos del fabricante y lote, exigidos por la GPSR).
+- Librito: MeinSpiel no lo ofrece; QPMN y MPC sí (extra). Alternativa barata: un código QR a los significados en la web o en la app.
+- Fuentes: meinspiel.de/tarotkarten-komplett-individuell-gestalten-drucken, qpmarketnetwork.com (página de tarot),
+  makeplayingcards.com/design/design-your-own-tarot-cards.html, wagner-druck.de/kartensets-und-affirmationskarten,
+  spielkartendrucken.com.
