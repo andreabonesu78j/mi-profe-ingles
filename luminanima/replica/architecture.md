@@ -22,9 +22,18 @@ installable app (PWA). No second server, no second database.
 | hosting | Hostinger, existing plan | nothing new to buy |
 
 **Why not stream the reading live?** On shared hosting with LiteSpeed, keeping a PHP request open and
-streaming is fragile. Readings are generated in one request (Haiku answers in a few seconds, Sonnet in
-around 10–20 s) while the screen shows Madame Luna shuffling and revealing the cards. We can add
+streaming is fragile. Readings are generated in one request (Haiku answers in a few seconds, Sonnet can
+take up to a minute) while the screen shows Madame Luna shuffling and revealing the cards. We can add
 streaming later if the host allows it.
+
+**Waiting is not a failure (owner's decision, 2026-12-03).** A slow reading is never refunded. The
+waiting screen says from the first second: *"Madame Luna está leyendo tus cartas. Puede tardar hasta
+60 segundos; no cierres esta pantalla."* with a calm animation and rotating short texts about the cards
+drawn. The generate request runs with `ignore_user_abort(true)` and a 90 s limit, so the reading is
+saved even if the phone locks or the tab closes. The app polls `GET /readings/{token}` every 3 s and,
+if the user comes back later, the reading is in their history. Only a reading that **cannot be
+generated at all** (API error after the automatic retries) gets the credit or ad reward back, because
+paid digital content that is never delivered must be refunded under EU consumer law.
 
 ## Schema
 
@@ -73,7 +82,7 @@ Jobs (WP-Cron):
 
 | job | schedule | does |
 | --- | --- | --- |
-| `luna_retry_stuck` | every 5 min | readings stuck in `generating` > 3 min → `failed` + automatic credit refund |
+| `luna_retry_stuck` | every 5 min | readings stuck in `generating` > 3 min → generate again (up to 2 more tries); only after the last try fails → `failed` + refund |
 | `luna_expire_ads` | hourly | ad rewards older than 1 h and never used → closed |
 | `luna_daily_reminder` | hourly | emails "your card of the day is ready" to opted-in users whose local time is 08:00 |
 | `luna_sub_sync` | daily | subscriptions past `current_period_end` without renewal → `expired` |
@@ -132,8 +141,9 @@ Manager report. If revenue per reward drops below the AI cost, switch to 2 ads.
 - **Cost control**: monthly spend limit set in the Anthropic Console; the plugin stops free readings
   (not paid ones) if a daily cost cap in settings is reached.
 - **Abuse of free readings**: needs a verified email, 1 per 30 days, IP-hash limits, and SSV.
-- **Shared-hosting timeouts**: PHP `max_execution_time` must allow ~60 s for Sonnet; we set the SDK
-  timeout to 45 s and fail cleanly.
+- **Shared-hosting timeouts**: PHP `max_execution_time` must allow ~90 s (check in Hostinger's PHP
+  settings; raise it for the plugin's REST routes). SDK timeout 75 s. If the host cuts the request,
+  the reading stays `generating` and `luna_retry_stuck` finishes it; the user sees it in history.
 - **Caching**: LiteSpeed / page cache must exclude `/espiritualidad/*` and `/wp-json/luna/*`.
 - **GDPR**: one-click account deletion removes all Luna rows; the privacy policy lists Anthropic (AI),
   Google (ads) and WooPayments as processors; readings are not used for anything else.
