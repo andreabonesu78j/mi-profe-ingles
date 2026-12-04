@@ -70,11 +70,11 @@ function App() {
     <div class="shell" onClick={onLink}>
       <a class="skip" href="#luna-main">Saltar al contenido</a>
       <header class="top">
-        <a class="brand" href={href('tarot')}><Icon name="moon" size={20} /><span>Madame Luna</span></a>
+        <a class="brand" href={href('')}><Icon name="moon" size={20} /><span>Madame Luna</span></a>
         <nav class="tabs-top" aria-label="Secciones">
           {TABS.map(([p, label]) => <a href={href(p)} aria-current={top === p ? 'page' : undefined}>{label}</a>)}
         </nav>
-        <a class="back-site" href={L.site}>Luminanima</a>
+        <a class="back-site" href={L.hub || L.site}>Espiritualidad</a>
       </header>
       <main id="luna-main" ref={mainRef} class={top === 'cartas' ? 'wide' : ''}>{page}</main>
       <footer class="foot">

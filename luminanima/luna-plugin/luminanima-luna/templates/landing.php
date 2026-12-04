@@ -41,7 +41,7 @@ $page_ld = array(
 	'@type'       => 'WebPage',
 	'name'        => LUNA_LANDING_TITLE,
 	'description' => LUNA_LANDING_DESC,
-	'url'         => $base . 'tarot/',
+	'url'         => $base,
 	'inLanguage'  => 'es',
 	'isPartOf'    => array( '@type' => 'WebSite', 'name' => 'Luminanima', 'url' => home_url( '/' ) ),
 );
@@ -49,7 +49,7 @@ $page_ld = array(
 <div class="shell landing">
 	<a class="skip" href="#luna-main">Saltar al contenido</a>
 	<header class="top">
-		<a class="brand" href="<?php echo $u( 'tarot' ); ?>" aria-current="page">
+		<a class="brand" href="<?php echo $u( '' ); ?>" aria-current="page">
 			<svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
 			<span>Madame Luna</span>
 		</a>
@@ -58,7 +58,7 @@ $page_ld = array(
 				<a href="<?php echo $u( $p ); ?>"><?php echo esc_html( $label ); ?></a>
 			<?php endforeach; ?>
 		</nav>
-		<a class="back-site" href="<?php echo $u( '' ); ?>">Espiritualidad</a>
+		<a class="back-site" href="<?php echo esc_url( Luna_App::hub_url() ); ?>">Espiritualidad</a>
 	</header>
 
 	<main id="luna-main" class="lp">

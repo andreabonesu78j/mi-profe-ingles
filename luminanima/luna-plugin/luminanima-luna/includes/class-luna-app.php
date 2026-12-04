@@ -39,6 +39,12 @@ class Luna_App {
 		return array( 'src' => '', 'w' => 0, 'h' => 0, 'srcset' => '' );
 	}
 
+	/** The "Espiritualidad práctica" WordPress page (outside the app), or the home page. */
+	public static function hub_url() {
+		$page = get_page_by_path( 'espiritualidad-practica' );
+		return $page && 'publish' === $page->post_status ? get_permalink( $page ) : home_url( '/' );
+	}
+
 	public static function add_rewrite() {
 		add_rewrite_rule( '^' . LUNA_BASE . '/?$', 'index.php?luna_app=1&luna_path=', 'top' );
 		add_rewrite_rule( '^' . LUNA_BASE . '/(.+?)/?$', 'index.php?luna_app=1&luna_path=$matches[1]', 'top' );
@@ -87,19 +93,15 @@ class Luna_App {
 			'cuenta'        => array( 'Tu cuenta · Madame Luna', 'Tu perfil, créditos y ajustes.' ),
 		);
 		if ( '' === $path ) {
-			$route['hub']         = true;
-			$route['title']       = LUNA_HUB_TITLE;
-			$route['description'] = LUNA_HUB_DESC;
-			$route['image']       = self::portrait()['src'];
-			return $route;
-		}
-		if ( 'tarot' === $path ) {
 			$route['landing']     = true;
 			$route['title']       = LUNA_LANDING_TITLE;
 			$route['description'] = LUNA_LANDING_DESC;
-			$route['canonical']   = $base . 'tarot/';
 			$route['image']       = self::portrait()['src'];
 			return $route;
+		}
+		if ( 'tarot' === $path ) { // short-lived address in 0.3.0
+			wp_safe_redirect( $base, 301 );
+			exit;
 		}
 		if ( isset( $simple[ $path ] ) ) {
 			$route['title']       = $simple[ $path ][0] . ' | Luminanima';
@@ -143,6 +145,7 @@ class Luna_App {
 			'rest'     => esc_url_raw( rest_url( Luna_Rest::NS . '/' ) ),
 			'nonce'    => wp_create_nonce( 'wp_rest' ),
 			'assets'   => LUNA_URL . 'assets/',
+			'hub'      => self::hub_url(),
 			'site'     => home_url( '/' ),
 			'login'    => wp_login_url( home_url( '/' . LUNA_BASE . '/' ) ),
 			'register' => function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'myaccount' ) : wp_registration_url(),
