@@ -87,10 +87,18 @@ class Luna_App {
 			'cuenta'        => array( 'Tu cuenta · Madame Luna', 'Tu perfil, créditos y ajustes.' ),
 		);
 		if ( '' === $path ) {
-			$route['landing'] = true;
-			$route['title']   = LUNA_LANDING_TITLE;
+			$route['hub']         = true;
+			$route['title']       = LUNA_HUB_TITLE;
+			$route['description'] = LUNA_HUB_DESC;
+			$route['image']       = self::portrait()['src'];
+			return $route;
+		}
+		if ( 'tarot' === $path ) {
+			$route['landing']     = true;
+			$route['title']       = LUNA_LANDING_TITLE;
 			$route['description'] = LUNA_LANDING_DESC;
-			$route['image']   = self::portrait()['src'];
+			$route['canonical']   = $base . 'tarot/';
+			$route['image']       = self::portrait()['src'];
 			return $route;
 		}
 		if ( isset( $simple[ $path ] ) ) {
@@ -142,6 +150,7 @@ class Luna_App {
 			'privacy'  => get_privacy_policy_url(),
 			'user'     => $user->ID ? array( 'id' => $user->ID, 'name' => $user->display_name ) : null,
 			'version'  => LUNA_VERSION,
+			'ai_ready' => Luna_AI::has_key(),
 		);
 	}
 }

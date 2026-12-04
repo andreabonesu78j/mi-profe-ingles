@@ -14,3 +14,7 @@ Notes
 - The app page is standalone (no theme header/footer) and uses `template_include`, so LightStart maintenance mode still blocks it while the site is closed.
 - Front end is Preact + esbuild in `luna-plugin/app` (plain JSX for now, not TypeScript); build with `npm run build`.
 | Landing /espiritualidad/ | 2026-12-04 | done | — | SEO keywords from a research pass (tarot gratis, carta del día, significado de las cartas); FAQPage + WebPage JSON-LD; app home moved to /espiritualidad/hoy/; library accepts ?grupo=cups |
+| S04 Ask (question, pick 3, reveal) | 2026-12-04 | done | rewarded ads not built yet: 1 free reading/day per account | tested end to end with a local fake API, 390 + 1440 |
+| S05 Reading (AI, wait, retry, refused) | 2026-12-04 | done | Sonnet paid readings wait for credits | the 60-90 s generation needed a claim + poll design |
+| S06 Journal | 2026-12-04 | done | no notes or delete-one yet | |
+| S00 Hub /espiritualidad/ | 2026-12-04 | done | Horóscopo, Astrología, Desarrollo personal, Rituales marked "Próximamente" | tarot landing moved to /espiritualidad/tarot/ |

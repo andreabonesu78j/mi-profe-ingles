@@ -182,7 +182,203 @@ class Luna_Repo {
 			'credits' => self::credits( $user_id ),
 			'streak'  => self::streak( $user_id ),
 			'plan'    => null,
+			'free_left' => self::reading_allowance( $user_id )['free_left'],
+			'ai_ready'  => Luna_AI::has_key(),
 		);
+	}
+
+
+	// ---------------------------------------------------------------- readings
+
+	const FREE_PER_DAY = 1;      // free readings per account per local day (until rewarded ads are live)
+	const GLOBAL_DAY_CAP = 400;  // safety cap on free AI readings per day for the whole site
+
+	public static function spread( $slug ) {
+		foreach ( self::spreads() as $i => $s ) {
+			if ( $s['slug'] === $slug ) {
+				global $wpdb;
+				$s['id'] = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT id FROM ' . self::t( 'spreads' ) . ' WHERE slug = %s', $slug ) );
+				return $s;
+			}
+		}
+		return null;
+	}
+
+	private static function spread_by_id( $id ) {
+		global $wpdb;
+		$slug = $wpdb->get_var( $wpdb->prepare( 'SELECT slug FROM ' . self::t( 'spreads' ) . ' WHERE id = %d', $id ) );
+		return $slug ? self::spread( $slug ) : null;
+	}
+
+	/** What the user may do right now: free reading left today? */
+	public static function reading_allowance( $user_id ) {
+		global $wpdb;
+		if ( user_can( $user_id, 'manage_options' ) ) {
+			return array( 'unlock' => 'admin', 'free_left' => 99 );
+		}
+		$tz    = self::tz( $user_id );
+		$today = self::local_date( $tz );
+		$start = ( new DateTimeImmutable( $today . ' 00:00:00', new DateTimeZone( $tz ) ) )->setTimezone( new DateTimeZone( 'UTC' ) )->format( 'Y-m-d H:i:s' );
+		$used  = (int) $wpdb->get_var(
+			$wpdb->prepare(
+				'SELECT COUNT(*) FROM ' . self::t( 'readings' ) . " WHERE user_id = %d AND unlock_type = 'daily' AND status <> 'failed' AND created_at >= %s",
+				$user_id,
+				$start
+			)
+		);
+		return array( 'unlock' => 'daily', 'free_left' => max( 0, self::FREE_PER_DAY - $used ) );
+	}
+
+	private static function global_free_today() {
+		global $wpdb;
+		return (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM ' . self::t( 'readings' ) . " WHERE unlock_type = 'daily' AND created_at >= %s", gmdate( 'Y-m-d 00:00:00' ) ) );
+	}
+
+	/**
+	 * Creates a reading. The deck is shuffled here with random_int(); the user's picks are positions in
+	 * that face-down deck, so the cards are random and fixed before the AI is called (no re-rolls).
+	 */
+	public static function create_reading( $user_id, $question, $topic, $spread_slug, $picks ) {
+		global $wpdb;
+		$spread = self::spread( $spread_slug );
+		if ( ! $spread ) {
+			return new WP_Error( 'luna_spread', 'Esa tirada no existe.', array( 'status' => 400 ) );
+		}
+		$allow = self::reading_allowance( $user_id );
+		if ( $allow['free_left'] < 1 ) {
+			return new WP_Error( 'luna_limit', 'Ya usaste tu lectura gratis de hoy. Vuelve mañana.', array( 'status' => 402 ) );
+		}
+		if ( 'daily' === $allow['unlock'] && self::global_free_today() >= self::GLOBAL_DAY_CAP ) {
+			return new WP_Error( 'luna_busy', 'Madame Luna ha leído muchas cartas hoy. Vuelve mañana, por favor.', array( 'status' => 429 ) );
+		}
+		$n     = $spread['card_count'];
+		$picks = array_values( array_unique( array_map( 'intval', (array) $picks ) ) );
+		if ( count( $picks ) !== $n || min( $picks ) < 0 || max( $picks ) > 77 ) {
+			return new WP_Error( 'luna_picks', 'Elige ' . $n . ' cartas distintas.', array( 'status' => 400 ) );
+		}
+		$deck = range( 0, 77 );
+		for ( $i = 77; $i > 0; $i-- ) { // Fisher–Yates with a CSPRNG
+			$j = random_int( 0, $i );
+			list( $deck[ $i ], $deck[ $j ] ) = array( $deck[ $j ], $deck[ $i ] );
+		}
+		$cards = array();
+		foreach ( $picks as $pos => $pick ) {
+			$cards[] = array( 'card' => $deck[ $pick ], 'pos' => $pos, 'rev' => random_int( 0, 99 ) < 30 );
+		}
+		$token = substr( strtr( base64_encode( random_bytes( 18 ) ), '+/', '-_' ), 0, 22 );
+		$now   = current_time( 'mysql', true );
+		$ok    = $wpdb->insert(
+			self::t( 'readings' ),
+			array(
+				'token'       => $token,
+				'user_id'     => $user_id,
+				'question'    => $question,
+				'topic'       => $topic,
+				'spread_id'   => $spread['id'],
+				'cards'       => wp_json_encode( $cards ),
+				'unlock_type' => $allow['unlock'],
+				'status'      => 'drawn',
+				'created_at'  => $now,
+				'updated_at'  => $now,
+			)
+		);
+		if ( ! $ok ) {
+			return new WP_Error( 'luna_db', 'No pudimos guardar tu lectura.', array( 'status' => 500 ) );
+		}
+		return self::reading( $user_id, $token );
+	}
+
+	private static function reading_row( $user_id, $token ) {
+		global $wpdb;
+		return $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM ' . self::t( 'readings' ) . ' WHERE user_id = %d AND token = %s', $user_id, $token ), ARRAY_A );
+	}
+
+	private static function reading_out( $r ) {
+		$spread = self::spread_by_id( $r['spread_id'] );
+		$cards  = array();
+		foreach ( (array) json_decode( $r['cards'], true ) as $c ) {
+			$cards[] = array(
+				'id'       => (int) $c['card'],
+				'reversed' => (bool) $c['rev'],
+				'position' => $spread['positions'][ $c['pos'] ]['label'] ?? '',
+			);
+		}
+		return array(
+			'token'    => $r['token'],
+			'question' => $r['question'],
+			'topic'    => $r['topic'],
+			'spread'   => $spread ? $spread['name'] : '',
+			'cards'    => $cards,
+			'status'   => $r['status'],
+			'text'     => $r['ai_text'] ? json_decode( $r['ai_text'], true ) : null,
+			'created'  => mysql_to_rfc3339( $r['created_at'] ),
+		);
+	}
+
+	public static function reading( $user_id, $token ) {
+		$r = self::reading_row( $user_id, $token );
+		return $r ? self::reading_out( $r ) : null;
+	}
+
+	public static function readings( $user_id, $page = 1 ) {
+		global $wpdb;
+		$rows = $wpdb->get_results(
+			$wpdb->prepare( 'SELECT * FROM ' . self::t( 'readings' ) . " WHERE user_id = %d AND status <> 'failed' ORDER BY created_at DESC LIMIT 20 OFFSET %d", $user_id, 20 * ( max( 1, (int) $page ) - 1 ) ),
+			ARRAY_A
+		);
+		return array_map( array( __CLASS__, 'reading_out' ), (array) $rows );
+	}
+
+	/**
+	 * Calls the AI once. Safe to call again: a reading that is done is returned as is; one that another
+	 * request is generating right now (less than 2 minutes ago) is left alone.
+	 */
+	public static function generate( $user_id, $token ) {
+		global $wpdb;
+		$r = self::reading_row( $user_id, $token );
+		if ( ! $r ) {
+			return null;
+		}
+		if ( in_array( $r['status'], array( 'done', 'refused' ), true ) ) {
+			return self::reading_out( $r );
+		}
+		$table = self::t( 'readings' );
+		$stale = gmdate( 'Y-m-d H:i:s', time() - 120 );
+		// Claim the row atomically so two tabs never pay for two AI calls.
+		$claimed = $wpdb->query(
+			$wpdb->prepare(
+				"UPDATE $table SET status = 'generating', updated_at = %s WHERE id = %d AND ( status IN ('drawn','failed') OR ( status = 'generating' AND updated_at < %s ) )",
+				current_time( 'mysql', true ),
+				$r['id'],
+				$stale
+			)
+		);
+		if ( ! $claimed ) {
+			return self::reading( $user_id, $token );
+		}
+		$reading          = $r;
+		$reading['cards'] = json_decode( $r['cards'], true );
+		$spread           = self::spread_by_id( $r['spread_id'] );
+		$model            = in_array( $r['unlock_type'], array( 'credit', 'subscription' ), true ) ? Luna_AI::MODEL_PAID : Luna_AI::MODEL_FREE;
+		$res              = Luna_AI::read( $reading, $spread, $model );
+		$wpdb->update(
+			$table,
+			array(
+				'status'          => $res['status'],
+				'ai_model'        => $res['model'] ?? null,
+				'ai_text'         => isset( $res['text'] ) ? wp_json_encode( $res['text'] ) : null,
+				'input_tokens'    => $res['in'] ?? null,
+				'output_tokens'   => $res['out'] ?? null,
+				'cost_microcents' => $res['cost'] ?? null,
+				'updated_at'      => current_time( 'mysql', true ),
+			),
+			array( 'id' => $r['id'] )
+		);
+		// A failed or refused reading does not count against the free reading of the day (see reading_allowance).
+		if ( 'refused' === $res['status'] ) {
+			$wpdb->update( $table, array( 'unlock_type' => 'admin' ), array( 'id' => $r['id'], 'unlock_type' => 'daily' ) );
+		}
+		return self::reading( $user_id, $token );
 	}
 
 	/** Called on delete_user: removes every row that belongs to the user. */

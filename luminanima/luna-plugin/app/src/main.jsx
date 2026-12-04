@@ -1,7 +1,9 @@
 import { h, render, Fragment } from 'preact';
+import { Ask, Reading, Journal } from './reading.jsx';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import {
   L, useRoute, href, onLink, navigate, useCards, savedDaily, drawDaily, loadMe, cardSubtitle, displayName,
+  createReading, getReading, generateReading, listReadings,
 } from './lib.js';
 
 // ---------- icons (Lucide, ISC)
@@ -17,7 +19,7 @@ const P = {
   right: ['m9 18 6-6-6-6'],
   search: [['circle', { cx: 11, cy: 11, r: 8 }], 'm21 21-4.3-4.3'],
 };
-function Icon({ name, size = 22 }) {
+export function Icon({ name, size = 22 }) {
   return (
     <svg class="ico" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
       {P[name].map((p) => (typeof p === 'string' ? <path d={p} /> : h(p[0], p[1])))}
@@ -25,7 +27,7 @@ function Icon({ name, size = 22 }) {
   );
 }
 
-const BACK = L.assets + 'cards/reverso.webp';
+export const BACK = L.assets + 'cards/reverso.webp';
 const TABS = [
   ['hoy', 'Hoy', 'sun'],
   ['preguntar', 'Preguntar', 'sparkles'],
@@ -59,6 +61,7 @@ function App() {
   else if (path === 'cartas') page = <Library />;
   else if (top === 'cartas' && path.split('/').length === 2) page = <CardPage slug={path.split('/')[1]} />;
   else if (path === 'preguntar') page = <Ask />;
+  else if (top === 'lectura' && path.split('/').length === 2) page = <Reading token={path.split('/')[1]} />;
   else if (path === 'diario') page = <Journal />;
   else if (path === 'cuenta') page = <Account />;
   else page = <NotFound />;
@@ -67,7 +70,7 @@ function App() {
     <div class="shell" onClick={onLink}>
       <a class="skip" href="#luna-main">Saltar al contenido</a>
       <header class="top">
-        <a class="brand" href={href('')}><Icon name="moon" size={20} /><span>Madame Luna</span></a>
+        <a class="brand" href={href('tarot')}><Icon name="moon" size={20} /><span>Madame Luna</span></a>
         <nav class="tabs-top" aria-label="Secciones">
           {TABS.map(([p, label]) => <a href={href(p)} aria-current={top === p ? 'page' : undefined}>{label}</a>)}
         </nav>
@@ -87,16 +90,16 @@ function App() {
     </div>
   );
 }
-const TITLES = { hoy: 'Hoy', 'carta-del-dia': 'Tu carta del día', cartas: 'Las 78 cartas', preguntar: 'Preguntar', diario: 'Diario', cuenta: 'Cuenta' };
+const TITLES = { lectura: 'Tu lectura', hoy: 'Hoy', 'carta-del-dia': 'Tu carta del día', cartas: 'Las 78 cartas', preguntar: 'Preguntar', diario: 'Diario', cuenta: 'Cuenta' };
 
 // ---------- primitives
-function TarotImg({ card, reversed, size = 'md', thumb }) {
+export function TarotImg({ card, reversed, size = 'md', thumb }) {
   return (
     <img class={'tcard ' + size + (reversed ? ' rev' : '')} src={thumb ? card.thumb : card.img} alt={card.name + (reversed ? ', invertida' : '')}
       width="350" height="600" loading="lazy" decoding="async" />
   );
 }
-function Empty({ title, children, action }) {
+export function Empty({ title, children, action }) {
   return (
     <div class="empty">
       <svg class="empty-moon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M40 14a20 20 0 1 0 10 30A16 16 0 0 1 40 14z" fill="currentColor" opacity=".85" /><circle cx="14" cy="14" r="1.5" fill="currentColor" /><circle cx="52" cy="10" r="1" fill="currentColor" /><circle cx="54" cy="52" r="1.5" fill="currentColor" /></svg>
@@ -165,7 +168,7 @@ function Home() {
         <a class="tile" href={href('preguntar')}>
           <Icon name="sparkles" />
           <span><strong>Pregúntale a Madame Luna</strong><span class="muted">Una lectura de tres cartas para tu pregunta</span></span>
-          <span class="badge">Muy pronto</span>
+          {!L.ai_ready && <span class="badge">Muy pronto</span>}
         </a>
         <a class="tile" href={href('cartas')}>
           <Icon name="cards" />
@@ -343,32 +346,7 @@ function CardPage({ slug }) {
 }
 
 // ---------- stubs (built in the next steps)
-function Ask() {
-  return (
-    <Fragment>
-      <h1>Pregúntale a Madame Luna</h1>
-      <Empty title="Muy pronto" action={<a class="btn primary lg" href={href('carta-del-dia')}>Sacar mi carta del día</a>}>
-        <p class="muted">Madame Luna está preparando sus lecturas personales: escribirás tu pregunta, elegirás tres cartas boca abajo y recibirás su lectura. Mientras tanto, tu carta del día ya está aquí.</p>
-      </Empty>
-    </Fragment>
-  );
-}
-function Journal() {
-  return (
-    <Fragment>
-      <h1>Tu diario</h1>
-      {L.user ? (
-        <Empty title="Tu diario está esperando tu primera pregunta" action={<a class="btn secondary" href={href('carta-del-dia')}>Ver mi carta de hoy</a>}>
-          <p class="muted">Aquí se guardarán tus lecturas, con la fecha y tus notas.</p>
-        </Empty>
-      ) : (
-        <Empty title="Guarda tus lecturas" action={<div class="row center"><a class="btn primary" href={L.login}>Iniciar sesión</a><a class="btn secondary" href={L.register}>Crear cuenta</a></div>}>
-          <p class="muted">Con tu cuenta, tus cartas y lecturas quedan guardadas aquí para releerlas cuando quieras.</p>
-        </Empty>
-      )}
-    </Fragment>
-  );
-}
+// Ask / Reading / Journal live in reading.jsx
 function Account() {
   const [me, setMe] = useState(null);
   const [fail, setFail] = useState(false);

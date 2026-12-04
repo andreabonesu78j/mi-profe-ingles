@@ -103,7 +103,7 @@ export function onLink(e) {
   if (!a || a.target || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   const url = new URL(a.href, location.href);
   if (url.origin !== location.origin || !url.pathname.startsWith(L.base)) return;
-  if (url.pathname === L.base) return; // the landing page is served by PHP: full page load
+  if (url.pathname === L.base || url.pathname === L.base + 'tarot/') return; // hub and tarot landing are served by PHP: full page load
   e.preventDefault();
   navigate(url.pathname.slice(L.base.length));
 }
@@ -120,3 +120,19 @@ export function displayName() {
   const first = L.user.name.trim().split(/\s+/)[0];
   return first.length > 24 ? first.slice(0, 24) + '…' : first;
 }
+
+// ---- readings
+export async function apiJson(path, opts = {}) {
+  const res = await fetch(L.rest + path, {
+    credentials: 'same-origin', ...opts,
+    headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': L.nonce },
+  });
+  let body = null;
+  try { body = await res.json(); } catch (e) { /* empty */ }
+  if (!res.ok) { const err = new Error((body && body.message) || 'http ' + res.status); err.status = res.status; throw err; }
+  return body;
+}
+export const createReading = (data) => apiJson('readings', { method: 'POST', body: JSON.stringify(data) });
+export const getReading = (token) => apiJson('readings/' + token);
+export const generateReading = (token) => apiJson('readings/' + token + '/generate', { method: 'POST' });
+export const listReadings = () => apiJson('readings');
