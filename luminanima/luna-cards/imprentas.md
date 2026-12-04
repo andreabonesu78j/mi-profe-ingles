@@ -27,3 +27,14 @@ La web está en español y el público no es alemán, así que la imprenta princ
 - **MeinSpiel**: solo Alemania, UE y Suiza. Útil solo para clientes europeos.
 - En Latinoamérica el comprador puede pagar aranceles e impuestos de importación al recibir el paquete
   (dependen del país); hay que avisarlo en la ficha del producto.
+
+## Imprentas en México y Latinoamérica (búsqueda 4 dic 2026)
+
+No hay ninguna imprenta de impresión bajo demanda que haga tarot de 78 cartas en México o Latinoamérica
+y se conecte sola a WooCommerce. Las que hay son locales y por tandas:
+- México: Groppe Imprenta (Guadalajara) y Barajas.com.mx (Jalisco, desde 100 juegos) solo anuncian naipe inglés de póker, no tarot. Habría que pedir presupuesto.
+- Chile: imprimetuscartas.cl (tarot 70 × 120 mm; 425 CLP por carta en el tramo de 73–108 cartas, sin envío; envío por Starken en Chile), dospuntocero.cl (tiradas pequeñas).
+- Argentina: Imprenta IMAS (mínimo 25 mazos), Zocan (mínimo 12 o 25, la web se contradice), Gráfica B612 (confirmar país).
+- Colombia: no se encontró ninguna.
+- Printify: su baraja es de póker (52 + 2), sin tarot de 78 confirmado. Para México exige el RFC o CURP del comprador.
+Conclusión: QPMN sigue siendo la opción automática; las locales sirven solo para tandas con stock en ese país.
