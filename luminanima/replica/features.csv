@@ -1,6 +1,6 @@
 feature,area,priority,original,clone,notes
-Free daily card with flip animation and meaning,daily,must,yes,no,Labyrinthos + Witch; the habit hook
-Ask a question in free text,reading,must,yes,no,Witch "Ask the cards"
+Free daily card with flip animation and meaning,daily,must,yes,partial,Labyrinthos + Witch; the habit hook; built: server draw + flip + meaning from our texts; short AI text comes with the API key
+Ask a question in free text,reading,must,yes,no,"Witch ""Ask the cards"""
 Choose a topic (love / work / money / spiritual),reading,must,yes,no,
 Choose a spread (1 card / past-present-future / love / Celtic cross),reading,must,yes,no,Labyrinthos 70+ spreads; we start with 6
 Shuffle and pick cards face down,reading,must,yes,no,
@@ -13,11 +13,11 @@ Monthly subscription with unlimited daily readings,monetization,must,yes,no,Laby
 Cancel subscription in one click from the account,monetization,must,partial,no,complaint: cannot cancel
 Reading history saved automatically,journal,must,yes,no,Witch calendar / Labyrinthos journal
 Add personal notes to a reading,journal,should,yes,no,Labyrinthos journal (paywalled there)
-Card library with 78 meanings upright and reversed,learn,must,yes,no,
-Card detail page,learn,must,yes,no,
+Card library with 78 meanings upright and reversed,learn,must,yes,yes,"S13: search, suit filter, 78 cards with our texts"
+Card detail page,learn,must,yes,yes,"S14: upright/reversed, keywords, prev/next, server-rendered title for SEO"
 Account with email sign up and magic link,account,must,yes,no,
 Delete account and data,account,must,yes,no,GDPR + Apple
-Daily streak counter,engagement,could,yes,no,Witch; complaint: streak reset bug
+Daily streak counter,engagement,could,yes,yes,"Witch; complaint: streak reset bug; luna_streaks, shown on Hoy and Cuenta (signed-in users)"
 Reminder notification for the daily card,engagement,should,yes,no,web push or email
 Reading statistics (suits / reversals / majors),journal,could,yes,no,praised in Labyrinthos reviews
 Custom spread builder,reading,could,yes,no,Labyrinthos

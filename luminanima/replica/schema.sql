@@ -46,7 +46,7 @@ CREATE TABLE {prefix}luna_readings (
   topic ENUM('general','love','work','money','spiritual') NOT NULL,
   spread_id SMALLINT UNSIGNED NOT NULL,
   cards JSON NOT NULL,                     -- [{"card":12,"pos":0,"rev":true}], drawn server-side
-  unlock ENUM('daily','ad','credit','subscription','admin') NOT NULL,
+  unlock_type ENUM('daily','ad','credit','subscription','admin') NOT NULL,
   status ENUM('drawn','generating','done','failed','refused') NOT NULL DEFAULT 'drawn',
   ai_model VARCHAR(40) NULL,
   ai_text MEDIUMTEXT NULL,

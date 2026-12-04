@@ -46,5 +46,12 @@
   --luna-motion-ease: cubic-bezier(.2,.8,.2,1);
   --luna-max-width: 560px;
   --luna-card-ratio: 7 / 12;
+  --luna-max-width-wide: 1080px;
+  --luna-tabbar-h: 64px;
+  --luna-card-sm: 120px;
+  --luna-card-lg: 260px;
+  --luna-bg-glow: radial-gradient(ellipse at 50% -10%, #24321F 0%, transparent 60%);
+  --luna-bg-glass: rgba(15,21,18,.86);
+  --luna-velvet-glow: radial-gradient(ellipse at 50% 20%, #35274A, transparent 70%);
 }
 @media (prefers-reduced-motion: reduce) { :root { --luna-motion-flip: 0ms; --luna-motion-base: 0ms; } }

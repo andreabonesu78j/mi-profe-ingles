@@ -1,0 +1,35 @@
+<?php
+/**
+ * Plugin Name: Luminanima · Madame Luna
+ * Description: App de tarot de Madame Luna en /espiritualidad/: carta del día, biblioteca de las 78 cartas y, más adelante, lecturas con IA.
+ * Version: 0.1.0
+ * Requires at least: 6.3
+ * Requires PHP: 8.0
+ * Author: Luminanima
+ * Text Domain: luminanima-luna
+ * License: GPL-2.0-or-later
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+define( 'LUNA_VERSION', '0.1.0' );
+define( 'LUNA_DB_VERSION', '1' );
+define( 'LUNA_FILE', __FILE__ );
+define( 'LUNA_DIR', plugin_dir_path( __FILE__ ) );
+define( 'LUNA_URL', plugin_dir_url( __FILE__ ) );
+define( 'LUNA_BASE', 'espiritualidad' ); // the app lives at /espiritualidad/
+
+require_once LUNA_DIR . 'includes/class-luna-install.php';
+require_once LUNA_DIR . 'includes/class-luna-repo.php';
+require_once LUNA_DIR . 'includes/class-luna-rest.php';
+require_once LUNA_DIR . 'includes/class-luna-app.php';
+
+register_activation_hook( __FILE__, array( 'Luna_Install', 'activate' ) );
+register_deactivation_hook( __FILE__, array( 'Luna_Install', 'deactivate' ) );
+
+add_action( 'plugins_loaded', array( 'Luna_Install', 'maybe_upgrade' ) );
+add_action( 'rest_api_init', array( 'Luna_Rest', 'register' ) );
+Luna_App::init();
+
+// GDPR: remove the user's Madame Luna data when the WordPress user is deleted.
+add_action( 'delete_user', array( 'Luna_Repo', 'delete_user_data' ) );

@@ -1,0 +1,9 @@
+{
+  "name": "luminanima-luna-app",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/main.jsx --bundle --minify --format=iife --target=es2019 --jsx-factory=h --jsx-fragment=Fragment --outfile=../luminanima-luna/assets/app.js && node build-css.mjs"
+  },
+  "dependencies": { "preact": "^10.24.0" },
+  "devDependencies": { "esbuild": "^0.24.0" }
+}
