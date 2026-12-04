@@ -103,6 +103,7 @@ export function onLink(e) {
   if (!a || a.target || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   const url = new URL(a.href, location.href);
   if (url.origin !== location.origin || !url.pathname.startsWith(L.base)) return;
+  if (url.pathname === L.base) return; // the landing page is served by PHP: full page load
   e.preventDefault();
   navigate(url.pathname.slice(L.base.length));
 }

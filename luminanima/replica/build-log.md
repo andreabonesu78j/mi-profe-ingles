@@ -13,3 +13,4 @@
 Notes
 - The app page is standalone (no theme header/footer) and uses `template_include`, so LightStart maintenance mode still blocks it while the site is closed.
 - Front end is Preact + esbuild in `luna-plugin/app` (plain JSX for now, not TypeScript); build with `npm run build`.
+| Landing /espiritualidad/ | 2026-12-04 | done | — | SEO keywords from a research pass (tarot gratis, carta del día, significado de las cartas); FAQPage + WebPage JSON-LD; app home moved to /espiritualidad/hoy/; library accepts ?grupo=cups |

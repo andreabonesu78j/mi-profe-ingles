@@ -11,7 +11,32 @@ class Luna_App {
 		add_action( 'init', array( __CLASS__, 'add_rewrite' ) );
 		add_filter( 'query_vars', array( __CLASS__, 'query_vars' ) );
 		add_filter( 'template_include', array( __CLASS__, 'template' ), 99 );
+		add_action( 'init', array( __CLASS__, 'register_settings' ) );
 		add_filter( 'redirect_canonical', array( __CLASS__, 'no_canonical_redirect' ), 10, 2 );
+	}
+
+	/** luna_portrait_id: media-library id of Madame Luna's portrait (settable in the REST settings endpoint). */
+	public static function register_settings() {
+		register_setting(
+			'general',
+			'luna_portrait_id',
+			array( 'type' => 'integer', 'default' => 0, 'show_in_rest' => true, 'sanitize_callback' => 'absint' )
+		);
+	}
+
+	/** The portrait: the media-library image if set, else the bundled file, else none. */
+	public static function portrait() {
+		$id = (int) get_option( 'luna_portrait_id' );
+		if ( $id && wp_attachment_is_image( $id ) ) {
+			$img = wp_get_attachment_image_src( $id, 'large' );
+			if ( $img ) {
+				return array( 'src' => $img[0], 'w' => $img[1], 'h' => $img[2], 'srcset' => wp_get_attachment_image_srcset( $id, 'large' ) );
+			}
+		}
+		if ( file_exists( LUNA_DIR . 'assets/madame-luna.webp' ) ) {
+			return array( 'src' => LUNA_URL . 'assets/madame-luna.webp', 'w' => 800, 'h' => 1000, 'srcset' => '' );
+		}
+		return array( 'src' => '', 'w' => 0, 'h' => 0, 'srcset' => '' );
 	}
 
 	public static function add_rewrite() {
@@ -54,6 +79,7 @@ class Luna_App {
 			'noindex'     => false,
 		);
 		$simple = array(
+			'hoy'           => array( 'Hoy · Madame Luna', 'Tu carta del día y tus lecturas de tarot.' ),
 			'carta-del-dia' => array( 'Tu carta del día · Madame Luna', 'Saca una carta del tarot cada día y descubre qué te propone para hoy. Gratis.' ),
 			'cartas'        => array( 'Significado de las 78 cartas del tarot · Madame Luna', 'Arcanos mayores y menores: significado de cada carta del tarot, al derecho e invertida, con palabras clave.' ),
 			'preguntar'     => array( 'Pregúntale a Madame Luna', 'Haz tu pregunta al tarot y recibe una lectura personal.' ),
@@ -61,6 +87,10 @@ class Luna_App {
 			'cuenta'        => array( 'Tu cuenta · Madame Luna', 'Tu perfil, créditos y ajustes.' ),
 		);
 		if ( '' === $path ) {
+			$route['landing'] = true;
+			$route['title']   = LUNA_LANDING_TITLE;
+			$route['description'] = LUNA_LANDING_DESC;
+			$route['image']   = self::portrait()['src'];
 			return $route;
 		}
 		if ( isset( $simple[ $path ] ) ) {

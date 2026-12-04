@@ -23,6 +23,7 @@ $boot  = Luna_App::boot_data();
 <link rel="stylesheet" href="<?php echo esc_url( LUNA_URL . 'assets/app.css?v=' . $v ); ?>">
 </head>
 <body>
+<?php if ( ! empty( $route['landing'] ) ) : include LUNA_DIR . 'templates/landing.php'; else : ?>
 <div id="luna-app">
 	<noscript><div class="luna-noscript">
 		<p><a href="<?php echo esc_url( home_url( '/' ) ); ?>">Luminanima</a> · Madame Luna</p>
@@ -32,5 +33,6 @@ $boot  = Luna_App::boot_data();
 </div>
 <script>window.LUNA = <?php echo wp_json_encode( $boot ); ?>;</script>
 <script src="<?php echo esc_url( LUNA_URL . 'assets/app.js?v=' . $v ); ?>" defer></script>
+<?php endif; ?>
 </body>
 </html>

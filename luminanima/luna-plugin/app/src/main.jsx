@@ -27,7 +27,7 @@ function Icon({ name, size = 22 }) {
 
 const BACK = L.assets + 'cards/reverso.webp';
 const TABS = [
-  ['', 'Hoy', 'sun'],
+  ['hoy', 'Hoy', 'sun'],
   ['preguntar', 'Preguntar', 'sparkles'],
   ['diario', 'Diario', 'book'],
   ['cartas', 'Cartas', 'cards'],
@@ -54,7 +54,7 @@ function App() {
   }, [path]);
 
   let page;
-  if (path === '') page = <Home />;
+  if (path === 'hoy' || path === '') page = <Home />;
   else if (path === 'carta-del-dia') page = <Daily />;
   else if (path === 'cartas') page = <Library />;
   else if (top === 'cartas' && path.split('/').length === 2) page = <CardPage slug={path.split('/')[1]} />;
@@ -87,7 +87,7 @@ function App() {
     </div>
   );
 }
-const TITLES = { 'carta-del-dia': 'Tu carta del día', cartas: 'Las 78 cartas', preguntar: 'Preguntar', diario: 'Diario', cuenta: 'Cuenta' };
+const TITLES = { hoy: 'Hoy', 'carta-del-dia': 'Tu carta del día', cartas: 'Las 78 cartas', preguntar: 'Preguntar', diario: 'Diario', cuenta: 'Cuenta' };
 
 // ---------- primitives
 function TarotImg({ card, reversed, size = 'md', thumb }) {
@@ -238,7 +238,11 @@ const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 function Library() {
   const { cards, error, retry } = useCards();
   const [q, setQ] = useState('');
-  const [f, setF] = useState(() => sessionStorage.getItem('luna_filter') || 'all');
+  const [f, setF] = useState(() => {
+    const g = new URLSearchParams(location.search).get('grupo');
+    if (g && FILTERS.some(([k]) => k === g)) return g;
+    return sessionStorage.getItem('luna_filter') || 'all';
+  });
   useEffect(() => { try { sessionStorage.setItem('luna_filter', f); } catch (e) { /* ignore */ } }, [f]);
   const list = useMemo(() => {
     if (!cards) return [];
@@ -404,7 +408,7 @@ function NotFound() {
   return (
     <Fragment>
       <h1>Esta página no existe</h1>
-      <Empty title="Las cartas no encuentran este camino" action={<a class="btn primary" href={href('')}>Volver al inicio</a>}>
+      <Empty title="Las cartas no encuentran este camino" action={<a class="btn primary" href={href('hoy')}>Ir a Hoy</a>}>
         <p class="muted">Quizá el enlace cambió. Vuelve al inicio y sigue desde allí.</p>
       </Empty>
     </Fragment>
