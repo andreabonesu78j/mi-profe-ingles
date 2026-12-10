@@ -14,8 +14,9 @@ const Spread: React.FC<{question: string; cards: [Pick, Pick, Pick]}> = ({questi
   const fadeIn = ramp(f, 0, 12);
   const head = ramp(f, 4, 26);
   const flipAt = [50, 95, 140];
+  const out = 1 - ramp(f, 192, 204);
   return (
-    <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 0%, #4a1c3d 0%, #3a1530 35%, #0d1210 82%)', opacity: fadeIn}}>
+    <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 0%, #4a1c3d 0%, #3a1530 35%, #0d1210 82%)', opacity: fadeIn * out}}>
       <AbsoluteFill style={{background: 'linear-gradient(100deg, rgba(255,214,140,0) 30%, rgba(255,226,170,0.26) 50%, rgba(255,214,140,0) 70%)', filter: 'blur(26px)', mixBlendMode: 'screen'}} />
       <Motes count={45} seed="t" />
       <AbsoluteFill style={{alignItems: 'center', paddingTop: 200, textAlign: 'center', padding: '200px 70px 0'}}>
@@ -59,8 +60,8 @@ const Steps: React.FC = () => {
   return (
     <AbsoluteFill style={{background: INK, opacity: ramp(f, 0, 10) * out, justifyContent: 'center', padding: '0 110px'}}>
       <Motes count={40} seed="st" speedMul={0.7} />
-      <div style={{fontFamily: 'Cormorant', fontWeight: 600, fontSize: 84, color: GOLD_SOFT, marginBottom: 50, opacity: ramp(f, 2, 18)}}>Así de fácil</div>
-      {steps.map((t, i) => { const a = ramp(f, 14 + i * 14, 30 + i * 14);
+      <div style={{fontFamily: 'Cormorant', fontWeight: 600, fontSize: 84, color: GOLD_SOFT, marginBottom: 50, opacity: ramp(f, 10, 24)}}>Así de fácil</div>
+      {steps.map((t, i) => { const a = ramp(f, 20 + i * 14, 36 + i * 14);
         return <div key={i} style={{display: 'flex', alignItems: 'center', gap: 34, marginBottom: 44, opacity: a, transform: `translateX(${(1 - a) * -40}px)`}}>
           <div style={{width: 84, height: 84, borderRadius: '50%', border: `3px solid ${GOLD}`, display: 'grid', placeItems: 'center', fontFamily: 'Cormorant', fontSize: 52, color: GOLD}}>{i + 1}</div>
           <div style={{fontFamily: 'Manrope', fontSize: 46, color: IVORY}}>{t}</div>
