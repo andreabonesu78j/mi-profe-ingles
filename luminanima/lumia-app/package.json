@@ -1,7 +1,7 @@
 {
   "name": "lumia-tarot-app",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "scripts": {
     "build": "node build.mjs",
     "sync": "node build.mjs && npx cap sync android"
@@ -14,6 +14,8 @@
     "@capacitor/local-notifications": "^9.0.0",
     "@capacitor/splash-screen": "^9.0.2",
     "@capacitor/status-bar": "^9.0.2",
+    "@capgo/capacitor-native-biometric": "^9.0.0",
+    "@capgo/capacitor-social-login": "^9.0.2",
     "preact": "^10.29.8"
   },
   "devDependencies": {

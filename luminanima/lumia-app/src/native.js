@@ -1,19 +1,117 @@
-// Native extras for the Android/iOS app: daily reminder, haptics on card flips, status bar.
+// App shell for Android/iOS: restores the session (optionally behind fingerprint / face), offers Google sign-in,
+// the daily reminder and haptics, then starts the same Lumia Tarot screens the website uses.
 import { Capacitor } from '@capacitor/core';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { Haptics, ImpactStyle } from '@capacitor/haptics';
 import { StatusBar, Style } from '@capacitor/status-bar';
 import { SplashScreen } from '@capacitor/splash-screen';
 import { Browser } from '@capacitor/browser';
+import { SocialLogin } from '@capgo/capacitor-social-login';
+import { NativeBiometric, BiometryType } from '@capgo/capacitor-native-biometric';
 
+const L = window.LUNA;
 const native = Capacitor.isNativePlatform();
+const SERVER = 'luminanima.com';
+const BIO_KEY = 'lumia_bio';
 const REMINDER_ID = 9001;
-const MESSAGES = [
-  'Tu carta del día te espera ✦',
-  'Respira hondo: hoy tienes una carta nueva.',
-  'Las cartas tienen algo que contarte hoy.',
-];
 
+// ---------- small helpers
+async function rest(path, opts = {}) {
+  const headers = { 'Content-Type': 'application/json' };
+  if (L.token) { headers.Authorization = 'Bearer ' + L.token; headers['X-Lumia-Token'] = L.token; }
+  const res = await fetch(L.rest + path, { ...opts, headers });
+  let body = null;
+  try { body = await res.json(); } catch (e) { /* empty */ }
+  if (!res.ok) throw new Error((body && body.message) || 'No pudimos conectar. Revisa tu internet.');
+  return body;
+}
+const bioEnabled = () => localStorage.getItem(BIO_KEY) === '1';
+
+async function saveSession(token, user) {
+  await NativeBiometric.setCredentials({ server: SERVER, username: JSON.stringify(user), password: token });
+}
+async function readSession() {
+  const saved = await NativeBiometric.isCredentialsSaved({ server: SERVER }).catch(() => ({ isSaved: false }));
+  if (!saved.isSaved) return null;
+  const c = await NativeBiometric.getCredentials({ server: SERVER });
+  return { token: c.password, user: JSON.parse(c.username) };
+}
+async function clearSession() {
+  await NativeBiometric.deleteCredentials({ server: SERVER }).catch(() => {});
+  localStorage.removeItem(BIO_KEY);
+  Object.keys(localStorage).filter((k) => k.startsWith('luna_daily_')).forEach((k) => localStorage.removeItem(k));
+}
+
+async function bioAvailable() {
+  if (!native) return null;
+  const r = await NativeBiometric.isAvailable().catch(() => null);
+  if (!r || !r.isAvailable) return null;
+  if (r.biometryType === BiometryType.FACE_ID || r.biometryType === BiometryType.FACE_AUTHENTICATION) return 'cara';
+  if (r.biometryType === BiometryType.TOUCH_ID || r.biometryType === BiometryType.FINGERPRINT) return 'huella';
+  return 'huella o tu cara';
+}
+async function verify() {
+  await NativeBiometric.verifyIdentity({
+    reason: 'Entra a Lumia Tarot', title: 'Lumia Tarot', subtitle: 'Confirma que eres tú',
+    description: 'Usa tu huella o tu cara para abrir tus lecturas', negativeButtonText: 'Cancelar',
+  });
+}
+
+// ---------- what the screens call (window.LumiaNative)
+async function googleClientId() {
+  try {
+    const c = await rest('app/config');
+    if (c && c.google_client_id) { localStorage.setItem('lumia_gcid', c.google_client_id); return c.google_client_id; }
+  } catch (e) { /* offline: use the last one we saw */ }
+  return localStorage.getItem('lumia_gcid') || '';
+}
+let googleReady = null;
+async function signInGoogle() {
+  if (!native) throw new Error('El inicio de sesión con Google funciona en la app del teléfono.');
+  const id = await googleClientId();
+  if (!id) throw new Error('El inicio de sesión con Google todavía no está activado. Vuelve a intentarlo pronto.');
+  if (googleReady !== id) { await SocialLogin.initialize({ google: { webClientId: id, skipAuthOnlyAuthorizationAfterSignIn: true } }); googleReady = id; }
+  let res;
+  try {
+    res = await SocialLogin.login({ provider: 'google', options: {} });
+  } catch (e) {
+    throw new Error('No se completó el inicio de sesión con Google.');
+  }
+  const idToken = res && res.result && res.result.idToken;
+  if (!idToken) throw new Error('Google no devolvió tu cuenta. Inténtalo de nuevo.');
+  const out = await rest('auth/google', { method: 'POST', body: JSON.stringify({ id_token: idToken, device: 'Android' }) });
+  await saveSession(out.token, out.user);
+  L.token = out.token; L.user = out.user; L.locked = false;
+  return out;
+}
+async function unlock() {
+  await verify();
+  const s = await readSession();
+  if (!s) throw new Error('no session');
+}
+async function enableBio() {
+  await verify();
+  localStorage.setItem(BIO_KEY, '1');
+}
+async function disableBio() {
+  await verify();
+  localStorage.removeItem(BIO_KEY);
+}
+async function logout() {
+  try { await rest('auth/logout', { method: 'POST' }); } catch (e) { /* offline: forget it here anyway */ }
+  try { await SocialLogin.logout({ provider: 'google' }); } catch (e) { /* not signed in there */ }
+  await clearSession();
+}
+async function deleteAccount() {
+  await rest('account/delete', { method: 'POST', body: JSON.stringify({ confirm: 'BORRAR' }) });
+  try { await SocialLogin.logout({ provider: 'google' }); } catch (e) { /* ignore */ }
+  await clearSession();
+}
+
+window.LumiaNative = { signInGoogle, unlock, bioAvailable, bioEnabled, enableBio, disableBio, logout, deleteAccount, scheduleDailyReminder };
+
+// ---------- daily reminder
+const MESSAGES = ['Tu carta del día te espera ✦', 'Respira hondo: hoy tienes una carta nueva.', 'Las cartas tienen algo que contarte hoy.'];
 export async function scheduleDailyReminder(hour = 9, minute = 0) {
   if (!native) return false;
   let p = await LocalNotifications.checkPermissions();
@@ -22,49 +120,55 @@ export async function scheduleDailyReminder(hour = 9, minute = 0) {
   await LocalNotifications.cancel({ notifications: [{ id: REMINDER_ID }] });
   await LocalNotifications.schedule({
     notifications: [{
-      id: REMINDER_ID,
-      title: 'Lumia Tarot',
-      body: MESSAGES[new Date().getDate() % MESSAGES.length],
-      schedule: { on: { hour, minute }, allowWhileIdle: true },
-      smallIcon: 'ic_stat_lumia',
-      extra: { route: 'carta-del-dia' },
+      id: REMINDER_ID, title: 'Lumia Tarot', body: MESSAGES[new Date().getDate() % MESSAGES.length],
+      schedule: { on: { hour, minute }, allowWhileIdle: true }, smallIcon: 'ic_stat_lumia', extra: { route: 'carta-del-dia' },
     }],
   });
-  try { localStorage.setItem('lumia_reminder', JSON.stringify({ hour, minute })); } catch (e) { /* ignore */ }
   return true;
 }
+
+// ---------- start: restore the session, then load the screens
+async function boot() {
+  if (native) {
+    try {
+      const s = await readSession();
+      if (s) {
+        if (bioEnabled()) {
+          try { await verify(); L.token = s.token; L.user = s.user; } catch (e) { L.locked = true; }
+        } else { L.token = s.token; L.user = s.user; }
+      }
+    } catch (e) { /* no saved session */ }
+  }
+  if (L.locked && location.pathname !== '/entrar/') history.replaceState({}, '', '/entrar/');
+  const sc = document.createElement('script');
+  sc.src = '/app.js';
+  document.body.appendChild(sc);
+  if (native) setTimeout(() => SplashScreen.hide().catch(() => {}), 250);
+}
+boot();
 
 if (native) {
   StatusBar.setStyle({ style: Style.Dark }).catch(() => {});
   StatusBar.setBackgroundColor({ color: '#0d1210' }).catch(() => {});
-  window.addEventListener('load', () => setTimeout(() => SplashScreen.hide().catch(() => {}), 300));
-
-  // first launch: ask once for the daily reminder (9:00)
   if (!localStorage.getItem('lumia_reminder_asked')) {
     localStorage.setItem('lumia_reminder_asked', '1');
-    setTimeout(() => scheduleDailyReminder().catch(() => {}), 4000);
+    setTimeout(() => scheduleDailyReminder().catch(() => {}), 5000);
   }
-  // tapping the reminder opens the card of the day
   LocalNotifications.addListener('localNotificationActionPerformed', (a) => {
     const r = a.notification && a.notification.extra && a.notification.extra.route;
     if (r) location.href = '/' + r + '/';
   });
-
-  // a soft tap when a card turns, a light one on buttons
   document.addEventListener('click', (e) => {
     const t = e.target.closest && e.target.closest('.flip, .fan-card, .btn.primary');
-    if (!t) return;
-    Haptics.impact({ style: t.classList.contains('btn') ? ImpactStyle.Light : ImpactStyle.Medium }).catch(() => {});
+    if (t) Haptics.impact({ style: t.classList.contains('btn') ? ImpactStyle.Light : ImpactStyle.Medium }).catch(() => {});
   }, true);
-
-  // links to the website open in the in-app browser, not inside the app
+  // links to the website open in the in-app browser
   document.addEventListener('click', (e) => {
     const a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
     const url = new URL(a.href, location.href);
     if (url.origin === location.origin) return;
-    e.preventDefault();
-    e.stopPropagation();
+    e.preventDefault(); e.stopPropagation();
     Browser.open({ url: url.href, toolbarColor: '#0d1210' }).catch(() => { location.href = url.href; });
   }, true);
 }

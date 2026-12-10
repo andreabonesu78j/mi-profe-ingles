@@ -24,7 +24,7 @@ if (cards.length !== 78) throw new Error('expected 78 cards');
 const config = {
   base: '/', rest: SITE + 'wp-json/luna/v1/', nonce: '', assets: '/assets/', user: null,
   hub: SITE + 'espiritualidad-practica/', site: SITE,
-  login: SITE + 'espiritualidad/preguntar/', register: SITE + 'mi-cuenta/', logout: SITE,
+  login: '/entrar/', register: '/entrar/', logout: '/hoy/',
   privacy: SITE + 'privacidad/', version: 'app-' + VERSION, ai_ready: true, app: true,
 };
 fs.writeFileSync(path.join(WWW, 'config.js'),
@@ -47,7 +47,7 @@ fs.writeFileSync(path.join(WWW, 'index.html'), `<!doctype html>
 <style>.back-site{display:none}body{-webkit-tap-highlight-color:transparent;overscroll-behavior:none}</style>
 </head><body class="luna-app">
 <div id="luna-app"></div>
-<script src="/config.js"></script><script src="/native.js"></script><script src="/app.js" defer></script>
+<script src="/config.js"></script><script src="/native.js"></script>
 </body></html>
 `);
 console.log('www ready:', fs.readdirSync(WWW).join(', '));

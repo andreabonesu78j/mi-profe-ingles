@@ -3,11 +3,16 @@ import { useEffect, useState } from 'preact/hooks';
 
 export const L = window.LUNA || { base: '/espiritualidad/', rest: '/wp-json/luna/v1/', nonce: '', assets: '', user: null };
 
+/** The website signs requests with the WordPress nonce; the phone app with its own sign-in token. */
+function authHeaders() {
+  return L.token ? { Authorization: 'Bearer ' + L.token, 'X-Lumia-Token': L.token } : { 'X-WP-Nonce': L.nonce };
+}
+
 async function api(path, opts = {}) {
   const res = await fetch(L.rest + path, {
     credentials: 'same-origin',
     ...opts,
-    headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': L.nonce, ...(opts.headers || {}) },
+    headers: { 'Content-Type': 'application/json', ...authHeaders(), ...(opts.headers || {}) },
   });
   if (!res.ok) throw new Error('http ' + res.status);
   return res.json();
@@ -126,7 +131,7 @@ export function displayName() {
 export async function apiJson(path, opts = {}) {
   const res = await fetch(L.rest + path, {
     credentials: 'same-origin', ...opts,
-    headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': L.nonce },
+    headers: { 'Content-Type': 'application/json', ...authHeaders() },
   });
   let body = null;
   try { body = await res.json(); } catch (e) { /* empty */ }

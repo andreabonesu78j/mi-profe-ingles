@@ -64,6 +64,7 @@ function App() {
   else if (top === 'lectura' && path.split('/').length === 2) page = <Reading token={path.split('/')[1]} />;
   else if (path === 'diario') page = <Journal />;
   else if (path === 'cuenta') page = <Account />;
+  else if (path === 'entrar' && L.app) page = <SignIn />;
   else page = <NotFound />;
 
   return (
@@ -90,7 +91,7 @@ function App() {
     </div>
   );
 }
-const TITLES = { lectura: 'Tu lectura', hoy: 'Hoy', 'carta-del-dia': 'Tu carta del día', cartas: 'Las 78 cartas', preguntar: 'Preguntar', diario: 'Diario', cuenta: 'Cuenta' };
+const TITLES = { entrar: 'Entrar', lectura: 'Tu lectura', hoy: 'Hoy', 'carta-del-dia': 'Tu carta del día', cartas: 'Las 78 cartas', preguntar: 'Preguntar', diario: 'Diario', cuenta: 'Cuenta' };
 
 // ---------- primitives
 export function TarotImg({ card, reversed, size = 'md', thumb }) {
@@ -356,8 +357,10 @@ function Account() {
       <Fragment>
         <h1>Tu cuenta</h1>
         <div class="panel">
-          <p>Entra con la misma cuenta de la tienda Luminanima. Si aún no tienes una, créala gratis.</p>
-          <div class="row"><a class="btn primary" href={L.login}>Iniciar sesión</a><a class="btn secondary" href={L.register}>Crear cuenta</a></div>
+          <p>{L.app ? 'Entra con tu cuenta de Google. Si es tu primera vez, se crea gratis al momento.' : 'Entra con la misma cuenta de la tienda Luminanima. Si aún no tienes una, créala gratis.'}</p>
+          {L.app
+            ? <div class="row"><a class="btn primary" href={L.login}>Entrar o crear mi cuenta</a></div>
+            : <div class="row"><a class="btn primary" href={L.login}>Iniciar sesión</a><a class="btn secondary" href={L.register}>Crear cuenta</a></div>}
         </div>
       </Fragment>
     );
@@ -377,8 +380,94 @@ function Account() {
             <div><dt>Créditos</dt><dd>{me.credits}</dd></div>
           </dl>
         )}
-        <div class="row"><a class="btn secondary" href={L.register}>Mi cuenta en Luminanima</a><a class="btn ghost" href={L.logout}>Cerrar sesión</a></div>
+        {L.app ? <AppAccountActions /> : <div class="row"><a class="btn secondary" href={L.register}>Mi cuenta en Luminanima</a><a class="btn ghost" href={L.logout}>Cerrar sesión</a></div>}
       </div>
+    </Fragment>
+  );
+}
+
+// ---------- phone app: sign in with Google, unlock with fingerprint or face (window.LumiaNative comes from the app shell)
+const N = () => window.LumiaNative || {};
+function SignIn() {
+  const [busy, setBusy] = useState('');
+  const [err, setErr] = useState('');
+  const [askBio, setAskBio] = useState(null); // biometry label after a first sign-in
+  const go = () => { location.href = href('hoy'); };
+  const google = async () => {
+    setErr(''); setBusy('google');
+    try {
+      await N().signInGoogle();
+      const bio = await N().bioAvailable();
+      if (bio && !N().bioEnabled()) { setAskBio(bio); setBusy(''); return; }
+      go();
+    } catch (e) { setErr(e && e.message ? e.message : 'No pudimos entrar con Google. Inténtalo de nuevo.'); setBusy(''); }
+  };
+  const unlock = async () => {
+    setErr(''); setBusy('bio');
+    try { await N().unlock(); go(); } catch (e) { setErr('No pudimos confirmar que eres tú. Inténtalo de nuevo.'); setBusy(''); }
+  };
+  if (askBio) {
+    return (
+      <Fragment>
+        <h1>¡Ya estás dentro!</h1>
+        <div class="panel">
+          <p>¿Quieres entrar con tu {askBio} la próxima vez? Así nadie más podrá abrir tus lecturas en este teléfono.</p>
+          <div class="row">
+            <button class="btn primary" onClick={async () => { try { await N().enableBio(); } catch (e) { /* stays off */ } go(); }}>Sí, usar mi {askBio}</button>
+            <button class="btn ghost" onClick={go}>Ahora no</button>
+          </div>
+        </div>
+      </Fragment>
+    );
+  }
+  return (
+    <Fragment>
+      <h1>Entra a Lumia Tarot</h1>
+      <p class="lead">Con tu cuenta tienes una lectura de tres cartas gratis cada día y tu diario de lecturas.</p>
+      <div class="panel">
+        {L.locked && (
+          <button class="btn primary lg" style="width:100%" disabled={!!busy} onClick={unlock}>
+            {busy === 'bio' ? <span class="spin" /> : null}Entrar con tu huella o tu cara
+          </button>
+        )}
+        <button class={'btn lg ' + (L.locked ? 'secondary' : 'primary')} style="width:100%;margin-top:12px" disabled={!!busy} onClick={google}>
+          {busy === 'google' ? <span class="spin" /> : <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>}
+          Continuar con Google
+        </button>
+        {err && <p class="error" role="alert" style="margin-top:12px">{err}</p>}
+        <p class="small muted" style="margin-top:16px">Si es tu primera vez, se crea tu cuenta gratis con tu correo de Google. No publicamos nada en tu nombre. {L.privacy ? <a class="link" href={L.privacy}>Privacidad</a> : null}</p>
+      </div>
+    </Fragment>
+  );
+}
+function AppAccountActions() {
+  const [bio, setBio] = useState(null);
+  const [on, setOn] = useState(N().bioEnabled ? N().bioEnabled() : false);
+  const [msg, setMsg] = useState('');
+  useEffect(() => { N().bioAvailable && N().bioAvailable().then(setBio, () => {}); }, []);
+  const toggle = async () => {
+    setMsg('');
+    try { if (on) { await N().disableBio(); setOn(false); } else { await N().enableBio(); setOn(true); } } catch (e) { setMsg('No se pudo cambiar. Inténtalo de nuevo.'); }
+  };
+  const del = async () => {
+    const t = window.prompt('Esto borra tu cuenta, tus lecturas y tu diario para siempre. Escribe BORRAR para confirmar.');
+    if (t !== 'BORRAR') return;
+    try { await N().deleteAccount(); location.href = href('hoy'); } catch (e) { setMsg(e && e.message ? e.message : 'No pudimos borrar la cuenta.'); }
+  };
+  return (
+    <Fragment>
+      {bio && (
+        <div class="row">
+          <button class="btn secondary" role="switch" aria-checked={on ? 'true' : 'false'} onClick={toggle}>
+            {on ? 'Entrar con ' + bio + ': activado' : 'Entrar con mi ' + bio}
+          </button>
+        </div>
+      )}
+      <div class="row">
+        <button class="btn ghost" onClick={async () => { await N().logout(); location.href = href('hoy'); }}>Cerrar sesión</button>
+        <button class="btn ghost" style="color:var(--luna-danger)" onClick={del}>Borrar mi cuenta</button>
+      </div>
+      {msg && <p class="error" role="alert">{msg}</p>}
     </Fragment>
   );
 }
