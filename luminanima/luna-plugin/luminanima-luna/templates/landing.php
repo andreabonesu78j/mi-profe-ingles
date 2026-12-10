@@ -51,7 +51,7 @@ $page_ld = array(
 	<header class="top">
 		<a class="brand" href="<?php echo $u( '' ); ?>" aria-current="page">
 			<svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
-			<span>Madame Luna</span>
+			<span>Lumia Tarot</span>
 		</a>
 		<nav class="tabs-top" aria-label="Secciones">
 			<?php foreach ( $nav as $p => $label ) : ?>

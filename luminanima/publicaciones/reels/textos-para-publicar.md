@@ -1,4 +1,4 @@
-# Serie de reels · Tarot de Luminanima
+# Serie de reels · Lumia Tarot de Luminanima.com
 
 Formato: vertical 1080×1920 (Reels, TikTok, Shorts). Música original generada con código.
 Todos llevan la nota "Imagen ilustrativa (IA)".
@@ -14,7 +14,7 @@ Todos llevan la nota "Imagen ilustrativa (IA)".
 
 **Texto para publicar (ejemplo, El Sol):**
 > ☀️ Tu carta de hoy es El Sol: la alegría te encuentra. ¿Qué carta te toca a ti? Sácala gratis en luminanima.com ✨
-> #tarot #cartadeldia #tarotgratis #espiritualidad #luminanima
+> #tarot #cartadeldia #tarotgratis #espiritualidad #lumiatarot #luminanima
 
 ## Tres cartas: una respuesta a tu pregunta (20 s)
 
@@ -25,7 +25,7 @@ Todos llevan la nota "Imagen ilustrativa (IA)".
 
 **Texto para publicar (ejemplo):**
 > 🔮 ¿Tienes una pregunta que no te deja dormir? Escríbela, elige tres cartas y recibe tu lectura de pasado, presente y futuro al momento. Gratis en luminanima.com
-> #tarot #lecturadetarot #tarotgratis #tarotamor #luminanima
+> #tarot #lecturadetarot #tarotgratis #tarotamor #lumiatarot #luminanima
 
 Nota: presentamos el tarot como guía para reflexionar, no como predicción garantizada.
 

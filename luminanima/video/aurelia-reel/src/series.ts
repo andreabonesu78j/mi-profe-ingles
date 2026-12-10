@@ -1,5 +1,5 @@
 // La serie de reels: cambia aquí el texto o la carta y vuelve a renderizar.
-export const BRAND = 'Tarot de Luminanima';
+export const BRAND = 'Lumia Tarot';
 export const daily = [
   {id: 'Dia01-LaEstrella', card: 'cards/17-la-estrella.webp', cardName: 'La Estrella', message: 'la esperanza vuelve', l1: 'Haz tu pregunta con calma…', l2: 'las cartas te escuchan.'},
   {id: 'Dia02-ElSol', card: 'cards/19-el-sol.webp', cardName: 'El Sol', message: 'la alegría te encuentra', l1: 'Respira y piensa en tu día…', l2: 'hay luz esperándote.'},

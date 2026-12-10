@@ -5,14 +5,14 @@
 defined( 'ABSPATH' ) || exit;
 
 define( 'LUNA_LANDING_TITLE', 'Tarot gratis: carta del día y significado de las cartas' );
-define( 'LUNA_LANDING_DESC', 'Saca gratis tu carta del día con Madame Luna y descubre el significado de las 78 cartas del tarot, al derecho e invertidas. Sin registro.' );
+define( 'LUNA_LANDING_DESC', 'Saca gratis tu carta del día con Lumia Tarot y descubre el significado de las 78 cartas del tarot, al derecho e invertidas. Sin registro.' );
 
 function luna_landing_content() {
 	return array(
 		'eyebrow' => 'Tarot online gratis, en español',
-		'h1'      => 'Tarot gratis con Madame Luna: saca tu carta del día',
-		'lead'    => 'Gratis de verdad: sin llamadas, sin registro y sin letra pequeña. Saca tu carta del tarot del día, aprende el significado de las 78 cartas y, muy pronto, haz tu tirada de pasado, presente y futuro con Madame Luna.',
-		'portrait_alt'     => 'Madame Luna, tarotista de Luminanima, sentada ante una mesa de terciopelo con cartas del tarot, velas y una bola de cristal',
+		'h1'      => 'Lumia Tarot: tarot gratis y tu carta del día',
+		'lead'    => 'Gratis de verdad: sin llamadas, sin registro y sin letra pequeña. Saca tu carta del tarot del día, aprende el significado de las 78 cartas y, muy pronto, haz tu tirada de pasado, presente y futuro con Lumia Tarot.',
+		'portrait_alt'     => 'La guía de Lumia Tarot, sentada ante una mesa de terciopelo con cartas del tarot, velas y una bola de cristal',
 		'portrait_caption' => 'Imagen ilustrativa',
 
 		'features' => array(
@@ -31,7 +31,7 @@ function luna_landing_content() {
 			array(
 				'path'  => 'preguntar',
 				'title' => 'Tirada de pasado, presente y futuro',
-				'text'  => 'Escribe tu pregunta, elige tres cartas boca abajo y recibe la lectura de Madame Luna, preparada con inteligencia artificial.',
+				'text'  => 'Escribe tu pregunta, elige tres cartas boca abajo y recibe tu lectura de Lumia Tarot, preparada con inteligencia artificial.',
 				'cta'   => 'Muy pronto',
 				'soon'  => true,
 			),
@@ -55,23 +55,23 @@ function luna_landing_content() {
 			array( 'Escucha lo que te dice', 'Lee su significado y quédate con una idea para tu día. Al día siguiente, compara.' ),
 		),
 
-		'about_h2' => 'Quién es Madame Luna',
+		'about_h2' => 'Qué es Lumia Tarot',
 		'about'    => array(
-			'Madame Luna es la tarotista de Luminanima: una guía cálida que lee las cartas para ayudarte a mirar tu situación con calma y encontrar tus propias respuestas.',
+			'Lumia Tarot es el tarot de Luminanima.com: una guía cálida que lee las cartas para ayudarte a mirar tu situación con calma y encontrar tus propias respuestas.',
 			'Es un personaje creado por Luminanima. Los textos de las cartas los escribimos nosotros, y las lecturas personales que llegarán pronto se generan con inteligencia artificial: siempre te lo diremos con claridad.',
 			'Las ilustraciones de la baraja son las de Pamela Colman Smith (1909), hoy de dominio público, con un marco dorado y colores de Luminanima.',
 		),
 
 		'faq_h2' => 'Preguntas frecuentes sobre el tarot',
 		'reversed_h2' => '¿Qué significa una carta invertida?',
-		'reversed'    => 'Cuando una carta sale al revés decimos que está invertida. No todas las escuelas la leen igual: para algunas significa lo contrario; para Madame Luna suele indicar que la energía de la carta está bloqueada, retrasada o vuelta hacia dentro. Por eso cada carta de nuestra biblioteca tiene sus dos significados.',
+		'reversed'    => 'Cuando una carta sale al revés decimos que está invertida. No todas las escuelas la leen igual: para algunas significa lo contrario; para Lumia Tarot suele indicar que la energía de la carta está bloqueada, retrasada o vuelta hacia dentro. Por eso cada carta de nuestra biblioteca tiene sus dos significados.',
 		'faq'    => array(
 			array( '¿La carta del día es gratis?', 'Sí, y no necesitas registrarte. Puedes sacar una carta al día sin pagar nada. Si creas tu cuenta, además guardamos tus cartas y tu racha de días.' ),
 			array( '¿Qué significa que una carta salga invertida?', 'Una carta invertida aparece al revés. Suele indicar que su energía está bloqueada, retrasada o vuelta hacia dentro. En cada carta te explicamos los dos significados.' ),
 			array( '¿Cuántas cartas tiene el tarot?', 'El tarot tiene 78 cartas: 22 arcanos mayores, que hablan de las grandes etapas de la vida, y 56 arcanos menores, divididos en cuatro palos: bastos, copas, espadas y oros.' ),
 			array( '¿El tarot predice el futuro?', 'Aquí usamos el tarot como una herramienta para reflexionar, no como una predicción. Las cartas te ayudan a ver tu situación desde otro ángulo; las decisiones siempre son tuyas.' ),
 			array( '¿Cómo funciona una tirada de pasado, presente y futuro?', 'Se sacan tres cartas: la primera habla de lo que te trajo hasta aquí, la segunda de tu momento actual y la tercera de hacia dónde va la situación si nada cambia. La carta del centro es la clave de la lectura.' ),
-			array( '¿Cómo funcionará la lectura con inteligencia artificial?', 'Muy pronto podrás pedir una lectura personal: las cartas se sacan al azar en nuestro servidor y la inteligencia artificial escribe la interpretación con la voz de Madame Luna. La primera se desbloquea gratis viendo un anuncio corto y siempre te diremos el precio antes de cobrar nada.' ),
+			array( '¿Cómo funcionará la lectura con inteligencia artificial?', 'Muy pronto podrás pedir una lectura personal: las cartas se sacan al azar en nuestro servidor y la inteligencia artificial escribe la interpretación con la voz de Lumia Tarot. La primera se desbloquea gratis viendo un anuncio corto y siempre te diremos el precio antes de cobrar nada.' ),
 			array( '¿Cómo hago una buena pregunta al tarot?', 'Las preguntas abiertas funcionan mejor que las de sí o no. Por ejemplo, en vez de “¿volverá?”, prueba con “¿qué necesito entender de esta relación?”.' ),
 			array( '¿Puedo consultar el tarot para temas de salud o dinero?', 'Puedes reflexionar sobre cualquier tema, pero para decisiones de salud, dinero o legales consulta siempre a un profesional.' ),
 		),

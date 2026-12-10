@@ -1,6 +1,6 @@
 {
   "name": "luminanima/luna",
-  "description": "Madame Luna plugin dependencies",
+  "description": "Lumia Tarot plugin dependencies",
   "type": "wordpress-plugin",
   "require": { "php": ">=8.1", "anthropic-ai/sdk": "^1", "guzzlehttp/guzzle": "^7" },
   "config": { "optimize-autoloader": true, "platform": { "php": "8.1.0" } }

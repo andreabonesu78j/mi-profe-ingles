@@ -26,7 +26,7 @@ $boot  = Luna_App::boot_data();
 <?php if ( ! empty( $route['landing'] ) ) : include LUNA_DIR . 'templates/landing.php'; else : ?>
 <div id="luna-app">
 	<noscript><div class="luna-noscript">
-		<p><a href="<?php echo esc_url( home_url( '/' ) ); ?>">Luminanima</a> · Madame Luna</p>
+		<p><a href="<?php echo esc_url( home_url( '/' ) ); ?>">Luminanima</a> · Lumia Tarot</p>
 		<?php echo $route['html']; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped when built in Luna_App::route ?>
 		<p>Activa JavaScript para sacar tu carta del día.</p>
 	</div></noscript>

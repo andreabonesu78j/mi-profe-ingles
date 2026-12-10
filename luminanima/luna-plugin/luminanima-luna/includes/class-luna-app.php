@@ -15,7 +15,7 @@ class Luna_App {
 		add_filter( 'redirect_canonical', array( __CLASS__, 'no_canonical_redirect' ), 10, 2 );
 	}
 
-	/** luna_portrait_id: media-library id of Madame Luna's portrait (settable in the REST settings endpoint). */
+	/** luna_portrait_id: media-library id of the Lumia Tarot portrait (settable in the REST settings endpoint). */
 	public static function register_settings() {
 		register_setting(
 			'general',
@@ -78,19 +78,19 @@ class Luna_App {
 		$base  = home_url( '/' . LUNA_BASE . '/' );
 		$route = array(
 			'status'      => 200,
-			'title'       => 'Madame Luna · Tarot y espiritualidad | Luminanima',
-			'description' => 'Tu carta del día gratis, el significado de las 78 cartas del tarot y lecturas personales con Madame Luna.',
+			'title'       => 'Lumia Tarot · Tarot gratis y espiritualidad | Luminanima',
+			'description' => 'Tu carta del día gratis, el significado de las 78 cartas del tarot y lecturas personales con Lumia Tarot.',
 			'canonical'   => $base,
 			'html'        => '',
 			'noindex'     => false,
 		);
 		$simple = array(
-			'hoy'           => array( 'Hoy · Madame Luna', 'Tu carta del día y tus lecturas de tarot.' ),
-			'carta-del-dia' => array( 'Tu carta del día · Madame Luna', 'Saca una carta del tarot cada día y descubre qué te propone para hoy. Gratis.' ),
-			'cartas'        => array( 'Significado de las 78 cartas del tarot · Madame Luna', 'Arcanos mayores y menores: significado de cada carta del tarot, al derecho e invertida, con palabras clave.' ),
-			'preguntar'     => array( 'Pregúntale a Madame Luna', 'Haz tu pregunta al tarot y recibe una lectura personal.' ),
-			'diario'        => array( 'Tu diario de tarot · Madame Luna', 'Tus lecturas y notas guardadas.' ),
-			'cuenta'        => array( 'Tu cuenta · Madame Luna', 'Tu perfil, créditos y ajustes.' ),
+			'hoy'           => array( 'Hoy · Lumia Tarot', 'Tu carta del día y tus lecturas de tarot.' ),
+			'carta-del-dia' => array( 'Tu carta del día · Lumia Tarot', 'Saca una carta del tarot cada día y descubre qué te propone para hoy. Gratis.' ),
+			'cartas'        => array( 'Significado de las 78 cartas del tarot · Lumia Tarot', 'Arcanos mayores y menores: significado de cada carta del tarot, al derecho e invertida, con palabras clave.' ),
+			'preguntar'     => array( 'Pregúntale a Lumia Tarot', 'Haz tu pregunta al tarot y recibe una lectura personal.' ),
+			'diario'        => array( 'Tu diario de tarot · Lumia Tarot', 'Tus lecturas y notas guardadas.' ),
+			'cuenta'        => array( 'Tu cuenta · Lumia Tarot', 'Tu perfil, créditos y ajustes.' ),
 		);
 		if ( '' === $path ) {
 			$route['landing']     = true;
@@ -120,7 +120,7 @@ class Luna_App {
 		if ( preg_match( '#^cartas/([a-z0-9-]{2,40})$#', $path, $m ) ) {
 			$c = Luna_Repo::card_by_slug( $m[1] );
 			if ( $c ) {
-				$route['title']       = $c['name'] . ': significado en el tarot · Madame Luna | Luminanima';
+				$route['title']       = $c['name'] . ': significado en el tarot · Lumia Tarot | Luminanima';
 				$route['description'] = wp_trim_words( $c['up'], 26, '…' );
 				$route['canonical']   = $base . 'cartas/' . $c['slug'] . '/';
 				$route['image']       = $c['img'];
@@ -132,7 +132,7 @@ class Luna_App {
 			}
 		}
 		$route['status']  = 404;
-		$route['title']   = 'Página no encontrada · Madame Luna | Luminanima';
+		$route['title']   = 'Página no encontrada · Lumia Tarot | Luminanima';
 		$route['noindex'] = true;
 		return $route;
 	}

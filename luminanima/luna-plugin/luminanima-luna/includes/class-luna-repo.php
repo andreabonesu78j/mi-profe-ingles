@@ -249,7 +249,7 @@ class Luna_Repo {
 			return new WP_Error( 'luna_limit', 'Ya usaste tu lectura gratis de hoy. Vuelve mañana.', array( 'status' => 402 ) );
 		}
 		if ( 'daily' === $allow['unlock'] && self::global_free_today() >= self::GLOBAL_DAY_CAP ) {
-			return new WP_Error( 'luna_busy', 'Madame Luna ha leído muchas cartas hoy. Vuelve mañana, por favor.', array( 'status' => 429 ) );
+			return new WP_Error( 'luna_busy', 'Lumia Tarot ha leído muchas cartas hoy. Vuelve mañana, por favor.', array( 'status' => 429 ) );
 		}
 		$n     = $spread['card_count'];
 		$picks = array_values( array_unique( array_map( 'intval', (array) $picks ) ) );

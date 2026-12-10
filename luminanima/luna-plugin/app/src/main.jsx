@@ -51,7 +51,7 @@ function App() {
   useEffect(() => {
     if (path !== top) return; // card pages set their own title
     const t = document.querySelector('meta[name=description]');
-    document.title = TITLES[top] ? TITLES[top] + ' · Madame Luna | Luminanima' : 'Madame Luna · Tarot y espiritualidad | Luminanima';
+    document.title = TITLES[top] ? TITLES[top] + ' · Lumia Tarot | Luminanima' : 'Lumia Tarot · Tarot y espiritualidad | Luminanima';
     if (t && top === '') t.setAttribute('content', 'Tu carta del día gratis y el significado de las 78 cartas del tarot.');
   }, [path]);
 
@@ -70,7 +70,7 @@ function App() {
     <div class="shell" onClick={onLink}>
       <a class="skip" href="#luna-main">Saltar al contenido</a>
       <header class="top">
-        <a class="brand" href={href('')}><Icon name="moon" size={20} /><span>Madame Luna</span></a>
+        <a class="brand" href={href('')}><Icon name="moon" size={20} /><span>Lumia Tarot</span></a>
         <nav class="tabs-top" aria-label="Secciones">
           {TABS.map(([p, label]) => <a href={href(p)} aria-current={top === p ? 'page' : undefined}>{label}</a>)}
         </nav>
@@ -167,7 +167,7 @@ function Home() {
       <div class="tiles">
         <a class="tile" href={href('preguntar')}>
           <Icon name="sparkles" />
-          <span><strong>Pregúntale a Madame Luna</strong><span class="muted">Una lectura de tres cartas para tu pregunta</span></span>
+          <span><strong>Pregúntale a Lumia Tarot</strong><span class="muted">Una lectura de tres cartas para tu pregunta</span></span>
           {!L.ai_ready && <span class="badge">Muy pronto</span>}
         </a>
         <a class="tile" href={href('cartas')}>
@@ -305,7 +305,7 @@ function CardPage({ slug }) {
   useEffect(() => setRev(false), [slug]);
   const found = cards ? cards.find((x) => x.slug === slug) : null;
   useEffect(() => {
-    if (found) document.title = found.name + ': significado en el tarot · Madame Luna | Luminanima';
+    if (found) document.title = found.name + ': significado en el tarot · Lumia Tarot | Luminanima';
   }, [found]);
   if (error) return <ErrorBox retry={retry} />;
   if (!cards) return <div class="detail"><div class="skel big" /><div class="skel line" /><div class="skel line" /></div>;

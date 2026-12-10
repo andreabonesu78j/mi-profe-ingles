@@ -49,9 +49,9 @@ export const Intro: React.FC<{brand: string}> = ({brand}) => {
       <div style={{opacity: 1 - title * 0.85}}><Motes count={90} seed="intro" pull={pull * (1 - burst)} speedMul={0.6} /></div>
       <AbsoluteFill style={{background: `radial-gradient(circle at 50% 50%, rgba(255,220,150,${0.55 * burst * (1 - title * 0.6)}) 0%, rgba(255,200,120,0) ${20 + burst * 40}%)`}} />
       <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', textAlign: 'center'}}>
-        <div style={{fontFamily: 'Manrope', color: GOLD, letterSpacing: 16, fontSize: 30, textTransform: 'uppercase', opacity: title}}>Luminanima</div>
-        <div style={{fontFamily: 'Cormorant', fontWeight: 600, fontSize: 120, lineHeight: 1.02, marginTop: 24, padding: '0 60px',
+        <div style={{fontFamily: 'Cormorant', fontWeight: 600, fontSize: 130, lineHeight: 1.02, padding: '0 60px',
           opacity: title, transform: `scale(${0.92 + 0.08 * title})`, filter: `blur(${(1 - title) * 12}px)`, ...goldText(interpolate(f, [40, 95], [120, -60]))}}>{brand}</div>
+        <div style={{fontFamily: 'Manrope', color: GOLD, letterSpacing: 10, fontSize: 30, textTransform: 'uppercase', marginTop: 28, opacity: ramp(f, 54, 76)}}>de Luminanima.com</div>
       </AbsoluteFill>
     </AbsoluteFill>
   );
@@ -113,10 +113,8 @@ export const Portrait: React.FC<{l1?: string; l2?: string; l3?: string[]}> = ({l
 // Escena 3: tres cartas llegan; la del centro se voltea en la luz
 export const CardBack: React.FC = () => (
   <div style={{position: 'absolute', inset: 0, borderRadius: 18, backfaceVisibility: 'hidden', overflow: 'hidden',
-    background: `radial-gradient(circle at 50% 50%, transparent 26%, rgba(214,175,91,.9) 26.6%, transparent 27.6%), radial-gradient(circle at 50% 50%, transparent 38%, rgba(214,175,91,.5) 38.6%, transparent 39.6%), linear-gradient(160deg,#18231d,#0b100d)`,
     boxShadow: '0 40px 70px -20px rgba(0,0,0,.9), 0 0 0 2px rgba(214,175,91,.55)'}}>
-    <div style={{position: 'absolute', inset: 12, border: '2px solid rgba(214,175,91,.7)', borderRadius: 12}} />
-    <div style={{position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', color: GOLD, fontSize: 64}}>✦</div>
+    <Img src={staticFile('cards/reverso.webp')} style={{width: '100%', height: '100%', objectFit: 'cover', display: 'block'}} />
   </div>
 );
 const Cards: React.FC<{card: string; cardName: string; message: string}> = ({card, cardName, message}) => {
@@ -179,6 +177,7 @@ export const Outro: React.FC<{brand: string; line?: string}> = ({brand, line = '
       <Motes count={60} seed="o" speedMul={0.8} />
       <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', textAlign: 'center'}}>
         <div style={{fontFamily: 'Cormorant', fontWeight: 600, fontSize: 104, lineHeight: 1.05, padding: '0 70px', opacity: b, ...goldText(interpolate(f, [0, 75], [100, -60]))}}>{brand}</div>
+        <div style={{fontFamily: 'Manrope', color: GOLD, letterSpacing: 8, fontSize: 26, textTransform: 'uppercase', marginTop: 14, opacity: b}}>de Luminanima.com</div>
         <div style={{fontFamily: 'Manrope', fontSize: 40, color: IVORY, marginTop: 30, opacity: b}}>{line}</div>
         <div style={{marginTop: 70, opacity: c, transform: `scale(${pulse})`, position: 'relative', overflow: 'hidden', borderRadius: 999,
           background: GOLD, color: '#1b1408', fontFamily: 'Manrope', fontSize: 44, padding: '30px 64px'}}>

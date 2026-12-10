@@ -46,7 +46,7 @@ export function Ask() {
   if (!L.user) {
     return (
       <Fragment>
-        <h1>Pregúntale a Madame Luna</h1>
+        <h1>Pregúntale a Lumia Tarot</h1>
         <Empty title="Tu primera lectura es gratis" action={<div class="row center"><a class="btn primary lg" href={L.register}>Crear mi cuenta gratis</a><a class="btn secondary" href={L.login}>Ya tengo cuenta</a></div>}>
           <p class="muted">Con tu cuenta tienes una lectura de tres cartas gratis cada día, y tus lecturas quedan guardadas en tu diario. Sin tarjeta, sin suscripción.</p>
         </Empty>
@@ -56,18 +56,18 @@ export function Ask() {
   if (!L.ai_ready) {
     return (
       <Fragment>
-        <h1>Pregúntale a Madame Luna</h1>
+        <h1>Pregúntale a Lumia Tarot</h1>
         <Empty title="Muy pronto" action={<a class="btn primary lg" href={href('carta-del-dia')}>Sacar mi carta del día</a>}>
-          <p class="muted">Madame Luna está preparando sus lecturas personales. Mientras tanto, tu carta del día ya está aquí.</p>
+          <p class="muted">Lumia Tarot está preparando sus lecturas personales. Mientras tanto, tu carta del día ya está aquí.</p>
         </Empty>
       </Fragment>
     );
   }
-  if (me === undefined) return <Fragment><h1>Pregúntale a Madame Luna</h1><div class="skel line" /><div class="skel line" /></Fragment>;
+  if (me === undefined) return <Fragment><h1>Pregúntale a Lumia Tarot</h1><div class="skel line" /><div class="skel line" /></Fragment>;
   if (me && me.free_left < 1 && step === 'question') {
     return (
       <Fragment>
-        <h1>Pregúntale a Madame Luna</h1>
+        <h1>Pregúntale a Lumia Tarot</h1>
         <Empty title="Ya hiciste tu lectura de hoy" action={<div class="row center"><a class="btn primary" href={href('diario')}>Releer mis lecturas</a><a class="btn secondary" href={href('carta-del-dia')}>Mi carta del día</a></div>}>
           <p class="muted">Tienes una lectura gratis cada día. Mañana te espera otra.</p>
         </Empty>
@@ -95,7 +95,7 @@ export function Ask() {
   if (step === 'question') {
     return (
       <Fragment>
-        <h1>Pregúntale a Madame Luna</h1>
+        <h1>Pregúntale a Lumia Tarot</h1>
         <p class="lead">Escribe con calma lo que quieres entender. Después elegirás tres cartas boca abajo.</p>
         <form class="ask" onSubmit={(e) => { e.preventDefault(); if (ok) setStep('pick'); }}>
           <label class="field" for="luna-q"><strong>Tu pregunta</strong></label>
@@ -173,7 +173,7 @@ export function Ask() {
           );
         })}
       </ol>
-      {done && <button class="btn primary lg" onClick={() => navigate('lectura/' + reading.token)}>Recibir la lectura de Madame Luna</button>}
+      {done && <button class="btn primary lg" onClick={() => navigate('lectura/' + reading.token)}>Recibir mi lectura de Lumia Tarot</button>}
     </Fragment>
   );
 }
@@ -253,7 +253,7 @@ export function Reading({ token }) {
       <Fragment>
         <h1>Tu lectura</h1>
         <div class="panel">
-          <p>Madame Luna no puede leer las cartas sobre esta pregunta. No cuenta como tu lectura del día.</p>
+          <p>Lumia Tarot no puede leer las cartas sobre esta pregunta. No cuenta como tu lectura del día.</p>
           <p class="muted">Si estás pasando por un momento difícil, habla con alguien de confianza o con un profesional. En una emergencia, llama a los servicios de emergencia de tu país.</p>
           <a class="btn secondary" href={href('preguntar')}>Hacer otra pregunta</a>
         </div>
@@ -290,7 +290,7 @@ export function Reading({ token }) {
           <p>{t.together}</p>
         </section>
         <section class="advice velvet">
-          <h2>Un consejo de Madame Luna</h2>
+          <h2>Un consejo de Lumia Tarot</h2>
           <p>{t.advice}</p>
         </section>
         <p class="foot-note small muted">{AI_NOTE}</p>
@@ -317,7 +317,7 @@ function Waiting({ reading, cards, started }) {
   return (
     <div class="wait" role="status" aria-live="polite">
       <div class="flame" aria-hidden="true" /><div class="candle" aria-hidden="true" />
-      <p><strong>Madame Luna está leyendo tus cartas.</strong></p>
+      <p><strong>Lumia Tarot está leyendo tus cartas.</strong></p>
       <p class="muted">{slow ? 'Casi está… Tu lectura se guardará en tu diario aunque cierres la app.' : 'Puede tardar hasta 60 segundos. No cierres esta pantalla.'}</p>
       <p class="small wait-line">{c.position}: {card.name}{c.reversed ? ' invertida' : ''} habla de {kw.trim()}…</p>
     </div>

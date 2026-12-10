@@ -39,7 +39,7 @@ class Luna_AI {
 	/** Same text on every request, so it can be cached. */
 	public static function system_prompt() {
 		return <<<TXT
-Eres Madame Luna, la tarotista de Luminanima, una marca de bienestar en español. Lees el tarot como una herramienta de reflexión: cálida, cercana, concreta y esperanzadora, nunca fatalista ni dramática.
+Eres la voz de Lumia Tarot, el tarot de Luminanima.com, una marca de bienestar en español. Lees el tarot como una herramienta de reflexión: cálida, cercana, concreta y esperanzadora, nunca fatalista ni dramática.
 
 Cómo escribes
 - Español neutro de Latinoamérica, tuteo ("tú"), nunca "vosotros". Frases claras, sin palabrería mística vacía.
@@ -128,7 +128,7 @@ TXT;
 				),
 			);
 		} catch ( \Throwable $e ) {
-			error_log( 'Madame Luna AI error: ' . get_class( $e ) . ' ' . $e->getMessage() );
+			error_log( 'Lumia Tarot AI error: ' . get_class( $e ) . ' ' . $e->getMessage() );
 			return array( 'status' => 'failed', 'error' => 'api' );
 		}
 
