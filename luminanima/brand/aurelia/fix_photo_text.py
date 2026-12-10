@@ -16,9 +16,9 @@ img = cv2.cvtColor(np.array(Image.open(src).convert('RGB')), cv2.COLOR_RGB2BGR)
 ZONES = [
     dict(name='cartel', rects=[(1531, 665, 76, 38, 0), (1530, 705, 90, 38, 0), (1528, 750, 70, 40, 0), (1526, 783, 136, 36, 0)], mode='bright', thr=28,
          angle=0, lines=[('TAROT', 40, 665), ('LUZ DEL', 33, 706), ('ALMA', 40, 750), ('LUMINANIMA', 21, 784)], cx=1527, box=(1458, 640, 1596, 804)),
-    dict(name='libro2', fixcolor=(196, 150, 92), box=(40, 963, 175, 1000), mode='bright', thr=22, angle=1.2, lines=[('ASTROLOGÍA', 22, 982)], cx=106),
-    dict(name='libro3', fixcolor=(196, 150, 92), box=(26, 1003, 212, 1042), mode='bright', thr=22, angle=1.6, lines=[('EL LIBRO DEL ALMA', 19, 1023)], cx=118),
-    dict(name='libro4', fixcolor=(196, 150, 92), box=(55, 1044, 196, 1082), mode='bright', thr=22, angle=1.2, lines=[('LUMINANIMA', 21, 1063)], cx=125),
+    dict(name='libro2', fixcolor=(196, 150, 92), box=(38, 963, 178, 1005), mode='bright', thr=22, angle=5.5, lines=[('ASTROLOGÍA', 22, 984)], cx=106),
+    dict(name='libro3', fixcolor=(196, 150, 92), box=(26, 1005, 214, 1050), mode='bright', thr=22, angle=7.5, lines=[('EL LIBRO DEL ALMA', 19, 1028)], cx=118),
+    dict(name='libro4', fixcolor=(196, 150, 92), box=(55, 1046, 198, 1090), mode='bright', thr=22, angle=7, lines=[('LUMINANIMA', 21, 1070)], cx=125),
     dict(name='carta1', rects=[(484, 1791, 146, 19, -8.5)], mode='dark', thr=30, angle=-8.5, lines=[('LA SACERDOTISA', 16, 1790)], cx=483, box=(400, 1765, 566, 1815)),
     dict(name='carta2', rects=[(697, 1832, 100, 20, -7.5)], mode='dark', thr=30, angle=-7.5, lines=[('EL SOL', 21, 1831)], cx=696, box=(636, 1810, 756, 1852)),
     dict(name='carta3', rects=[(910, 1860, 112, 17, -4)], mode='dark', thr=30, angle=-4, lines=[('LOS ENAMORADOS', 14, 1860)], cx=910, box=(846, 1842, 974, 1878)),
