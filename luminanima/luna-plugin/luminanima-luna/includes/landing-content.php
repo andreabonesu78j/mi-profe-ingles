@@ -12,8 +12,8 @@ function luna_landing_content() {
 		'eyebrow' => 'Tarot online gratis, en español',
 		'h1'      => 'Lumia Tarot: tarot gratis y tu carta del día',
 		'lead'    => 'Gratis de verdad: sin llamadas, sin registro y sin letra pequeña. Saca tu carta del tarot del día, aprende el significado de las 78 cartas y, muy pronto, haz tu tirada de pasado, presente y futuro con Lumia Tarot.',
-		'portrait_alt'     => 'La guía de Lumia Tarot, sentada ante una mesa de terciopelo con cartas del tarot, velas y una bola de cristal',
-		'portrait_caption' => 'Imagen ilustrativa',
+		'portrait_alt'     => 'La guía de Lumia Tarot en su sala de lectura, con cartas del tarot, velas y un cartel de Lumia Tarot',
+		'portrait_caption' => 'Imagen ilustrativa (IA)',
 
 		'features' => array(
 			array(

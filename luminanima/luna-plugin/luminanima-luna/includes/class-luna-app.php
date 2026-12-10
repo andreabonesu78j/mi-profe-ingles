@@ -33,8 +33,8 @@ class Luna_App {
 				return array( 'src' => $img[0], 'w' => $img[1], 'h' => $img[2], 'srcset' => wp_get_attachment_image_srcset( $id, 'large' ) );
 			}
 		}
-		if ( file_exists( LUNA_DIR . 'assets/madame-luna.webp' ) ) {
-			return array( 'src' => LUNA_URL . 'assets/madame-luna.webp', 'w' => 800, 'h' => 1000, 'srcset' => '' );
+		if ( file_exists( LUNA_DIR . 'assets/lumia-tarot.webp' ) ) {
+			return array( 'src' => LUNA_URL . 'assets/lumia-tarot.webp', 'w' => 800, 'h' => 996, 'srcset' => '' );
 		}
 		return array( 'src' => '', 'w' => 0, 'h' => 0, 'srcset' => '' );
 	}
