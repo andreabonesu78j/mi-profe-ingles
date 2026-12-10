@@ -12,7 +12,7 @@ $u        = function ( $path ) use ( $base ) {
 };
 $cards    = Luna_Repo::cards();
 $portrait = Luna_App::portrait();
-$back     = LUNA_URL . 'assets/cards/reverso.webp';
+$back     = LUNA_URL . 'assets/cards/reverso-lumia.webp';
 $nav      = array(
 	'hoy'       => 'Hoy',
 	'preguntar' => 'Preguntar',

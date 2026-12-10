@@ -27,7 +27,7 @@ export function Icon({ name, size = 22 }) {
   );
 }
 
-export const BACK = L.assets + 'cards/reverso.webp';
+export const BACK = L.assets + 'cards/reverso-lumia.webp';
 const TABS = [
   ['hoy', 'Hoy', 'sun'],
   ['preguntar', 'Preguntar', 'sparkles'],

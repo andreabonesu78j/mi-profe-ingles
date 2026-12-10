@@ -118,6 +118,7 @@ export function cardSubtitle(c) {
 export function displayName() {
   if (!L.user || !L.user.name) return '';
   const first = L.user.name.trim().split(/\s+/)[0];
+  if (first.includes('@')) return ''; // an email is not a name
   return first.length > 24 ? first.slice(0, 24) + '…' : first;
 }
 

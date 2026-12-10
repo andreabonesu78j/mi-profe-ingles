@@ -151,7 +151,7 @@ class Luna_App {
 			'register' => function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'myaccount' ) : wp_registration_url(),
 			'logout'   => $user->ID ? wp_logout_url( home_url( '/' . LUNA_BASE . '/' ) ) : '',
 			'privacy'  => get_privacy_policy_url(),
-			'user'     => $user->ID ? array( 'id' => $user->ID, 'name' => $user->display_name ) : null,
+			'user'     => $user->ID ? array( 'id' => $user->ID, 'name' => $user->first_name ? $user->first_name : $user->display_name ) : null,
 			'version'  => LUNA_VERSION,
 			'ai_ready' => Luna_AI::has_key(),
 		);
