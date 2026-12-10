@@ -1,0 +1,10 @@
+{
+  "appId": "com.luminanima.lumiatarot",
+  "appName": "Lumia Tarot",
+  "webDir": "www",
+  "android": { "backgroundColor": "#0d1210" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 900, "backgroundColor": "#0d1210", "showSpinner": false },
+    "LocalNotifications": { "iconColor": "#D6AF5B" }
+  }
+}
