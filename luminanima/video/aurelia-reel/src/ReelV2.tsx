@@ -1,22 +1,22 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Img, interpolate, random, Sequence, staticFile, useCurrentFrame, useVideoConfig, Easing, spring} from 'remotion';
 
-const GOLD = '#d6af5b', GOLD_SOFT = '#f1d9a0', INK = '#0d1210', IVORY = '#f3ece0';
-const ease = Easing.bezier(0.22, 0.61, 0.36, 1);
-const fontCss = `
+export const GOLD = '#d6af5b', GOLD_SOFT = '#f1d9a0', INK = '#0d1210', IVORY = '#f3ece0';
+export const ease = Easing.bezier(0.22, 0.61, 0.36, 1);
+export const fontCss = `
 @font-face{font-family:Cormorant;src:url(${staticFile('fonts/cormorant-garamond-latin-600-normal.woff2')}) format('woff2');font-weight:600}
 @font-face{font-family:Manrope;src:url(${staticFile('fonts/manrope-latin-400-normal.woff2')}) format('woff2');font-weight:400}`;
-const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
-const ramp = (f: number, a: number, b: number) => interpolate(f, [a, b], [0, 1], {...clamp, easing: ease});
+export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
+export const ramp = (f: number, a: number, b: number) => interpolate(f, [a, b], [0, 1], {...clamp, easing: ease});
 
-const goldText = (shift: number): React.CSSProperties => ({
+export const goldText = (shift: number): React.CSSProperties => ({
   background: `linear-gradient(100deg, ${GOLD_SOFT} 0%, #fff6df 40%, ${GOLD} 55%, ${GOLD_SOFT} 100%)`,
   backgroundSize: '220% 100%', backgroundPosition: `${shift}% 0`,
   WebkitBackgroundClip: 'text', backgroundClip: 'text', WebkitTextFillColor: 'transparent',
 });
 
 // Chispas que suben; con "pull" se juntan hacia un punto (las almas se reúnen)
-const Motes: React.FC<{count: number; seed: string; pull?: number; cx?: number; cy?: number; speedMul?: number}> = ({count, seed, pull = 0, cx = 540, cy = 960, speedMul = 1}) => {
+export const Motes: React.FC<{count: number; seed: string; pull?: number; cx?: number; cy?: number; speedMul?: number}> = ({count, seed, pull = 0, cx = 540, cy = 960, speedMul = 1}) => {
   const frame = useCurrentFrame();
   const {width, height} = useVideoConfig();
   return (
@@ -38,7 +38,7 @@ const Motes: React.FC<{count: number; seed: string; pull?: number; cx?: number; 
 };
 
 // Escena 1: las chispas se reúnen y aparece la marca
-const Intro: React.FC<{brand: string}> = ({brand}) => {
+export const Intro: React.FC<{brand: string}> = ({brand}) => {
   const f = useCurrentFrame();
   const pull = interpolate(f, [0, 40], [0, 0.92], {...clamp, easing: Easing.in(Easing.cubic)});
   const burst = ramp(f, 38, 52);
@@ -59,15 +59,15 @@ const Intro: React.FC<{brand: string}> = ({brand}) => {
 
 // Escena 2: la guía, con luz viva (lámpara que parpadea, humo, destellos)
 const toFrame = (x: number, y: number) => ({x: x * 0.96 - 230.9, y: y * 0.96});
-const Portrait: React.FC = () => {
+export const Portrait: React.FC<{l1?: string; l2?: string; l3?: string[]}> = ({l1 = 'Haz tu pregunta con calma…', l2 = 'las cartas te escuchan.', l3}) => {
   const f = useCurrentFrame();
   const {durationInFrames} = useVideoConfig();
   const scale = interpolate(f, [0, durationInFrames], [1.03, 1.28], {easing: ease});
   const pan = interpolate(f, [0, durationInFrames], [0, -18], {easing: ease});
   const flick = 0.75 + 0.25 * Math.sin(f / 3.1) * Math.sin(f / 5.3 + 1) + 0.1 * (random(`fl${Math.floor(f / 2)}`) - 0.5);
   const lamp = toFrame(1125, 480), neck = toFrame(868, 885), ring = toFrame(707, 770);
-  const words = ['Haz', 'tu', 'pregunta', 'con', 'calma…'];
-  const words2 = ['las', 'cartas', 'te', 'escuchan.'];
+  const words = l1.split(' ');
+  const words2 = l2.split(' ');
   const fadeIn = ramp(f, 0, 14);
   return (
     <AbsoluteFill style={{background: INK, opacity: fadeIn}}>
@@ -111,7 +111,7 @@ const Portrait: React.FC = () => {
 };
 
 // Escena 3: tres cartas llegan; la del centro se voltea en la luz
-const CardBack: React.FC = () => (
+export const CardBack: React.FC = () => (
   <div style={{position: 'absolute', inset: 0, borderRadius: 18, backfaceVisibility: 'hidden', overflow: 'hidden',
     background: `radial-gradient(circle at 50% 50%, transparent 26%, rgba(214,175,91,.9) 26.6%, transparent 27.6%), radial-gradient(circle at 50% 50%, transparent 38%, rgba(214,175,91,.5) 38.6%, transparent 39.6%), linear-gradient(160deg,#18231d,#0b100d)`,
     boxShadow: '0 40px 70px -20px rgba(0,0,0,.9), 0 0 0 2px rgba(214,175,91,.55)'}}>
@@ -119,7 +119,7 @@ const CardBack: React.FC = () => (
     <div style={{position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', color: GOLD, fontSize: 64}}>✦</div>
   </div>
 );
-const Cards: React.FC = () => {
+const Cards: React.FC<{card: string; cardName: string; message: string}> = ({card, cardName, message}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const W = 300, H = 510;
@@ -152,7 +152,7 @@ const Cards: React.FC = () => {
               <CardBack />
               {k === 0 && <div style={{position: 'absolute', inset: 0, borderRadius: 18, overflow: 'hidden', backfaceVisibility: 'hidden', transform: 'rotateY(180deg)',
                 boxShadow: '0 0 60px rgba(255,214,140,.55), 0 0 0 2px rgba(214,175,91,.8)'}}>
-                <Img src={staticFile('estrella.webp')} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+                <Img src={staticFile(card)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
               </div>}
             </div>
           </div>
@@ -160,7 +160,7 @@ const Cards: React.FC = () => {
       })}
       <AbsoluteFill style={{justifyContent: 'flex-end', alignItems: 'center', paddingBottom: 300, textAlign: 'center'}}>
         <div style={{fontFamily: 'Cormorant', fontWeight: 600, fontSize: 64, color: IVORY, opacity: label, transform: `translateY(${(1 - label) * 20}px)`}}>
-          La Estrella · <span style={goldText(20)}>la esperanza vuelve</span>
+          {cardName} · <span style={goldText(20)}>{message}</span>
         </div>
       </AbsoluteFill>
     </AbsoluteFill>
@@ -168,7 +168,7 @@ const Cards: React.FC = () => {
 };
 
 // Escena 4: llamada a la acción
-const Outro: React.FC<{brand: string}> = ({brand}) => {
+export const Outro: React.FC<{brand: string; line?: string}> = ({brand, line = 'Tu lectura gratis cada día'}) => {
   const f = useCurrentFrame();
   const a = ramp(f, 0, 18), b = ramp(f, 12, 32), c = ramp(f, 24, 44);
   const pulse = 1 + 0.035 * Math.sin(f / 5);
@@ -179,7 +179,7 @@ const Outro: React.FC<{brand: string}> = ({brand}) => {
       <Motes count={60} seed="o" speedMul={0.8} />
       <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', textAlign: 'center'}}>
         <div style={{fontFamily: 'Cormorant', fontWeight: 600, fontSize: 104, lineHeight: 1.05, padding: '0 70px', opacity: b, ...goldText(interpolate(f, [0, 75], [100, -60]))}}>{brand}</div>
-        <div style={{fontFamily: 'Manrope', fontSize: 40, color: IVORY, marginTop: 30, opacity: b}}>Tu lectura gratis cada día</div>
+        <div style={{fontFamily: 'Manrope', fontSize: 40, color: IVORY, marginTop: 30, opacity: b}}>{line}</div>
         <div style={{marginTop: 70, opacity: c, transform: `scale(${pulse})`, position: 'relative', overflow: 'hidden', borderRadius: 999,
           background: GOLD, color: '#1b1408', fontFamily: 'Manrope', fontSize: 44, padding: '30px 64px'}}>
           luminanima.com
@@ -190,13 +190,14 @@ const Outro: React.FC<{brand: string}> = ({brand}) => {
   );
 };
 
-export const ReelV2: React.FC<{brand: string}> = ({brand}) => (
+export type DailyProps = {brand: string; card: string; cardName: string; message: string; l1?: string; l2?: string; music?: string};
+export const ReelV2: React.FC<DailyProps> = ({brand, card, cardName, message, l1, l2, music = 'ambient.wav'}) => (
   <AbsoluteFill style={{background: INK}}>
     <style>{fontCss}</style>
-    <Audio src={staticFile('ambient.wav')} />
+    <Audio src={staticFile(music)} />
     <Sequence from={0} durationInFrames={95}><Intro brand={brand} /></Sequence>
-    <Sequence from={80} durationInFrames={200}><Portrait /></Sequence>
-    <Sequence from={268} durationInFrames={127}><Cards /></Sequence>
+    <Sequence from={80} durationInFrames={200}><Portrait l1={l1} l2={l2} /></Sequence>
+    <Sequence from={268} durationInFrames={127}><Cards card={card} cardName={cardName} message={message} /></Sequence>
     <Sequence from={385} durationInFrames={65}><Outro brand={brand} /></Sequence>
   </AbsoluteFill>
 );

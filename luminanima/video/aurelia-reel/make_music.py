@@ -6,6 +6,7 @@ import sys, wave
 import numpy as np
 
 out, dur = sys.argv[1], float(sys.argv[2])
+reveals = [float(x) for x in sys.argv[3].split(',')] if len(sys.argv) > 3 else [11.2]
 SR = 44100
 t = np.arange(int(SR * dur)) / SR
 rng = np.random.default_rng(7)
@@ -31,7 +32,11 @@ pad *= env(0, 2.0, 2.5, dur - 2.5) / 9
 
 # Campanitas (revelación de la carta ~ 9.6 s) en pentatónica
 bells = np.zeros_like(t)
-for i, (st, f) in enumerate([(11.2, 880.0), (11.4, 1318.5), (11.6, 1174.7), (11.85, 1760.0), (12.15, 1318.5), (12.9, 1046.5), (13.15, 1568.0)]):
+notes = []
+for k, r in enumerate(reveals):
+    notes += [(r, 880.0 * (1.125 ** k)), (r + 0.2, 1318.5), (r + 0.4, 1174.7 * (1.06 ** k)), (r + 0.65, 1760.0)]
+notes += [(dur - 2.1, 1046.5), (dur - 1.85, 1568.0)]
+for i, (st, f) in enumerate(notes):
     m = t >= st
     tt = t[m] - st
     tone = np.sin(2 * np.pi * f * tt) + 0.35 * np.sin(2 * np.pi * f * 2.76 * tt)
@@ -41,7 +46,7 @@ for i, (st, f) in enumerate([(11.2, 880.0), (11.4, 1318.5), (11.6, 1174.7), (11.
 noise = rng.standard_normal(len(t))
 k = 400
 smooth = np.convolve(noise, np.ones(k) / k, mode='same') * 6
-whoosh = smooth * (env(10.3, 0.8, 0.5, 0.9) + 0.6 * env(0.2, 1.2, 1.0, 1.2)) * 0.25
+whoosh = smooth * (env(reveals[0] - 0.9, 0.8, 0.5, 0.9) + 0.6 * env(0.2, 1.2, 1.0, 1.2)) * 0.25
 
 mix = pad + bells + whoosh
 # eco sencillo
