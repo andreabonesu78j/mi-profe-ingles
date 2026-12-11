@@ -117,6 +117,21 @@ class Luna_Rest {
 		);
 		register_rest_route(
 			self::NS,
+			'/readings/(?P<token>[A-Za-z0-9_-]{22})/report',
+			array(
+				'methods'             => 'POST',
+				'permission_callback' => 'is_user_logged_in',
+				'args'                => array(
+					'reason' => array(
+						'type'    => 'string',
+						'default' => '',
+					),
+				),
+				'callback'            => array( __CLASS__, 'report_reading' ),
+			)
+		);
+		register_rest_route(
+			self::NS,
 			'/readings/(?P<token>[A-Za-z0-9_-]{22})/generate',
 			array(
 				'methods'             => 'POST',
@@ -131,5 +146,42 @@ class Luna_Rest {
 				},
 			)
 		);
+	}
+
+	/**
+	 * In-app report of an AI reading (Google Play AI-generated content policy): kept in the option
+	 * luna_reports (last 200) and emailed to the site admin so a person reviews it.
+	 */
+	public static function report_reading( WP_REST_Request $req ) {
+		$uid = get_current_user_id();
+		$r   = Luna_Repo::reading( $uid, $req['token'] );
+		if ( ! $r ) {
+			return new WP_Error( 'luna_not_found', 'No encontramos esa lectura.', array( 'status' => 404 ) );
+		}
+		$key = 'luna_rep_' . $uid;
+		$n   = (int) get_transient( $key );
+		if ( $n >= 10 ) {
+			return new WP_Error( 'luna_slow', 'Ya recibimos tus reportes de hoy. Gracias.', array( 'status' => 429 ) );
+		}
+		set_transient( $key, $n + 1, DAY_IN_SECONDS );
+		$reason  = mb_substr( sanitize_textarea_field( (string) $req['reason'] ), 0, 500 );
+		$reports = get_option( 'luna_reports', array() );
+		if ( ! is_array( $reports ) ) {
+			$reports = array();
+		}
+		$reports[] = array(
+			'time'   => current_time( 'mysql' ),
+			'user'   => $uid,
+			'token'  => $req['token'],
+			'reason' => $reason,
+		);
+		update_option( 'luna_reports', array_slice( $reports, -200 ), false );
+		$text = isset( $r['text'] ) && is_array( $r['text'] ) ? wp_json_encode( $r['text'], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT ) : '';
+		wp_mail(
+			get_option( 'admin_email' ),
+			'Lumia Tarot: una lectura fue reportada',
+			"Usuario #$uid reportó una lectura.\n\nMotivo: " . ( $reason ? $reason : '(sin motivo)' ) . "\n\nPregunta: " . $r['question'] . "\n\nLectura:\n" . $text
+		);
+		return array( 'ok' => true );
 	}
 }

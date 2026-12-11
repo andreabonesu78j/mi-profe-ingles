@@ -142,3 +142,4 @@ export const createReading = (data) => apiJson('readings', { method: 'POST', bod
 export const getReading = (token) => apiJson('readings/' + token);
 export const generateReading = (token) => apiJson('readings/' + token + '/generate', { method: 'POST' });
 export const listReadings = () => apiJson('readings');
+export const reportReading = (token, reason) => apiJson('readings/' + token + '/report', { method: 'POST', body: JSON.stringify({ reason }) });

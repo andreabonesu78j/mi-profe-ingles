@@ -1,7 +1,7 @@
 // S04 ask · S06 pick · S07 reveal · S08 reading (waiting + text) · S11 journal
 import { h, Fragment } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { L, href, navigate, useCards, loadMe, createReading, getReading, generateReading, listReadings } from './lib.js';
+import { L, href, navigate, useCards, loadMe, createReading, getReading, generateReading, listReadings, reportReading } from './lib.js';
 import { Icon, TarotImg, Empty, BACK } from './main.jsx';
 
 const TOPICS = [['general', 'General'], ['love', 'Amor'], ['work', 'Trabajo'], ['money', 'Dinero'], ['spiritual', 'Espiritual']];
@@ -178,6 +178,30 @@ export function Ask() {
   );
 }
 
+// Lets the reader flag an AI reading that felt wrong or hurtful; a person at Luminanima reviews it.
+function Report({ token }) {
+  const [open, setOpen] = useState(false);
+  const [why, setWhy] = useState('');
+  const [state, setState] = useState('');
+  if (state === 'sent') return <p class="small muted" role="status">Gracias. Recibimos tu reporte y una persona de Luminanima lo revisará.</p>;
+  if (!open) return <button type="button" class="link small report-link" onClick={() => setOpen(true)}>Reportar esta lectura</button>;
+  const send = async () => {
+    setState('busy');
+    try { await reportReading(token, why); setState('sent'); } catch (e) { setState('err'); }
+  };
+  return (
+    <div class="panel report">
+      <label class="field small" for="rep-why">¿Qué no estuvo bien en esta lectura? (opcional)</label>
+      <textarea id="rep-why" maxLength={500} value={why} onInput={(e) => setWhy(e.target.value)} placeholder="Por ejemplo: dijo algo ofensivo o que no tiene sentido" />
+      {state === 'err' && <p class="error small" role="alert">No pudimos enviar el reporte. Revisa tu internet e inténtalo de nuevo.</p>}
+      <div class="row">
+        <button type="button" class="btn secondary" disabled={state === 'busy'} onClick={send}>Enviar reporte</button>
+        <button type="button" class="btn ghost" onClick={() => setOpen(false)}>Cancelar</button>
+      </div>
+    </div>
+  );
+}
+
 // ---------- S08 reading
 export function Reading({ token }) {
   const { cards } = useCards();
@@ -294,6 +318,7 @@ export function Reading({ token }) {
           <p>{t.advice}</p>
         </section>
         <p class="foot-note small muted">{AI_NOTE}</p>
+        <Report token={r.token} />
       </article>
       <div class="row">
         <a class="btn secondary" href={href('diario')}>Ver mi diario</a>

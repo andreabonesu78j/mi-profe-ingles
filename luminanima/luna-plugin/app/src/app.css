@@ -265,3 +265,7 @@ div.error{background:var(--luna-surface);border:1px solid var(--luna-danger);bor
 .j-q{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (min-width:600px){.fan{grid-template-columns:repeat(11,1fr)}}
 
+
+.report-link{background:none;border:0;padding:var(--luna-space-2) 0;cursor:pointer;font:var(--luna-text-sm);text-decoration:underline;min-height:44px}
+.report{margin-top:var(--luna-space-3)}
+.report textarea{width:100%;min-height:90px;margin-top:var(--luna-space-2);background:var(--luna-bg);color:var(--luna-text);font:var(--luna-text-base);border:1.5px solid var(--luna-border-input);border-radius:var(--luna-radius-md);padding:var(--luna-space-3)}
