@@ -6,6 +6,7 @@ import { Haptics, ImpactStyle } from '@capacitor/haptics';
 import { StatusBar, Style } from '@capacitor/status-bar';
 import { SplashScreen } from '@capacitor/splash-screen';
 import { Browser } from '@capacitor/browser';
+import { Preferences } from '@capacitor/preferences';
 import { SocialLogin } from '@capgo/capacitor-social-login';
 import { NativeBiometric, BiometryType } from '@capgo/capacitor-native-biometric';
 
@@ -27,16 +28,21 @@ async function rest(path, opts = {}) {
 }
 const bioEnabled = () => localStorage.getItem(BIO_KEY) === '1';
 
+// The session lives in the app's private storage (other apps cannot read it). Fingerprint / face only
+// gates opening it: some phones' keystores refuse to encrypt, which made sign-in fail.
+const SESSION_KEY = 'lumia_session';
 async function saveSession(token, user) {
-  await NativeBiometric.setCredentials({ server: SERVER, username: JSON.stringify(user), password: token });
+  await Preferences.set({ key: SESSION_KEY, value: JSON.stringify({ token, user }) });
 }
 async function readSession() {
-  const saved = await NativeBiometric.isCredentialsSaved({ server: SERVER }).catch(() => ({ isSaved: false }));
-  if (!saved.isSaved) return null;
-  const c = await NativeBiometric.getCredentials({ server: SERVER });
-  return { token: c.password, user: JSON.parse(c.username) };
+  try {
+    const { value } = await Preferences.get({ key: SESSION_KEY });
+    if (value) { const s = JSON.parse(value); if (s && s.token) return s; }
+  } catch (e) { /* unreadable: treat as signed out */ }
+  return null;
 }
 async function clearSession() {
+  await Preferences.remove({ key: SESSION_KEY }).catch(() => {});
   await NativeBiometric.deleteCredentials({ server: SERVER }).catch(() => {});
   localStorage.removeItem(BIO_KEY);
   Object.keys(localStorage).filter((k) => k.startsWith('luna_daily_')).forEach((k) => localStorage.removeItem(k));
@@ -80,7 +86,7 @@ async function signInGoogle() {
   const idToken = res && res.result && res.result.idToken;
   if (!idToken) throw new Error('Google no devolvió tu cuenta. Inténtalo de nuevo.');
   const out = await rest('auth/google', { method: 'POST', body: JSON.stringify({ id_token: idToken, device: 'Android' }) });
-  await saveSession(out.token, out.user);
+  try { await saveSession(out.token, out.user); } catch (e) { /* still signed in for this visit */ }
   L.token = out.token; L.user = out.user; L.locked = false;
   return out;
 }
