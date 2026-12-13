@@ -210,10 +210,20 @@ class Luna_Repo {
 		return $slug ? self::spread( $slug ) : null;
 	}
 
+	/** Accounts without a daily limit (e.g. the Google Play review account): option luna_unlimited_emails, comma-separated. */
+	private static function is_unlimited( $user_id ) {
+		$list = strtolower( (string) get_option( 'luna_unlimited_emails', '' ) );
+		if ( '' === trim( $list ) ) {
+			return false;
+		}
+		$u = get_userdata( $user_id );
+		return $u && in_array( strtolower( $u->user_email ), array_map( 'trim', explode( ',', $list ) ), true );
+	}
+
 	/** What the user may do right now: free reading left today? */
 	public static function reading_allowance( $user_id ) {
 		global $wpdb;
-		if ( user_can( $user_id, 'manage_options' ) ) {
+		if ( user_can( $user_id, 'manage_options' ) || self::is_unlimited( $user_id ) ) {
 			return array( 'unlock' => 'admin', 'free_left' => 99 );
 		}
 		$tz    = self::tz( $user_id );
