@@ -81,7 +81,10 @@ async function signInGoogle() {
   try {
     res = await SocialLogin.login({ provider: 'google', options: {} });
   } catch (e) {
-    throw new Error('No se completó el inicio de sesión con Google.');
+    const why = String((e && (e.message || e.code)) || e || '');
+    if (/cancel/i.test(why)) throw new Error('Cancelaste el inicio de sesión con Google.');
+    // keep Google's own reason visible so problems can be diagnosed from a screenshot
+    throw new Error('No se completó el inicio de sesión con Google. Detalle: ' + why.slice(0, 220));
   }
   const idToken = res && res.result && res.result.idToken;
   if (!idToken) throw new Error('Google no devolvió tu cuenta. Inténtalo de nuevo.');
