@@ -467,6 +467,9 @@ function AppAccountActions() {
         <button class="btn ghost" onClick={async () => { await N().logout(); location.href = href('hoy'); }}>Cerrar sesión</button>
         <button class="btn ghost" style="color:var(--luna-danger)" onClick={del}>Borrar mi cuenta</button>
       </div>
+      {N().adPrivacyOptions && (
+        <p class="small"><button type="button" class="link" onClick={() => N().adPrivacyOptions().catch(() => setMsg('Las opciones de privacidad de anuncios no están disponibles ahora.'))}>Privacidad de anuncios</button></p>
+      )}
       {msg && <p class="error" role="alert">{msg}</p>}
     </Fragment>
   );

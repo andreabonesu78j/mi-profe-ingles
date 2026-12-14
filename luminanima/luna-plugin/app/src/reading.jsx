@@ -31,6 +31,9 @@ export function Ask() {
   const [err, setErr] = useState('');
   const [reading, setReading] = useState(null);
   const [shown, setShown] = useState(0);
+  const [adNonce, setAdNonce] = useState('');
+  const [adBusy, setAdBusy] = useState(false);
+  const [adErr, setAdErr] = useState('');
   const { cards } = useCards();
   const live = useRef(null);
 
@@ -64,12 +67,27 @@ export function Ask() {
     );
   }
   if (me === undefined) return <Fragment><h1>Pregúntale a Lumia Tarot</h1><div class="skel line" /><div class="skel line" /></Fragment>;
-  if (me && me.free_left < 1 && step === 'question') {
+  if (me && me.free_left < 1 && !adNonce && step === 'question') {
+    const NA = window.LumiaNative || {};
+    const canAd = NA.adsAvailable && NA.adsAvailable() && me.ads_left > 0;
+    const watch = async () => {
+      setAdBusy(true); setAdErr('');
+      try { setAdNonce(await NA.watchAd()); } catch (e) { setAdErr((e && e.message) || 'No pudimos mostrar el anuncio. Inténtalo de nuevo.'); }
+      setAdBusy(false);
+    };
     return (
       <Fragment>
         <h1>Pregúntale a Lumia Tarot</h1>
-        <Empty title="Ya hiciste tu lectura de hoy" action={<div class="row center"><a class="btn primary" href={href('diario')}>Releer mis lecturas</a><a class="btn secondary" href={href('carta-del-dia')}>Mi carta del día</a></div>}>
-          <p class="muted">Tienes una lectura gratis cada día. Mañana te espera otra.</p>
+        <Empty title="Ya hiciste tu lectura gratis de hoy"
+          action={<div class="row center">
+            {canAd && <button class="btn primary lg" onClick={watch} disabled={adBusy} aria-busy={adBusy ? 'true' : 'false'}>{adBusy && <span class="spin" aria-hidden="true" />}Ver un anuncio corto → 1 lectura más</button>}
+            <a class={'btn ' + (canAd ? 'secondary' : 'primary')} href={href('diario')}>Releer mis lecturas</a>
+            {!canAd && <a class="btn secondary" href={href('carta-del-dia')}>Mi carta del día</a>}
+          </div>}>
+          <p class="muted">{canAd
+            ? 'Mira un anuncio corto y recibe otra lectura de tres cartas. Hoy puedes hacerlo ' + me.ads_left + (me.ads_left === 1 ? ' vez más.' : ' veces más.')
+            : 'Tienes una lectura gratis cada día. Mañana te espera otra.'}</p>
+          {adErr && <p class="error" role="alert">{adErr}</p>}
         </Empty>
       </Fragment>
     );
@@ -85,7 +103,8 @@ export function Ask() {
   const send = async () => {
     setBusy(true); setErr('');
     try {
-      const r = await createReading({ question: q.trim(), topic, spread: 'pasado-presente-futuro', picks });
+      const r = await createReading({ question: q.trim(), topic, spread: 'pasado-presente-futuro', picks, ad_nonce: adNonce });
+      setAdNonce('');
       setReading(r); setShown(0); setStep('reveal');
       try { sessionStorage.removeItem('luna_q'); } catch (e) { /* ignore */ }
     } catch (e) { setErr(e.message || 'No pudimos sacar tus cartas. Inténtalo de nuevo.'); }
@@ -113,7 +132,7 @@ export function Ask() {
             <p class="xs muted">Tu tirada</p>
             <p><strong>Pasado, presente y futuro</strong> · 3 cartas</p>
             <ol class="slots">{POSITIONS.map((p) => <li class="slot"><span class="xs muted">{p}</span></li>)}</ol>
-            <p class="small price-note"><Icon name="sparkles" size={16} /> Gratis · {me && me.free_left > 1 ? 'te quedan ' + me.free_left + ' lecturas hoy' : '1 lectura al día con tu cuenta'}. No se cobra nada.</p>
+            <p class="small price-note"><Icon name="sparkles" size={16} /> {adNonce ? 'Lectura extra desbloqueada con tu anuncio. ¡Gracias!' : <Fragment>Gratis · {me && me.free_left > 1 ? 'te quedan ' + me.free_left + ' lecturas hoy' : '1 lectura al día con tu cuenta'}. No se cobra nada.</Fragment>}</p>
           </div>
           <button class="btn primary lg" type="submit" disabled={!ok}>Barajar las cartas</button>
         </form>

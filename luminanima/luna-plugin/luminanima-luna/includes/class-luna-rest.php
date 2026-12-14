@@ -86,6 +86,7 @@ class Luna_Rest {
 						'topic'    => array( 'type' => 'string', 'enum' => array( 'general', 'love', 'work', 'money', 'spiritual' ), 'default' => 'general' ),
 						'spread'   => array( 'type' => 'string', 'default' => 'pasado-presente-futuro' ),
 						'picks'    => array( 'type' => 'array', 'items' => array( 'type' => 'integer' ), 'required' => true ),
+						'ad_nonce' => array( 'type' => 'string', 'default' => '' ),
 					),
 					'callback'            => function ( WP_REST_Request $req ) {
 						$q = trim( sanitize_textarea_field( (string) $req['question'] ) );
@@ -98,7 +99,7 @@ class Luna_Rest {
 						if ( ! Luna_AI::has_key() ) {
 							return new WP_Error( 'luna_no_ai', 'Las lecturas todavía no están activadas.', array( 'status' => 503 ) );
 						}
-						return Luna_Repo::create_reading( get_current_user_id(), $q, $req['topic'], $req['spread'], $req['picks'] );
+						return Luna_Repo::create_reading( get_current_user_id(), $q, $req['topic'], $req['spread'], $req['picks'], (string) $req['ad_nonce'] );
 					},
 				),
 			)

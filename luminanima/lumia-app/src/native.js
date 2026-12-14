@@ -9,12 +9,17 @@ import { Browser } from '@capacitor/browser';
 import { Preferences } from '@capacitor/preferences';
 import { SocialLogin } from '@capgo/capacitor-social-login';
 import { NativeBiometric, BiometryType } from '@capgo/capacitor-native-biometric';
+import { AdMob, AdmobConsentStatus } from '@capacitor-community/admob';
 
 const L = window.LUNA;
 const native = Capacitor.isNativePlatform();
 const SERVER = 'luminanima.com';
 const BIO_KEY = 'lumia_bio';
 const REMINDER_ID = 9001;
+// AdMob: rewarded ad that unlocks one extra 3-card reading. ADS_TESTING shows Google's test ads (no earnings):
+// keep it true until the app is public and AdMob has approved it, so nobody clicks real ads during the test.
+const ADS_TESTING = true;
+const REWARDED_ID = 'ca-app-pub-1899604564711174/4771954562';
 
 // ---------- small helpers
 async function rest(path, opts = {}) {
@@ -117,7 +122,50 @@ async function deleteAccount() {
   await clearSession();
 }
 
-window.LumiaNative = { signInGoogle, unlock, bioAvailable, bioEnabled, enableBio, disableBio, logout, deleteAccount, scheduleDailyReminder };
+// ---------- rewarded ads
+let adsReady = null;
+function initAds() {
+  if (!adsReady) {
+    adsReady = (async () => {
+      await AdMob.initialize({ initializeForTesting: ADS_TESTING });
+      // EU/UK consent (Google's UMP form, set up in AdMob → Privacy & messaging)
+      let info = await AdMob.requestConsentInfo().catch(() => null);
+      if (info && info.isConsentFormAvailable && info.status === AdmobConsentStatus.REQUIRED) {
+        info = await AdMob.showConsentForm().catch(() => info);
+      }
+      return !info || info.canRequestAds !== false;
+    })().catch((e) => { adsReady = null; throw e; });
+  }
+  return adsReady;
+}
+const adsAvailable = () => native;
+/** Shows a rewarded ad and returns the nonce that unlocks one extra reading (POST readings with ad_nonce). */
+async function watchAd() {
+  if (!native) throw new Error('Los anuncios con recompensa funcionan en la app del teléfono.');
+  const start = await rest('ads/start', { method: 'POST' });
+  if (start.already_rewarded) return start.nonce; // an ad already watched and not used yet
+  const canAsk = await initAds().catch(() => false);
+  if (!canAsk) throw new Error('Para ver anuncios necesitamos tu permiso. Puedes cambiarlo en Tu cuenta → Privacidad de anuncios.');
+  try {
+    await AdMob.prepareRewardVideoAd({
+      adId: REWARDED_ID, isTesting: ADS_TESTING,
+      ssv: { userId: String((L.user && L.user.id) || ''), customData: start.nonce },
+    });
+  } catch (e) {
+    throw new Error('Ahora mismo no hay anuncios disponibles. Inténtalo de nuevo en unos minutos.');
+  }
+  let reward = null;
+  try { reward = await AdMob.showRewardVideoAd(); } catch (e) { /* closed early or failed to show */ }
+  if (!reward || !reward.amount) throw new Error('Para recibir tu lectura extra hay que ver el anuncio hasta el final.');
+  await rest('ads/claim', { method: 'POST', body: JSON.stringify({ nonce: start.nonce }) });
+  return start.nonce;
+}
+async function adPrivacyOptions() {
+  await initAds().catch(() => false);
+  await AdMob.showPrivacyOptionsForm();
+}
+
+window.LumiaNative = { watchAd, adsAvailable, adPrivacyOptions, signInGoogle, unlock, bioAvailable, bioEnabled, enableBio, disableBio, logout, deleteAccount, scheduleDailyReminder };
 
 // ---------- daily reminder
 const MESSAGES = ['Tu carta del día te espera ✦', 'Respira hondo: hoy tienes una carta nueva.', 'Las cartas tienen algo que contarte hoy.'];

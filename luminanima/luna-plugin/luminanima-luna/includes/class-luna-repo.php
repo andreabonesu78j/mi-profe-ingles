@@ -183,6 +183,7 @@ class Luna_Repo {
 			'streak'  => self::streak( $user_id ),
 			'plan'    => null,
 			'free_left' => self::reading_allowance( $user_id )['free_left'],
+			'ads_left'  => Luna_Ads::left_today( $user_id ),
 			'ai_ready'  => Luna_AI::has_key(),
 		);
 	}
@@ -248,15 +249,23 @@ class Luna_Repo {
 	 * Creates a reading. The deck is shuffled here with random_int(); the user's picks are positions in
 	 * that face-down deck, so the cards are random and fixed before the AI is called (no re-rolls).
 	 */
-	public static function create_reading( $user_id, $question, $topic, $spread_slug, $picks ) {
+	public static function create_reading( $user_id, $question, $topic, $spread_slug, $picks, $ad_nonce = '' ) {
 		global $wpdb;
 		$spread = self::spread( $spread_slug );
 		if ( ! $spread ) {
 			return new WP_Error( 'luna_spread', 'Esa tirada no existe.', array( 'status' => 400 ) );
 		}
-		$allow = self::reading_allowance( $user_id );
+		$allow     = self::reading_allowance( $user_id );
+		$reward_id = 0;
 		if ( $allow['free_left'] < 1 ) {
-			return new WP_Error( 'luna_limit', 'Ya usaste tu lectura gratis de hoy. Vuelve mañana.', array( 'status' => 402 ) );
+			if ( '' === (string) $ad_nonce ) {
+				return new WP_Error( 'luna_limit', 'Ya usaste tu lectura gratis de hoy. Vuelve mañana.', array( 'status' => 402, 'ads_left' => Luna_Ads::left_today( $user_id ) ) );
+			}
+			$reward_id = Luna_Ads::redeemable( $user_id, $ad_nonce );
+			if ( is_wp_error( $reward_id ) ) {
+				return $reward_id;
+			}
+			$allow = array( 'unlock' => 'ad', 'free_left' => 0 );
 		}
 		if ( 'daily' === $allow['unlock'] && self::global_free_today() >= self::GLOBAL_DAY_CAP ) {
 			return new WP_Error( 'luna_busy', 'Lumia Tarot ha leído muchas cartas hoy. Vuelve mañana, por favor.', array( 'status' => 429 ) );
@@ -287,6 +296,7 @@ class Luna_Repo {
 				'spread_id'   => $spread['id'],
 				'cards'       => wp_json_encode( $cards ),
 				'unlock_type' => $allow['unlock'],
+				'ad_reward_id' => $reward_id ? $reward_id : null,
 				'status'      => 'drawn',
 				'created_at'  => $now,
 				'updated_at'  => $now,
@@ -294,6 +304,9 @@ class Luna_Repo {
 		);
 		if ( ! $ok ) {
 			return new WP_Error( 'luna_db', 'No pudimos guardar tu lectura.', array( 'status' => 500 ) );
+		}
+		if ( $reward_id ) {
+			Luna_Ads::mark_used( $reward_id, (int) $wpdb->insert_id );
 		}
 		return self::reading( $user_id, $token );
 	}
@@ -387,6 +400,9 @@ class Luna_Repo {
 		// A failed or refused reading does not count against the free reading of the day (see reading_allowance).
 		if ( 'refused' === $res['status'] ) {
 			$wpdb->update( $table, array( 'unlock_type' => 'admin' ), array( 'id' => $r['id'], 'unlock_type' => 'daily' ) );
+			if ( 'ad' === $r['unlock_type'] && $r['ad_reward_id'] ) { // give the watched ad back for another question
+				$wpdb->update( self::t( 'ad_rewards' ), array( 'used_by_reading_id' => null ), array( 'id' => $r['ad_reward_id'] ) );
+			}
 		}
 		return self::reading( $user_id, $token );
 	}

@@ -33,6 +33,11 @@ class Luna_Auth {
 			'luna_unlimited_emails',
 			array( 'type' => 'string', 'default' => '', 'show_in_rest' => true, 'sanitize_callback' => 'sanitize_text_field' )
 		);
+		register_setting(
+			'general',
+			'luna_ads_require_ssv',
+			array( 'type' => 'string', 'default' => '0', 'show_in_rest' => true, 'sanitize_callback' => 'sanitize_text_field' )
+		);
 	}
 
 	private static function client_ids() {
