@@ -20,6 +20,45 @@ class Luna_Shop {
 
 	public static function init() {
 		add_action( 'rest_api_init', array( __CLASS__, 'routes' ) );
+		// LightStart (wp-maintenance-mode) sends every page it does not exclude to the home page.
+		// Keep the shop open while the rest of the site stays in maintenance. Option luna_store_open = 'no' closes it again.
+		add_filter( 'wpmm_is_excluded', array( __CLASS__, 'store_is_open' ), 10, 1 );
+	}
+
+	/** True when the request is for a shop page: products, categories, cart, checkout, account, legal pages and WooCommerce endpoints. */
+	public static function store_is_open( $excluded ) {
+		if ( $excluded || 'no' === get_option( 'luna_store_open', 'yes' ) || ! function_exists( 'wc_get_page_id' ) ) {
+			return $excluded;
+		}
+		$uri = isset( $_SERVER['REQUEST_URI'] ) ? rawurldecode( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+		if ( preg_match( '#[?&](wc-ajax|wc-api|add-to-cart|download_file|key=wc_order)=?#', $uri ) ) {
+			return true;
+		}
+		$path  = trailingslashit( (string) wp_parse_url( $uri, PHP_URL_PATH ) );
+		$bases = array();
+		foreach ( array( 'shop', 'cart', 'checkout', 'myaccount', 'terms', 'refund_returns' ) as $page ) {
+			$id = wc_get_page_id( $page );
+			if ( $id > 0 ) {
+				$bases[] = get_permalink( $id );
+			}
+		}
+		$privacy = (int) get_option( 'wp_page_for_privacy_policy' );
+		if ( $privacy ) {
+			$bases[] = get_permalink( $privacy );
+		}
+		$permalinks = function_exists( 'wc_get_permalink_structure' ) ? wc_get_permalink_structure() : array();
+		foreach ( array( 'product_base', 'category_base', 'tag_base' ) as $k ) {
+			if ( ! empty( $permalinks[ $k ] ) ) {
+				$bases[] = home_url( '/' . trim( preg_replace( '#%[^/]+%.*$#', '', $permalinks[ $k ] ), '/' ) . '/' );
+			}
+		}
+		foreach ( array_filter( $bases ) as $base ) {
+			$bp = trailingslashit( (string) wp_parse_url( $base, PHP_URL_PATH ) );
+			if ( '/' !== $bp && 0 === strpos( $path, $bp ) ) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	public static function routes() {
