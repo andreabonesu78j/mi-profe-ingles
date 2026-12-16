@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Luminanima · Lumia Tarot
  * Description: App de tarot Lumia Tarot en /espiritualidad/: carta del día, biblioteca de las 78 cartas y, más adelante, lecturas con IA.
- * Version: 0.6.0
+ * Version: 0.6.1
  * Requires at least: 6.3
  * Requires PHP: 8.0
  * Author: Luminanima
@@ -12,7 +12,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'LUNA_VERSION', '0.6.0' );
+define( 'LUNA_VERSION', '0.6.1' );
 define( 'LUNA_DB_VERSION', '1' );
 define( 'LUNA_FILE', __FILE__ );
 define( 'LUNA_DIR', plugin_dir_path( __FILE__ ) );
@@ -39,3 +39,18 @@ Luna_Auth::init();
 
 // GDPR: remove the user's Lumia Tarot data when the WordPress user is deleted.
 add_action( 'delete_user', array( 'Luna_Repo', 'delete_user_data' ) );
+
+/**
+ * app-ads.txt for the Lumia Tarot app (AdMob checks it on the developer website listed in Google Play).
+ */
+add_action( 'init', function () {
+	$path = isset( $_SERVER['REQUEST_URI'] ) ? strtok( (string) $_SERVER['REQUEST_URI'], '?' ) : '';
+	if ( '/app-ads.txt' !== $path ) {
+		return;
+	}
+	status_header( 200 );
+	header( 'Content-Type: text/plain; charset=utf-8' );
+	header( 'Cache-Control: public, max-age=86400' );
+	echo "google.com, pub-1899604564711174, DIRECT, f08c47fec0942fa0\n";
+	exit;
+}, 0 );
