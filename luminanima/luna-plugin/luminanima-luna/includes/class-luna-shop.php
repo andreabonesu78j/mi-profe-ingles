@@ -28,34 +28,53 @@ class Luna_Shop {
 
 	/** True when the request is for a shop page: products, categories, cart, checkout, account, legal pages and WooCommerce endpoints. */
 	public static function store_is_open( $excluded ) {
-		if ( $excluded || 'no' === get_option( 'luna_store_open', 'yes' ) || ! function_exists( 'wc_get_page_id' ) ) {
+		static $busy = false, $memo = null;
+		if ( $excluded || $busy ) {
 			return $excluded;
 		}
-		$uri = isset( $_SERVER['REQUEST_URI'] ) ? rawurldecode( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+		if ( null !== $memo ) {
+			return $memo;
+		}
+		$busy = true;
+		try {
+			$memo = self::is_store_request();
+		} catch ( \Throwable $e ) {
+			$memo = false;
+		}
+		$busy = false;
+		return $memo || $excluded;
+	}
+
+	private static function is_store_request() {
+		if ( 'no' === get_option( 'luna_store_open', 'yes' ) ) {
+			return false;
+		}
+		$uri = isset( $_SERVER['REQUEST_URI'] ) ? rawurldecode( (string) $_SERVER['REQUEST_URI'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 		if ( preg_match( '#[?&](wc-ajax|wc-api|add-to-cart|download_file|key=wc_order)=?#', $uri ) ) {
 			return true;
 		}
-		$path  = trailingslashit( (string) wp_parse_url( $uri, PHP_URL_PATH ) );
-		$bases = array();
-		foreach ( array( 'shop', 'cart', 'checkout', 'myaccount', 'terms', 'refund_returns' ) as $page ) {
-			$id = wc_get_page_id( $page );
+		$path = '/' . trim( (string) parse_url( $uri, PHP_URL_PATH ), '/' ) . '/'; // phpcs:ignore WordPress.WP.AlternativeFunctions
+		$home = trim( (string) parse_url( (string) get_option( 'home' ), PHP_URL_PATH ), '/' ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		// Plain slugs only (no permalink filters, so nothing can call back into the maintenance plugin).
+		$slugs = array();
+		$ids   = array( 'woocommerce_shop_page_id', 'woocommerce_cart_page_id', 'woocommerce_checkout_page_id', 'woocommerce_myaccount_page_id', 'woocommerce_terms_page_id', 'woocommerce_refund_returns_page_id', 'wp_page_for_privacy_policy' );
+		foreach ( $ids as $opt ) {
+			$id = (int) get_option( $opt );
 			if ( $id > 0 ) {
-				$bases[] = get_permalink( $id );
+				$post = get_post( $id );
+				if ( $post && 'publish' === $post->post_status && '' !== $post->post_name ) {
+					$slugs[] = $post->post_name;
+				}
 			}
 		}
-		$privacy = (int) get_option( 'wp_page_for_privacy_policy' );
-		if ( $privacy ) {
-			$bases[] = get_permalink( $privacy );
+		$wcp = (array) get_option( 'woocommerce_permalinks', array() );
+		foreach ( array( 'product_base' => 'producto', 'category_base' => 'categoria-producto', 'tag_base' => 'etiqueta-producto' ) as $k => $default ) {
+			$base    = ! empty( $wcp[ $k ] ) ? preg_replace( '#/?%[^/]+%.*$#', '', (string) $wcp[ $k ] ) : $default;
+			$slugs[] = trim( $base, '/' );
 		}
-		$permalinks = function_exists( 'wc_get_permalink_structure' ) ? wc_get_permalink_structure() : array();
-		foreach ( array( 'product_base', 'category_base', 'tag_base' ) as $k ) {
-			if ( ! empty( $permalinks[ $k ] ) ) {
-				$bases[] = home_url( '/' . trim( preg_replace( '#%[^/]+%.*$#', '', $permalinks[ $k ] ), '/' ) . '/' );
-			}
-		}
-		foreach ( array_filter( $bases ) as $base ) {
-			$bp = trailingslashit( (string) wp_parse_url( $base, PHP_URL_PATH ) );
-			if ( '/' !== $bp && 0 === strpos( $path, $bp ) ) {
+		foreach ( array_filter( $slugs ) as $slug ) {
+			$prefix = '/' . ( '' !== $home ? $home . '/' : '' ) . $slug . '/';
+			if ( 0 === strpos( $path, $prefix ) ) {
 				return true;
 			}
 		}
