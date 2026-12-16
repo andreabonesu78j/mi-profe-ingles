@@ -9,7 +9,8 @@ import { Browser } from '@capacitor/browser';
 import { Preferences } from '@capacitor/preferences';
 import { SocialLogin } from '@capgo/capacitor-social-login';
 import { NativeBiometric, BiometryType } from '@capgo/capacitor-native-biometric';
-import { AdMob, AdmobConsentStatus } from '@capacitor-community/admob';
+import { registerPlugin } from '@capacitor/core';
+const LumiaAds = registerPlugin('LumiaAds');
 
 const L = window.LUNA;
 const native = Capacitor.isNativePlatform();
@@ -125,17 +126,8 @@ async function deleteAccount() {
 // ---------- rewarded ads
 let adsReady = null;
 function initAds() {
-  if (!adsReady) {
-    adsReady = (async () => {
-      await AdMob.initialize({ initializeForTesting: ADS_TESTING });
-      // EU/UK consent (Google's UMP form, set up in AdMob → Privacy & messaging)
-      let info = await AdMob.requestConsentInfo().catch(() => null);
-      if (info && info.isConsentFormAvailable && info.status === AdmobConsentStatus.REQUIRED) {
-        info = await AdMob.showConsentForm().catch(() => info);
-      }
-      return !info || info.canRequestAds !== false;
-    })().catch((e) => { adsReady = null; throw e; });
-  }
+  // Google's EU consent form when needed, then the ads SDK (nothing runs at app start)
+  if (!adsReady) adsReady = LumiaAds.prepare().then((r) => r.canRequestAds !== false).catch((e) => { adsReady = null; throw e; });
   return adsReady;
 }
 const adsAvailable = () => native;
@@ -145,24 +137,23 @@ async function watchAd() {
   const start = await rest('ads/start', { method: 'POST' });
   if (start.already_rewarded) return start.nonce; // an ad already watched and not used yet
   const canAsk = await initAds().catch(() => false);
-  if (!canAsk) throw new Error('Para ver anuncios necesitamos tu permiso. Puedes cambiarlo en Tu cuenta → Privacidad de anuncios.');
+  if (!canAsk) throw new Error('Para ver anuncios necesitamos tu permiso. Puedes cambiarlo en Cuenta → Privacidad de anuncios.');
+  let r;
   try {
-    await AdMob.prepareRewardVideoAd({
-      adId: REWARDED_ID, isTesting: ADS_TESTING,
-      ssv: { userId: String((L.user && L.user.id) || ''), customData: start.nonce },
+    r = await LumiaAds.showRewarded({
+      adId: REWARDED_ID, testing: ADS_TESTING,
+      userId: String((L.user && L.user.id) || ''), customData: start.nonce,
     });
   } catch (e) {
     throw new Error('Ahora mismo no hay anuncios disponibles. Inténtalo de nuevo en unos minutos.');
   }
-  let reward = null;
-  try { reward = await AdMob.showRewardVideoAd(); } catch (e) { /* closed early or failed to show */ }
-  if (!reward || !reward.amount) throw new Error('Para recibir tu lectura extra hay que ver el anuncio hasta el final.');
+  if (!r || !r.rewarded) throw new Error('Para recibir tu lectura extra hay que ver el anuncio hasta el final.');
   await rest('ads/claim', { method: 'POST', body: JSON.stringify({ nonce: start.nonce }) });
   return start.nonce;
 }
 async function adPrivacyOptions() {
   await initAds().catch(() => false);
-  await AdMob.showPrivacyOptionsForm();
+  await LumiaAds.privacyOptions();
 }
 
 window.LumiaNative = { watchAd, adsAvailable, adPrivacyOptions, signInGoogle, unlock, bioAvailable, bioEnabled, enableBio, disableBio, logout, deleteAccount, scheduleDailyReminder };
