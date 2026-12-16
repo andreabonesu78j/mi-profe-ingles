@@ -15,6 +15,7 @@ class Luna_Shop {
 		'calendario' => 'LUM-CALENDARIO-2027',
 		'diario'     => 'LUM-DIARIO-13-LUNAS',
 		'pack'       => 'LUM-PACK-LUNAR',
+		'anonuevo'   => 'LUM-GUIA-ANO-NUEVO-2027',
 	);
 
 	public static function init() {
@@ -83,6 +84,10 @@ class Luna_Shop {
 	/** The promo card for the ritual guide. Empty string when the product is not on sale yet. */
 	public static function promo( $key = 'guia', $variant = 'wide' ) {
 		$p = self::product( $key );
+		if ( ! $p && 'guia' !== $key ) {
+			$key = 'guia';
+			$p   = self::product( $key );
+		}
 		if ( ! $p ) {
 			return '';
 		}
@@ -92,6 +97,7 @@ class Luna_Shop {
 			'calendario' => array( 'Calendario Lunar 2027', 'Todas las fases, eclipses y lunas llenas con su nombre, para imprimir.' ),
 			'diario'     => array( 'Diario de 13 lunas', 'Un año de páginas guiadas para cada luna nueva y llena.' ),
 			'pack'       => array( 'Pack lunar completo', 'Guía, calendario y diario juntos, con descuento.' ),
+			'anonuevo'   => array( 'Cierra el año con calma', 'La guía <strong>Año Nuevo 2027</strong> en PDF: el ritual completo de cierre y nuevo comienzo, del 21 de diciembre al 6 de enero, con hojas para escribir y las 12 intenciones del año.' ),
 		);
 		list( $title, $text ) = $copy[ $key ];
 		ob_start();

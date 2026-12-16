@@ -12,6 +12,7 @@ function luna_pr_time( $ts, $mode = 'datetime' ) {
 		'date'     => 'j \d\e F',
 		'datetime' => 'l j \d\e F, H:i',
 		'short'    => 'j M · H:i',
+		'weekday'  => 'l j \\d\\e F',
 	);
 	return '<time datetime="' . esc_attr( gmdate( 'c', $ts ) ) . '" data-ts="' . (int) $ts . '" data-mode="' . esc_attr( $mode ) . '">'
 		. esc_html( wp_date( $formats[ $mode ], $ts ) ) . '</time>';
@@ -46,6 +47,14 @@ function luna_pr_tarot_cta() {
 
 /* ---------- Rituales ---------- */
 
+/** Card icon: the moon of its phase, or the ritual's own glyph. */
+function luna_rituales_icon( $r, $size ) {
+	if ( null !== $r['phase'] ) {
+		return Luna_Moon::svg( $r['phase'] / 4, $size, $r['name'] );
+	}
+	return '<span class="lp-card-icon" aria-hidden="true">' . esc_html( isset( $r['icon'] ) ? $r['icon'] : '✦' ) . '</span>';
+}
+
 function luna_rituales_paths() {
 	$y     = (int) wp_date( 'Y' );
 	$paths = array( 'rituales', 'rituales/calendario-lunar' );
@@ -78,15 +87,18 @@ function luna_rituales_route( $path ) {
 			'description' => $r['desc'],
 			'canonical'   => $u,
 			'crumbs'      => Luna_Practica::crumbs( array( $crumb, array( $r['name'], $u ) ) ),
-			'schema'      => array(
+			'schema'      => array_merge(
 				array(
-					'@type'       => 'Article',
-					'headline'    => $r['title'],
-					'description' => $r['desc'],
-					'inLanguage'  => 'es',
-					'url'         => $u,
-					'publisher'   => array( '@type' => 'Organization', 'name' => 'Luminanima', 'url' => home_url( '/' ) ),
+					array(
+						'@type'       => 'Article',
+						'headline'    => $r['title'],
+						'description' => $r['desc'],
+						'inLanguage'  => 'es',
+						'url'         => $u,
+						'publisher'   => array( '@type' => 'Organization', 'name' => 'Luminanima', 'url' => home_url( '/' ) ),
+					),
 				),
+				empty( $r['faq'] ) ? array() : array( Luna_Practica::faq_schema( $r['faq'] ) )
 			),
 			'render'      => 'luna_rituales_render_ritual',
 			'slug'        => $path,
@@ -123,7 +135,7 @@ function luna_rituales_render_index( $page ) {
 		<div>
 			<p class="lp-kicker">Espiritualidad práctica · Rituales</p>
 			<h1>Rituales de luna</h1>
-			<p class="lp-lead">Rituales sencillos para cada fase de la luna, con cosas que ya tienes en casa: papel, una vela, un vaso de agua. Son momentos para parar, mirar tu vida con calma y elegir hacia dónde quieres ir.</p>
+			<p class="lp-lead">Rituales sencillos para cada fase de la luna y para las fechas especiales del año, con cosas que ya tienes en casa: papel, una vela, un vaso de agua. Son momentos para parar, mirar tu vida con calma y elegir hacia dónde quieres ir.</p>
 		</div>
 		<div class="lp-moon-today" aria-live="polite">
 			<span class="lp-stars" aria-hidden="true"></span>
@@ -172,14 +184,29 @@ function luna_rituales_render_index( $page ) {
 		<p><a class="lp-link" href="<?php echo esc_url( $base . 'calendario-lunar/' ); ?>">Ver el calendario lunar completo de <?php echo esc_html( wp_date( 'Y' ) ); ?> →</a></p>
 	</section>
 
-	<section class="lp-section">
-		<h2>Elige tu ritual</h2>
+	<?php
+	$groups = array(
+		'ano'  => array( 'Rituales del año', 'Para las fechas especiales: el solsticio, el cambio de año y el inicio de cada mes.' ),
+		'luna' => array( 'Rituales de la luna', 'Uno para cada fase del ciclo, y uno de intención para cualquier día.' ),
+	);
+	foreach ( $groups as $gkey => $g ) :
+		$list = array_filter(
+			$rituals,
+			function ( $r ) use ( $gkey ) {
+				return ( isset( $r['group'] ) ? $r['group'] : 'luna' ) === $gkey;
+			}
+		);
+		if ( ! $list ) {
+			continue;
+		}
+		?>
+	<section class="lp-section" id="<?php echo esc_attr( 'rituales-' . $gkey ); ?>">
+		<h2><?php echo esc_html( $g[0] ); ?></h2>
+		<p class="lp-muted"><?php echo esc_html( $g[1] ); ?></p>
 		<div class="lp-grid">
-			<?php foreach ( $rituals as $slug => $r ) : ?>
+			<?php foreach ( $list as $slug => $r ) : ?>
 			<a class="lp-card" href="<?php echo esc_url( $base . $slug . '/' ); ?>">
-				<?php if ( null !== $r['phase'] ) : echo Luna_Moon::svg( $r['phase'] / 4, 56, $r['name'] ); else : // phpcs:ignore WordPress.Security.EscapeOutput ?>
-				<span class="lp-card-icon" aria-hidden="true">✦</span>
-				<?php endif; ?>
+				<?php echo luna_rituales_icon( $r, 56 ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 				<span class="lp-tag"><?php echo esc_html( $r['theme'] ); ?> · <?php echo esc_html( $r['duration'] ); ?></span>
 				<h3><?php echo esc_html( $r['title'] ); ?></h3>
 				<p><?php echo esc_html( $r['short'] ); ?></p>
@@ -187,6 +214,7 @@ function luna_rituales_render_index( $page ) {
 			<?php endforeach; ?>
 		</div>
 	</section>
+	<?php endforeach; ?>
 
 	<section class="lp-section lp-band">
 		<h2>Cómo usar estos rituales</h2>
@@ -238,6 +266,23 @@ function luna_rituales_render_ritual( $page ) {
 			</div>
 			<?php endif; ?>
 		</div>
+		<?php elseif ( ! empty( $r['datebox'] ) && function_exists( $r['datebox'] ) ) : $box = call_user_func( $r['datebox'] ); ?>
+		<div class="lp-moon-today lp-datebox">
+			<span class="lp-stars" aria-hidden="true"></span>
+			<span class="lp-glyph" aria-hidden="true"><?php echo esc_html( $r['icon'] ); ?></span>
+			<div>
+				<p class="lp-kicker"><?php echo esc_html( $box['kicker'] ); ?></p>
+				<p class="lp-moon-name"><?php echo luna_pr_time( $box['main'][0], $box['main'][1] ); // phpcs:ignore WordPress.Security.EscapeOutput ?></p>
+				<?php if ( ! empty( $box['rows'] ) ) : ?>
+				<ul class="lp-datebox-rows">
+					<?php foreach ( $box['rows'] as $row ) : ?>
+					<li><?php if ( $row[0] ) : ?><span><?php echo esc_html( $row[0] ); ?></span> <?php endif; ?><?php echo luna_pr_time( $row[1], $row[2] ); // phpcs:ignore WordPress.Security.EscapeOutput ?></li>
+					<?php endforeach; ?>
+				</ul>
+				<?php endif; ?>
+				<?php if ( 'datetime' === $box['main'][1] ) : ?><p class="lp-muted" data-tz-note>Hora de España peninsular.</p><?php endif; ?>
+			</div>
+		</div>
 		<?php endif; ?>
 	</header>
 
@@ -279,6 +324,17 @@ function luna_rituales_render_ritual( $page ) {
 		<?php endif; ?>
 	</section>
 
+	<?php if ( ! empty( $r['sections'] ) ) : foreach ( $r['sections'] as $sec ) : ?>
+	<section class="lp-section lp-band">
+		<h2><?php echo esc_html( $sec[0] ); ?></h2>
+		<div class="lp-trads">
+			<?php foreach ( $sec[1] as $it ) : ?>
+			<div class="lp-trad"><h3><?php echo esc_html( $it[0] ); ?></h3><p><?php echo esc_html( $it[1] ); ?></p></div>
+			<?php endforeach; ?>
+		</div>
+	</section>
+	<?php endforeach; endif; ?>
+
 	<?php if ( ! empty( $r['tips'] ) ) : ?>
 	<section class="lp-section">
 		<h2>Consejos</h2>
@@ -288,7 +344,8 @@ function luna_rituales_render_ritual( $page ) {
 	</section>
 	<?php endif; ?>
 
-	<?php echo Luna_Shop::promo( 'guia' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+	<?php if ( ! empty( $r['faq'] ) ) { echo luna_pr_faq_html( $r['faq'] ); } // phpcs:ignore WordPress.Security.EscapeOutput ?>
+	<?php echo Luna_Shop::promo( isset( $r['promo'] ) ? $r['promo'] : 'guia' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 	<?php echo luna_pr_tarot_cta(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 
 	<section class="lp-section">

@@ -213,3 +213,17 @@
 .lp-shop .lp-btn { background: var(--lp-gold); color: #1e1830; border-color: var(--lp-gold); }
 .lp .lp-shop-note { font-size: .85rem !important; color: #b9b0cf !important; margin: 0; }
 @media (max-width: 700px) { .lp-shop { grid-template-columns: 1fr; } .lp-shop-img { max-width: 260px; } }
+
+/* ---------- rituals of the year (0.7.3) ---------- */
+.lp-glyph { flex: 0 0 auto; width: 112px; height: 112px; border-radius: 50%; display: grid; place-items: center; font-size: 3.4rem; line-height: 1; color: var(--lp-gold); background: radial-gradient(circle, rgba(240, 214, 150, .28), rgba(240, 214, 150, 0) 70%); text-shadow: 0 0 24px rgba(240, 214, 150, .6); animation: lp-glow 7s ease-in-out infinite; }
+.lp-datebox-rows { list-style: none; margin: .6em 0 .4em; padding: .6em 0 0; border-top: 1px solid rgba(255, 255, 255, .15); font-size: .92rem; }
+.lp-datebox-rows li { margin: 0 0 .3em; color: #e9e4f3; }
+.lp-datebox-rows li span { display: block; color: var(--lp-gold); font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; }
+.lp-datebox .lp-moon-name time::first-letter, .lp-datebox-rows time::first-letter { text-transform: uppercase; }
+.lp-trads { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--lp-gap); }
+.lp-trad { background: #fff; border: 1px solid var(--lp-line); border-radius: var(--lp-radius); padding: 18px 20px; }
+.lp-trad h3 { margin: 0 0 .4em; font-size: 1.05rem; }
+.lp-trad h3::before { content: "✦ "; color: var(--lp-gold); }
+.lp-trad p { margin: 0; color: var(--lp-muted); }
+@media (max-width: 700px) { .lp-glyph { width: 76px; height: 76px; font-size: 2.4rem; } }
+@media (prefers-reduced-motion: reduce) { .lp-glyph { animation: none; } }

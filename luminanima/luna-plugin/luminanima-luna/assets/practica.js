@@ -13,7 +13,8 @@
     var opts = {
       date: { day: 'numeric', month: 'long' },
       datetime: { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' },
-      short: { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }
+      short: { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' },
+      weekday: { weekday: 'long', day: 'numeric', month: 'long' }
     };
     $$('time[data-ts]').forEach(function (el) {
       var d = new Date(Number(el.getAttribute('data-ts')) * 1000);

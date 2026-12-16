@@ -134,6 +134,139 @@ function luna_rituales() {
 			'prompts'  => array( '¿Cómo quiero sentirme hoy?', '¿Qué es lo único que de verdad importa hoy?' ),
 			'tips'     => array( 'Combínalo con tu carta del día: saca una carta y elige la palabra a partir de lo que te sugiere.' ),
 		),
+		'solsticio-de-invierno' => array(
+			'phase'    => null,
+			'group'    => 'ano',
+			'icon'     => '☀',
+			'promo'    => 'anonuevo',
+			'datebox'  => 'luna_rit_dates_solsticio',
+			'name'     => 'Solsticio y Espíritu de la Navidad',
+			'title'    => 'Ritual del 21 de diciembre: solsticio de invierno y Espíritu de la Navidad',
+			'seo'      => 'Ritual del 21 de diciembre: solsticio de invierno y Espíritu de la Navidad',
+			'desc'     => 'Ritual sencillo para la noche del 21 de diciembre: solsticio de invierno y Espíritu de la Navidad. Hora exacta del solsticio, carta de agradecimiento y deseos, pasos y versión para el hemisferio sur.',
+			'short'    => 'La noche más larga del año: agradecer lo vivido, ordenar la casa y escribir tus deseos.',
+			'theme'    => 'Cerrar el año',
+			'duration' => '30–40 minutos',
+			'when'     => 'La noche del 21 de diciembre (o la del 22, según el año y tu país). No hace falta hacerlo a la hora exacta del solsticio.',
+			'intro'    => array(
+				'El solsticio de invierno es el día con menos horas de luz del año en el hemisferio norte. A partir de esa noche, los días empiezan a alargarse poco a poco. Por eso, desde hace miles de años, muchas culturas lo celebran como el regreso de la luz.',
+				'En muchos países de Latinoamérica esa misma noche se celebra el «Espíritu de la Navidad»: se limpia la casa, se enciende una vela y se escribe una carta para agradecer el año y pedir deseos para el siguiente. Este ritual junta las dos ideas en algo sencillo que puedes hacer en casa.',
+			),
+			'materials' => array( 'Papel bonito y un bolígrafo', 'Una vela blanca o dorada', 'Un sobre', 'Opcional: una rama de pino, canela en rama o una naranja con clavos de olor para perfumar la casa' ),
+			'steps'    => array(
+				array( 'Ordena un rincón', 'Durante el día, ordena y limpia aunque sea un rincón de la casa: la entrada, tu mesa o la mesita de noche. Abre las ventanas un rato para que entre aire nuevo.' ),
+				array( 'Apaga las luces', 'Por la noche, apaga las luces y quédate un minuto a oscuras. Es la noche más larga del año: nota el silencio y la calma.' ),
+				array( 'Enciende la luz', 'Enciende la vela despacio. Si quieres, di en voz alta: «Doy la bienvenida a la luz que vuelve».' ),
+				array( 'Escribe lo que agradeces', 'En la primera parte de la carta, escribe al menos diez cosas del año que agradeces: personas, momentos, aprendizajes, también los difíciles.' ),
+				array( 'Escribe tus deseos', 'En la segunda parte, escribe tres deseos para el año que viene. Que sean para ti y en positivo. Si quieres, añade uno para alguien que quieres.' ),
+				array( 'Guarda la carta', 'Dobla la carta, métela en el sobre y escribe la fecha. Guárdala en un lugar especial y ábrela el próximo 21 de diciembre para ver cómo ha ido el año.' ),
+				array( 'Comparte la luz', 'Antes de apagar la vela, envía un mensaje bonito a alguien a quien hace tiempo que no le dices lo que significa para ti.' ),
+			),
+			'prompts'  => array( '¿Qué me ha enseñado este año?', '¿Qué momento del año quiero recordar siempre?', '¿Qué luz quiero llevar al año que empieza?' ),
+			'sections' => array(
+				array(
+					'Las tradiciones de esta noche',
+					array(
+						array( 'Yule y el regreso del sol', 'En el norte de Europa, el solsticio de invierno se celebraba con fuego, ramas verdes y comida compartida para recibir el regreso del sol. Muchas costumbres de Navidad, como el árbol o las coronas de ramas, vienen de ahí.' ),
+						array( 'El Espíritu de la Navidad', 'Es una tradición popular moderna, muy extendida en Venezuela, Colombia, México y otros países. Se limpia la casa, se pone la mesa con fruta, se enciende una vela y se escribe una carta con agradecimientos y deseos. No tiene un origen antiguo único, pero millones de personas la celebran cada año.' ),
+						array( 'En el hemisferio sur', 'En Argentina, Chile, Uruguay o Perú, el 21 de diciembre es el solsticio de verano: el día más largo del año. Puedes hacer este mismo ritual al aire libre, al atardecer, agradeciendo la luz en su punto más alto. Tu solsticio de invierno llega el 20 o 21 de junio.' ),
+					),
+				),
+			),
+			'tips'     => array( 'Si vives con más personas, haced la carta juntos y leed en voz alta solo lo que cada uno quiera compartir.', 'Para los deseos, piensa en cómo quieres sentirte el año que viene, no solo en lo que quieres tener.', 'Si no puedes el 21, hazlo cualquier noche entre el 21 y el 24 de diciembre.' ),
+			'faq'      => array(
+				array( '¿A qué hora es el solsticio de invierno?', 'El momento exacto cambia cada año. Arriba tienes la hora del próximo solsticio, calculada para tu zona horaria. No hace falta hacer el ritual a esa hora: cualquier momento de esa noche está bien.' ),
+				array( '¿El Espíritu de la Navidad es el 21 o el 22 de diciembre?', 'Se celebra la noche del solsticio. Según el año y tu país, el solsticio cae el 21 o el 22 de diciembre. Lo más habitual es celebrarlo el 21 por la noche.' ),
+				array( '¿Tengo que quemar la carta?', 'No. En algunas versiones se quema, pero te proponemos guardarla para leerla dentro de un año. Si prefieres soltarla, rómpela en trozos pequeños o entiérrala en una maceta.' ),
+			),
+		),
+		'ano-nuevo'            => array(
+			'phase'    => null,
+			'group'    => 'ano',
+			'icon'     => '✧',
+			'promo'    => 'anonuevo',
+			'datebox'  => 'luna_rit_dates_anonuevo',
+			'name'     => 'Año Nuevo',
+			'title'    => 'Rituales de Año Nuevo: cerrar el año y empezar con intención',
+			'seo'      => 'Rituales de Año Nuevo: qué hacer el 31 de diciembre paso a paso',
+			'desc'     => 'Rituales de Año Nuevo sencillos para el 31 de diciembre: cerrar el año, soltar lo que pesa y elegir 12 intenciones con las 12 uvas. Tradiciones de España y Latinoamérica explicadas.',
+			'short'    => 'Cerrar el año con gratitud, soltar lo que pesa y elegir doce intenciones, una por uva.',
+			'theme'    => 'Empezar el año',
+			'duration' => '30 minutos (más las uvas)',
+			'when'     => 'La tarde o la noche del 31 de diciembre, antes de la cena. Las 12 intenciones, con las campanadas.',
+			'intro'    => array(
+				'El cambio de año es el ritual más compartido del mundo: millones de personas a la vez cuentan los segundos, comen uvas, se abrazan y piden deseos. Es un momento perfecto para cerrar una etapa con conciencia.',
+				'Este ritual tiene tres partes: mirar atrás con gratitud, soltar lo que no quieres llevarte y elegir doce intenciones para el año nuevo. Al final te contamos las tradiciones más conocidas de España y Latinoamérica.',
+			),
+			'materials' => array( 'Dos hojas de papel y un bolígrafo', 'Una vela', '12 uvas (o 12 trozos de cualquier fruta)', 'Un vaso de agua' ),
+			'steps'    => array(
+				array( 'Repasa tu año mes a mes', 'En la primera hoja, escribe los doce meses del año y, al lado de cada uno, un recuerdo: algo bonito, algo que aprendiste o algo que superaste. Te sorprenderá todo lo que ha pasado.' ),
+				array( 'Agradece', 'Lee la lista y subraya los tres momentos por los que más gratitud sientes. Di «gracias» en voz alta por cada uno.' ),
+				array( 'Escribe lo que sueltas', 'En la otra hoja, escribe lo que no quieres llevarte al año nuevo: un hábito, una preocupación, una forma de hablarte. Escribe solo sobre ti, no sobre otras personas.' ),
+				array( 'Suéltalo', 'Rompe esa hoja en trozos muy pequeños y tíralos a la basura, o al reciclaje. Lava tus manos con agua fría como gesto de cierre.' ),
+				array( 'Prepara tus 12 intenciones', 'Escribe doce intenciones cortas para el año nuevo, una por mes o una por área de tu vida: salud, casa, amor, trabajo, descanso, amistad… Que sean en positivo y en presente.' ),
+				array( 'Con las campanadas', 'Ten las uvas preparadas. Con cada campanada o cada segundo de la cuenta atrás, come una uva y piensa en una de tus intenciones. Si no te da tiempo, no pasa nada: lo importante es la intención, no la velocidad.' ),
+				array( 'El primer gesto del año', 'Después de los abrazos, bebe un vaso de agua despacio y elige cuál será lo primero que harás el 1 de enero para empezar a cumplir una de tus intenciones.' ),
+			),
+			'prompts'  => array( '¿Qué ha sido lo mejor de este año?', '¿Qué aprendí de lo que fue difícil?', '¿Quién quiero ser al final del año que empieza?', '¿Qué quiero hacer más y qué quiero hacer menos?' ),
+			'sections' => array(
+				array(
+					'Tradiciones de Año Nuevo en España y Latinoamérica',
+					array(
+						array( 'Las 12 uvas', 'Nacieron en España a principios del siglo XX y hoy se comen en casi toda Latinoamérica: una uva por cada campanada de medianoche, un deseo por cada mes del año.' ),
+						array( 'Las lentejas', 'En México, Argentina, Chile e Italia se comen o se regalan lentejas en Nochevieja como símbolo de abundancia, porque se parecen a pequeñas monedas. Es un plato rico y nutritivo para empezar el año.' ),
+						array( 'La maleta', 'En Colombia, Venezuela y otros países hay quien da una vuelta a la manzana con una maleta a medianoche para pedir viajes en el año nuevo.' ),
+						array( 'Ropa de color', 'Amarillo para la alegría y la abundancia en buena parte de Latinoamérica, rojo para el amor en España e Italia, blanco para la paz en Brasil. Elige el color de tu intención principal.' ),
+						array( 'Barrer hacia fuera', 'Limpiar la casa el 31 y barrer desde dentro hacia la puerta es un gesto de muchos países para «sacar» lo viejo. Es, además, una forma estupenda de empezar el año con la casa en orden.' ),
+						array( 'El año viejo', 'En Ecuador, Colombia y otros lugares se hace un muñeco que representa el año que termina y se quema a medianoche. Si quieres algo parecido en casa, escribe el año en un papel y rómpelo: el fuego, mejor dejarlo a los profesionales.' ),
+					),
+				),
+			),
+			'safety'   => 'nunca dejes una vela encendida sin vigilancia, y si haces algo con fuego, que sea en un recipiente de metal, lejos de cortinas, y con agua a mano. Las uvas, mejor sin pepitas y cortadas por la mitad para niños pequeños.',
+			'tips'     => array( 'Si pasas la Nochevieja con mucha gente, haz las dos primeras partes por la tarde, en calma, y deja solo las uvas para la medianoche.', 'Guarda tus 12 intenciones en la cartera o en el móvil. Cada día 1 del mes, lee la que toca.', 'Si este año ha sido muy difícil, no hace falta forzar la gratitud. A veces basta con agradecer haber llegado hasta aquí.' ),
+			'faq'      => array(
+				array( '¿Qué ritual de Año Nuevo es mejor?', 'El que tenga sentido para ti. Las tradiciones son formas de celebrar el cambio de etapa; lo importante es detenerte a mirar el año que termina y elegir conscientemente cómo quieres empezar el siguiente.' ),
+				array( '¿Los rituales de Año Nuevo funcionan?', 'No prometemos resultados mágicos. Lo que sí sabemos es que escribir lo que quieres y elegir un primer paso concreto te ayuda a recordarlo y a actuar. Ese es el poder real del ritual.' ),
+				array( '¿Puedo hacer el ritual otro día?', 'Sí. Puedes hacerlo cualquier día entre el 21 de diciembre y el 6 de enero, o en tu cumpleaños, que también es tu año nuevo personal.' ),
+			),
+		),
+		'ritual-de-la-canela'  => array(
+			'phase'    => null,
+			'group'    => 'ano',
+			'icon'     => '❋',
+			'promo'    => 'anonuevo',
+			'datebox'  => 'luna_rit_dates_canela',
+			'name'     => 'Ritual de la canela',
+			'title'    => 'Ritual de la canela del día 1: abrir el mes con intención',
+			'seo'      => 'Ritual de la canela el día 1: cómo hacerlo y fechas de 2027',
+			'desc'     => 'Cómo hacer el ritual de soplar canela el primer día de cada mes, paso a paso, con la frase, los cuidados y todas las fechas. Una forma bonita de empezar el mes con intención.',
+			'short'    => 'Soplar canela en la puerta el día 1 para empezar el mes con una intención clara.',
+			'theme'    => 'Cada mes',
+			'duration' => '5 minutos',
+			'when'     => 'El primer día de cada mes, por la mañana. Si se te olvida, hazlo cuando te acuerdes, ese mismo día.',
+			'intro'    => array(
+				'El ritual de la canela se ha hecho muy popular en los últimos años: el día 1 de cada mes, se sopla un poco de canela en polvo desde la puerta de casa hacia dentro. La tradición dice que así «entra» la prosperidad en el hogar.',
+				'Nosotros lo vemos como un gesto sencillo y con un olor precioso para abrir cada mes con una intención clara: qué quieres que entre en tu casa y en tu vida estos treinta días. La abundancia no viene de la canela, pero sí de tener claro hacia dónde vas.',
+			),
+			'materials' => array( 'Una cucharadita de canela en polvo', 'La puerta de tu casa (o la ventana, si vives en un piso con escalera compartida)', 'Opcional: una rama de canela' ),
+			'steps'    => array(
+				array( 'Elige tu intención del mes', 'Antes de empezar, piensa qué quieres que entre en tu vida este mes: calma, trabajo, ideas nuevas, buenas noticias, tiempo para ti. Una sola cosa.' ),
+				array( 'Pon la canela en tu mano', 'Pon una pizca de canela en la palma de tu mano derecha. No hace falta mucha: una cucharadita es suficiente.' ),
+				array( 'Colócate en la puerta', 'Abre la puerta de casa y quédate en el umbral, mirando hacia dentro.' ),
+				array( 'Di tu intención', 'Di en voz alta o en silencio una frase sencilla, por ejemplo: «Cuando esta canela sople, la abundancia entrará. Este mes doy la bienvenida a…» y completa con tu intención.' ),
+				array( 'Sopla', 'Sopla la canela suavemente hacia el interior de tu casa.' ),
+				array( 'Déjala reposar', 'Deja la canela en el suelo hasta el final del día, o hasta el día siguiente, y después bárrela o pasa la aspiradora. Mientras, cierra la puerta y empieza tu mes.' ),
+			),
+			'prompts'  => array( '¿Qué quiero que entre en mi vida este mes?', '¿Qué puedo hacer yo esta semana para abrirle la puerta?', '¿Qué cosas buenas entraron el mes pasado?' ),
+			'safety'   => 'no soples la canela cerca de la cara de nadie ni de tus mascotas: el polvo irrita los ojos y la nariz. Si vives en un edificio, sopla hacia el interior de tu casa, nunca hacia la escalera de tus vecinos. Alternativa sin polvo: deja una rama de canela en un vasito junto a la puerta y cámbiala cada mes.',
+			'tips'     => array( 'Apunta tu intención del mes en el calendario, junto al día 1, y repásala el último día del mes.', 'Si compartes casa, podéis hacerlo juntos: cada persona dice su intención antes de soplar.', 'Combínalo con la luna nueva más cercana: el día 1 abre el mes y la luna nueva te ayuda a concretar.' ),
+			'faq'      => array(
+				array( '¿Funciona el ritual de la canela?', 'No hay pruebas de que la canela atraiga dinero. Lo que sí hace este ritual es que, cada mes, te pares a pensar qué quieres y empieces el mes con esa idea en mente. En Luminanima lo proponemos así: como un gesto de intención, no como magia.' ),
+				array( '¿Canela en polvo o en rama?', 'La tradición usa canela en polvo para soplarla. Si tienes mascotas, niños pequeños o alergias, usa una rama de canela en un vasito junto a la puerta: el gesto y la intención son los mismos.' ),
+				array( '¿Qué pasa si se me olvida el día 1?', 'Nada. Hazlo cuando te acuerdes. El ritual es una ayuda para ti, no una norma.' ),
+				array( '¿Desde fuera o desde dentro de la puerta?', 'Hay versiones de las dos maneras. Lo más común es ponerse en el umbral y soplar hacia dentro, para «invitar» a entrar lo que deseas.' ),
+			),
+		),
 	);
 }
 
@@ -148,5 +281,80 @@ function luna_rituales_faq() {
 		array( '¿Necesito materiales especiales?', 'No. Con papel, un bolígrafo, una vela y un vaso de agua puedes hacer todos los rituales de esta página. Si quieres añadir piedras, plantas o incienso, perfecto, pero no hace falta.' ),
 		array( '¿Qué pasa si no puedo hacerlo justo ese día?', 'Nada. Puedes hacerlo el día anterior o en los dos o tres días siguientes. La luna no se enfada, y tú tampoco deberías.' ),
 		array( '¿Los rituales cambian lo que va a pasar?', 'En Luminanima no prometemos resultados mágicos. Los rituales son herramientas para conocerte, ordenar tus ideas y darte un momento de calma. Lo que cambia es cómo miras tu vida.' ),
+	);
+}
+
+/* ---------- date boxes for the rituals of the year ---------- */
+
+/** A date at local noon in the site's time zone (so it shows the same day in every Spanish-speaking country). */
+function luna_rit_noon( $y, $m, $d ) {
+	$dt = new DateTime( sprintf( '%04d-%02d-%02d 12:00:00', $y, $m, $d ), wp_timezone() );
+	return $dt->getTimestamp();
+}
+
+function luna_rit_dates_solsticio() {
+	$now = time();
+	$y   = (int) wp_date( 'Y' );
+	$dec = Luna_Moon::season( $y, 3 );
+	if ( $dec < $now - 2 * DAY_IN_SECONDS ) {
+		$dec = Luna_Moon::season( $y + 1, 3 );
+	}
+	$jun = Luna_Moon::season( (int) gmdate( 'Y', $dec ) + 1, 1 );
+	return array(
+		'kicker' => $dec < $now ? 'El solsticio de diciembre fue' : 'Próximo solsticio de diciembre',
+		'main'   => array( $dec, 'datetime' ),
+		'rows'   => array( array( 'Solsticio de junio (invierno en el sur)', $jun, 'datetime' ) ),
+	);
+}
+
+function luna_rit_dates_anonuevo() {
+	$now  = time();
+	$y    = (int) wp_date( 'Y' );
+	$y    = ( (int) wp_date( 'n' ) === 1 && (int) wp_date( 'j' ) <= 6 ) ? $y - 1 : $y;
+	$rows = array();
+	$jan1 = luna_rit_noon( $y + 1, 1, 1 );
+	foreach ( Luna_Moon::upcoming( $jan1 - 12 * HOUR_IN_SECONDS, 8 ) as $p ) {
+		if ( 0 === $p['phase'] && ! isset( $nm ) ) {
+			$nm     = $p['ts'];
+			$rows[] = array( 'Primera luna nueva de ' . ( $y + 1 ), $p['ts'], 'datetime' );
+		}
+		if ( 2 === $p['phase'] && ! isset( $fm ) ) {
+			$fm     = $p['ts'];
+			$rows[] = array( 'Primera luna llena (Luna del Lobo)', $p['ts'], 'datetime' );
+		}
+	}
+	return array(
+		'kicker' => 'Nochevieja',
+		'main'   => array( luna_rit_noon( $y, 12, 31 ), 'weekday' ),
+		'rows'   => $rows,
+	);
+}
+
+function luna_rit_dates_canela() {
+	$y    = (int) wp_date( 'Y' );
+	$m    = (int) wp_date( 'n' );
+	$d    = (int) wp_date( 'j' );
+	$rows = array();
+	if ( 1 !== $d ) {
+		$m++;
+	}
+	for ( $i = 0; $i < 4; $i++, $m++ ) {
+		if ( $m > 12 ) {
+			$m = 1;
+			$y++;
+		}
+		$rows[] = array( '', luna_rit_noon( $y, $m, 1 ), 'weekday' );
+	}
+	$first = array_shift( $rows );
+	return array(
+		'kicker' => 1 === $d ? 'Hoy es día 1' : 'Próximo día 1',
+		'main'   => array( $first[1], 'weekday' ),
+		'rows'   => array_map(
+			function ( $r ) {
+				$r[0] = '';
+				return $r;
+			},
+			$rows
+		),
 	);
 }
