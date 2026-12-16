@@ -199,3 +199,17 @@
 @media (prefers-reduced-motion: reduce) {
 	.lp-stars i, .lp-moon-today .lp-moon, .lp-cycle-moon .lp-moon, .lp-g-flame, .lp-g-glow, .lp-g-breath span, .lp-guided, .lp-g-in { animation: none !important; }
 }
+
+/* ---------- shop promo ---------- */
+.lp-shop { position: relative; overflow: hidden; isolation: isolate; display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); align-items: center; background: radial-gradient(ellipse at 20% 20%, #4a3a73 0%, var(--lp-night) 60%, #1b1430 100%); color: #f4efe2; border-radius: var(--lp-radius); padding: clamp(22px, 3vw, 40px); margin: 0 0 48px; border: 1px solid rgba(214, 175, 91, .35); }
+.lp-shop-img img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 18px 40px rgba(0, 0, 0, .45); transition: transform .5s ease; }
+.lp-shop-img:hover img { transform: translateY(-4px) rotate(-1deg); }
+.lp-shop h2 { color: #fff; margin: 0 0 .4em; }
+.lp .lp-shop p { color: #e2dcef; }
+.lp .lp-shop-kicker { color: var(--lp-gold) !important; text-transform: uppercase; letter-spacing: .16em; font-size: .78rem !important; font-weight: 700; margin: 0 0 8px; }
+.lp-shop-buy { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin: 18px 0 8px; }
+.lp-shop-price { font-size: 1.6rem; font-weight: 700; color: #fff; }
+.lp-shop-price del { opacity: .6; font-size: 1rem; margin-right: 6px; }
+.lp-shop .lp-btn { background: var(--lp-gold); color: #1e1830; border-color: var(--lp-gold); }
+.lp .lp-shop-note { font-size: .85rem !important; color: #b9b0cf !important; margin: 0; }
+@media (max-width: 700px) { .lp-shop { grid-template-columns: 1fr; } .lp-shop-img { max-width: 260px; } }

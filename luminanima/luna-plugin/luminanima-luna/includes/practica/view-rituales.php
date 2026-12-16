@@ -198,6 +198,7 @@ function luna_rituales_render_index( $page ) {
 	</section>
 	<?php
 	echo luna_pr_faq_html( luna_rituales_faq() ); // phpcs:ignore WordPress.Security.EscapeOutput
+	echo Luna_Shop::promo( 'guia' ); // phpcs:ignore WordPress.Security.EscapeOutput
 	echo luna_pr_tarot_cta(); // phpcs:ignore WordPress.Security.EscapeOutput
 	return ob_get_clean();
 }
@@ -287,6 +288,7 @@ function luna_rituales_render_ritual( $page ) {
 	</section>
 	<?php endif; ?>
 
+	<?php echo Luna_Shop::promo( 'guia' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 	<?php echo luna_pr_tarot_cta(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 
 	<section class="lp-section">
@@ -361,6 +363,7 @@ function luna_rituales_render_calendar( $page ) {
 	</div>
 	<p class="lp-muted lp-small">Los nombres de las lunas llenas (Luna del Lobo, Luna de Fresa…) son nombres tradicionales de origen norteamericano que hoy se usan en todo el mundo. Las fases están calculadas con fórmulas astronómicas (precisión de un par de minutos).</p>
 	<?php
+	echo Luna_Shop::promo( 'guia' ); // phpcs:ignore WordPress.Security.EscapeOutput
 	echo luna_pr_tarot_cta(); // phpcs:ignore WordPress.Security.EscapeOutput
 	return ob_get_clean();
 }
