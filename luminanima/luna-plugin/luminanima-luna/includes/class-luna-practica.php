@@ -30,12 +30,21 @@ class Luna_Practica {
 		add_rewrite_rule( '^' . self::HUB . '/(' . $s . ')/(.+?)/?$', 'index.php?luna_pr=$matches[1]&luna_pr_path=$matches[2]', 'top' );
 	}
 
-	/** New sections need new rewrite rules: flush once per plugin version. */
+	/**
+	 * New sections need new rewrite rules. Flush when the stored rules lack ours (for example after a plugin
+	 * update flushed them before our rules were registered), at most once a minute.
+	 */
 	public static function maybe_flush() {
-		if ( get_option( 'luna_rewrite_version' ) !== LUNA_VERSION ) {
-			flush_rewrite_rules( false );
-			update_option( 'luna_rewrite_version', LUNA_VERSION, true );
+		$rules = get_option( 'rewrite_rules' );
+		$key   = '^' . self::HUB . '/(' . implode( '|', self::SECTIONS ) . ')/?$';
+		if ( is_array( $rules ) && isset( $rules[ $key ] ) ) {
+			return;
 		}
+		if ( get_transient( 'luna_rewrite_flush' ) ) {
+			return;
+		}
+		set_transient( 'luna_rewrite_flush', 1, MINUTE_IN_SECONDS );
+		flush_rewrite_rules( false );
 	}
 
 	public static function query_vars( $vars ) {
