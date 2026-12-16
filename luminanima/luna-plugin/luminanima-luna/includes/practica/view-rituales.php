@@ -186,7 +186,7 @@ function luna_rituales_render_index( $page ) {
 
 	<?php
 	$groups = array(
-		'ano'  => array( 'Rituales del año', 'Para las fechas especiales: el solsticio, el cambio de año y el inicio de cada mes.' ),
+		'ano'  => array( 'Rituales del año', 'Para las fechas especiales y para tu casa: el solsticio, el cambio de año, el inicio de cada mes y la limpieza del hogar.' ),
 		'luna' => array( 'Rituales de la luna', 'Uno para cada fase del ciclo, y uno de intención para cualquier día.' ),
 	);
 	foreach ( $groups as $gkey => $g ) :
@@ -345,7 +345,7 @@ function luna_rituales_render_ritual( $page ) {
 	<?php endif; ?>
 
 	<?php if ( ! empty( $r['faq'] ) ) { echo luna_pr_faq_html( $r['faq'] ); } // phpcs:ignore WordPress.Security.EscapeOutput ?>
-	<?php echo Luna_Shop::promo( isset( $r['promo'] ) ? $r['promo'] : 'guia' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+	<?php echo Luna_Shop::promo( isset( $r['promo_key'] ) ? $r['promo_key'] : ( isset( $r['promo'] ) ? $r['promo'] : 'guia' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 	<?php echo luna_pr_tarot_cta(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 
 	<section class="lp-section">

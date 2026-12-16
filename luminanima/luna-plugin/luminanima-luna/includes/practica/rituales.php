@@ -236,6 +236,7 @@ function luna_rituales() {
 			'icon'     => '❋',
 			'promo'    => 'anonuevo',
 			'datebox'  => 'luna_rit_dates_canela',
+			'promo_key' => 'dia1',
 			'name'     => 'Ritual de la canela',
 			'title'    => 'Ritual de la canela del día 1: abrir el mes con intención',
 			'seo'      => 'Ritual de la canela el día 1: cómo hacerlo y fechas de 2027',
@@ -265,6 +266,57 @@ function luna_rituales() {
 				array( '¿Canela en polvo o en rama?', 'La tradición usa canela en polvo para soplarla. Si tienes mascotas, niños pequeños o alergias, usa una rama de canela en un vasito junto a la puerta: el gesto y la intención son los mismos.' ),
 				array( '¿Qué pasa si se me olvida el día 1?', 'Nada. Hazlo cuando te acuerdes. El ritual es una ayuda para ti, no una norma.' ),
 				array( '¿Desde fuera o desde dentro de la puerta?', 'Hay versiones de las dos maneras. Lo más común es ponerse en el umbral y soplar hacia dentro, para «invitar» a entrar lo que deseas.' ),
+			),
+		),
+		'limpieza-energetica-de-la-casa' => array(
+			'phase'    => null,
+			'group'    => 'ano',
+			'icon'     => '⌂',
+			'promo'    => 'anonuevo',
+			'datebox'  => 'luna_rit_dates_limpieza',
+			'name'     => 'Limpieza energética de la casa',
+			'title'    => 'Limpieza energética de la casa: ritual sencillo paso a paso',
+			'seo'      => 'Limpieza energética de la casa: cómo hacerla paso a paso (sin complicaciones)',
+			'desc'     => 'Cómo hacer una limpieza energética de la casa de forma sencilla y segura: ventilar, ordenar, limpiar con intención, sal, plantas y sonido. Pasos, materiales y consejos para cada estancia.',
+			'short'    => 'Ventilar, ordenar y limpiar con intención para que tu casa vuelva a sentirse ligera.',
+			'theme'    => 'Tu hogar',
+			'duration' => '1–2 horas (o por partes)',
+			'when'     => 'Cuando tu casa se sienta pesada, después de una mala racha, antes de empezar el año o al mudarte. En la fase menguante de la luna es un momento clásico para soltar.',
+			'intro'    => array(
+				'¿Alguna vez has entrado en casa y la has sentido pesada, cargada o desordenada aunque estuviera limpia? Una limpieza energética es una forma de cuidar tu hogar con intención: abrir, airear, soltar lo que sobra y llenarlo de algo bonito.',
+				'Te proponemos una versión sencilla y segura, con cosas que ya tienes en casa. Lo más poderoso no es ningún objeto especial: es la combinación de aire fresco, orden, limpieza y la intención con la que lo haces.',
+			),
+			'materials' => array( 'Bolsas para tirar, reciclar y regalar', 'Un cubo con agua tibia, un paño y un poco de vinagre o limón', 'Un cuenco pequeño con sal gruesa', 'Música que te guste o una campanita', 'Opcional: una planta, flores o una rama de romero o eucalipto' ),
+			'steps'    => array(
+				array( 'Pon tu intención', 'Antes de empezar, quédate un momento en la entrada y di qué quieres para tu casa: «Que mi casa sea un lugar de calma, alegría y descanso».' ),
+				array( 'Abre todas las ventanas', 'Deja que corra el aire al menos quince minutos. Abre también armarios y cajones si puedes.' ),
+				array( 'Suelta lo que sobra', 'Recorre la casa con las bolsas: tira lo roto, recicla lo que no sirve y aparta para regalar lo que ya no usas. No hace falta hacerlo todo hoy: elige una habitación.' ),
+				array( 'Limpia de dentro hacia fuera', 'Con el agua tibia y el limón o vinagre, limpia superficies, pomos y la puerta de entrada. Barre o aspira desde el fondo de la casa hacia la puerta.' ),
+				array( 'Sonido', 'Pasa por cada habitación dando palmadas en las esquinas, tocando una campanita o con tu música favorita a buen volumen. Es una forma alegre de «mover» el ambiente.' ),
+				array( 'Sal en las esquinas', 'Pon el cuenco de sal gruesa en la habitación que sientas más cargada y déjalo una noche. Al día siguiente, tira la sal al fregadero con agua.' ),
+				array( 'Llena el espacio', 'Termina con algo vivo y bonito: una planta, flores, una rama de romero en la entrada o una vela encendida mientras cenas. Da las gracias a tu casa.' ),
+			),
+			'prompts'  => array( '¿Qué habitación me pide más atención?', '¿Qué objeto guardo por obligación y no por cariño?', '¿Cómo quiero sentirme al entrar en casa?' ),
+			'sections' => array(
+				array(
+					'Habitación por habitación',
+					array(
+						array( 'La entrada', 'Es lo primero que ves al llegar. Despeja zapatos, llaves y papeles, limpia el felpudo y pon algo que te dé la bienvenida.' ),
+						array( 'El dormitorio', 'Sábanas limpias, nada debajo de la cama y el móvil lejos de la almohada. Es el lugar donde más descansas: que respire.' ),
+						array( 'La cocina', 'Vacía la nevera de lo caducado y limpia los fogones. Una cocina ordenada invita a cuidarte mejor.' ),
+						array( 'El salón', 'Retira lo que se ha ido acumulando en mesas y sofás. Abre las cortinas y deja que entre la luz.' ),
+						array( 'Tu rincón de trabajo', 'Archiva papeles, vacía la papelera y limpia la pantalla. La claridad del espacio ayuda a la claridad de ideas.' ),
+						array( 'El móvil', 'También es un espacio que habitas cada día. Borra capturas viejas y apps que no usas, y silencia grupos que te quitan energía.' ),
+					),
+				),
+			),
+			'safety'   => 'si usas incienso, salvia o velas, hazlo con las ventanas abiertas, lejos de cortinas y sin dejarlos encendidos sin vigilancia. El humo puede molestar a mascotas, bebés y personas con asma: en ese caso, usa solo aire, sonido y limpieza. No mezcles vinagre o limón con lejía.',
+			'tips'     => array( 'Si no tienes tiempo, haz una versión de diez minutos: abre las ventanas, ordena la entrada y pon música.', 'Repite la limpieza cada cambio de estación, o cada mes en el cuarto menguante.', 'Si compartes casa, proponlo como plan juntos: cada persona elige una habitación.' ),
+			'faq'      => array(
+				array( '¿Cómo saber si mi casa necesita una limpieza energética?', 'Si te cuesta descansar en casa, si notas que evitas alguna habitación, si ha habido discusiones, enfermedad o una mala racha, o simplemente si la sientes pesada, es buen momento.' ),
+				array( '¿Hace falta usar salvia o incienso?', 'No. Son tradiciones de algunas culturas, pero el aire fresco, el orden y la limpieza son lo esencial. Si las usas, hazlo con ventilación y cuidado.' ),
+				array( '¿Qué hago con la sal después?', 'Tírala al fregadero con agua abundante o a la basura. No la uses para cocinar.' ),
+				array( '¿Cada cuánto hacerla?', 'Una limpieza a fondo al cambiar de estación o de año, y una versión corta cada mes es más que suficiente.' ),
 			),
 		),
 	);
@@ -356,5 +408,20 @@ function luna_rit_dates_canela() {
 			},
 			$rows
 		),
+	);
+}
+
+/** Next last quarters: the classic moment to clean and let go. */
+function luna_rit_dates_limpieza() {
+	$q = array();
+	foreach ( Luna_Moon::upcoming( time(), 10 ) as $p ) {
+		if ( 3 === $p['phase'] ) {
+			$q[] = $p['ts'];
+		}
+	}
+	return array(
+		'kicker' => 'Próximo cuarto menguante',
+		'main'   => array( $q[0], 'datetime' ),
+		'rows'   => isset( $q[1] ) ? array( array( 'El siguiente', $q[1], 'datetime' ) ) : array(),
 	);
 }
