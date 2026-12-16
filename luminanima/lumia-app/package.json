@@ -1,7 +1,7 @@
 {
   "name": "lumia-tarot-app",
   "private": true,
-  "version": "1.2.3",
+  "version": "1.2.4",
   "scripts": {
     "build": "node build.mjs",
     "sync": "node build.mjs && npx cap sync android"

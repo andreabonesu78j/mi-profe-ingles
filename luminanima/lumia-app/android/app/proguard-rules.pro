@@ -23,3 +23,7 @@
 # readable crash reports
 -keepattributes SourceFile,LineNumberTable
 -dontobfuscate
+
+# WorkManager (pulled in by the ads SDK) builds its Room database by reflection at launch
+-keep class * extends androidx.room.RoomDatabase { <init>(); }
+-keep class androidx.work.impl.WorkDatabase_Impl { *; }
