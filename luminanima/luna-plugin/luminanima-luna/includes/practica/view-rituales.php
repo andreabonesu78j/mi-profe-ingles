@@ -38,7 +38,7 @@ function luna_pr_faq_html( $faq, $title = 'Preguntas frecuentes' ) {
 
 function luna_pr_tarot_cta() {
 	$app = home_url( '/' . LUNA_BASE . '/' );
-	return '<section class="lp-cta"><div><h2>Acompaña tu ritual con una carta</h2>'
+	return '<section class="lp-cta"><span class="lp-stars" aria-hidden="true"></span><div><h2>Acompaña tu ritual con una carta</h2>'
 		. '<p>Saca tu carta del día gratis con Lumia Tarot y úsala como punto de partida para tu intención.</p></div>'
 		. '<p class="lp-buttons"><a class="lp-btn" href="' . esc_url( $app . 'carta-del-dia/' ) . '">Saca tu carta del día</a>'
 		. '<a class="lp-btn lp-btn--ghost" href="' . esc_url( $app . 'preguntar/' ) . '">Pregúntale a Lumia Tarot</a></p></section>';
@@ -126,6 +126,7 @@ function luna_rituales_render_index( $page ) {
 			<p class="lp-lead">Rituales sencillos para cada fase de la luna, con cosas que ya tienes en casa: papel, una vela, un vaso de agua. Son momentos para parar, mirar tu vida con calma y elegir hacia dónde quieres ir.</p>
 		</div>
 		<div class="lp-moon-today" aria-live="polite">
+			<span class="lp-stars" aria-hidden="true"></span>
 			<?php echo Luna_Moon::svg( $moon['frac'], 132, $moon['name'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 			<div>
 				<p class="lp-kicker">La luna hoy</p>
@@ -135,6 +136,25 @@ function luna_rituales_render_index( $page ) {
 			</div>
 		</div>
 	</header>
+
+	<section class="lp-section lp-cycle" data-cycle data-age="<?php echo esc_attr( round( $moon['age'], 2 ) ); ?>" data-base="<?php echo esc_url( $base ); ?>">
+		<div class="lp-cycle-sky" aria-hidden="true">
+			<span class="lp-stars"></span>
+			<div class="lp-cycle-moon"><?php echo Luna_Moon::svg( $moon['frac'], 180, $moon['name'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
+		</div>
+		<div class="lp-cycle-text">
+			<h2>El ciclo de la luna</h2>
+			<p>La luna tarda unos 29 días y medio en pasar de luna nueva a luna llena y volver a empezar. Cada fase invita a algo distinto: sembrar, actuar, agradecer, ordenar.</p>
+			<div class="lp-cycle-controls" hidden>
+				<label for="lp-cycle-range">Desliza para recorrer el ciclo</label>
+				<input id="lp-cycle-range" type="range" min="0" max="29.5" step="0.1" value="<?php echo esc_attr( round( $moon['age'], 1 ) ); ?>">
+			</div>
+			<p class="lp-cycle-name"><strong data-cycle-name><?php echo esc_html( $moon['name'] ); ?></strong> · <span data-cycle-day>día <?php echo (int) floor( $moon['age'] ) + 1; ?> del ciclo</span></p>
+			<p data-cycle-hint class="lp-muted"></p>
+			<p class="lp-cycle-actions"><a class="lp-link" data-cycle-link href="<?php echo esc_url( $base . $moon['slug'] . '/' ); ?>">Ver el ritual de esta fase →</a>
+			<button type="button" class="lp-chip" data-cycle-today hidden>Volver a hoy</button></p>
+		</div>
+	</section>
 
 	<section class="lp-section">
 		<h2>Próximas fases de la luna</h2>
@@ -207,6 +227,7 @@ function luna_rituales_render_ritual( $page ) {
 		</div>
 		<?php if ( null !== $r['phase'] ) : ?>
 		<div class="lp-moon-today">
+			<span class="lp-stars" aria-hidden="true"></span>
 			<?php echo Luna_Moon::svg( $r['phase'] / 4, 120, $r['name'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 			<?php if ( $next ) : ?>
 			<div>
@@ -232,6 +253,7 @@ function luna_rituales_render_ritual( $page ) {
 			</ul>
 		</section>
 		<section class="lp-section lp-box">
+			<span class="lp-stars" aria-hidden="true"></span>
 			<h2>Preguntas para tu cuaderno</h2>
 			<ul class="lp-prompts">
 				<?php foreach ( $r['prompts'] as $q ) : ?><li><?php echo esc_html( $q ); ?></li><?php endforeach; ?>
@@ -239,8 +261,11 @@ function luna_rituales_render_ritual( $page ) {
 		</section>
 	</div>
 
-	<section class="lp-section">
-		<h2>Paso a paso</h2>
+	<section class="lp-section" data-ritual-title="<?php echo esc_attr( $r['title'] ); ?>" data-candle="<?php echo esc_attr( preg_grep( '/vela/i', $r['materials'] ) ? '1' : '0' ); ?>">
+		<div class="lp-steps-head">
+			<h2>Paso a paso</h2>
+			<button type="button" class="lp-btn lp-guided-open" hidden><span aria-hidden="true">🕯</span> Hacer el ritual conmigo</button>
+		</div>
 		<ol class="lp-steps">
 			<?php foreach ( $r['steps'] as $s ) : ?>
 			<li><h3><?php echo esc_html( $s[0] ); ?></h3><p><?php echo esc_html( $s[1] ); ?></p></li>
