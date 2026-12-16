@@ -87,7 +87,6 @@ class Luna_Shop {
 			return '';
 		}
 		$img   = wp_get_attachment_image_url( $p->get_image_id(), 'large' );
-		$price = wc_price( wc_get_price_to_display( $p ) );
 		$copy  = array(
 			'guia'       => array( 'Llévate los rituales contigo', 'La guía <strong>Rituales Lunares</strong> en PDF: 8 rituales con versión rápida de 5 minutos, páginas de diario, hojas para imprimir y todas las lunas de 2027 en hora de España, México y Argentina.' ),
 			'calendario' => array( 'Calendario Lunar 2027', 'Todas las fases, eclipses y lunas llenas con su nombre, para imprimir.' ),
@@ -107,7 +106,6 @@ class Luna_Shop {
 				<h2><?php echo esc_html( $title ); ?></h2>
 				<p><?php echo wp_kses( $text, array( 'strong' => array() ) ); ?></p>
 				<p class="lp-shop-buy">
-					<span class="lp-shop-price"><?php echo wp_kses_post( $price ); ?></span>
 					<a class="lp-btn" href="<?php echo esc_url( $p->get_permalink() ); ?>">Ver la guía</a>
 				</p>
 				<p class="lp-shop-note">Pago seguro. Recibes el enlace de descarga al momento y por correo.</p>
