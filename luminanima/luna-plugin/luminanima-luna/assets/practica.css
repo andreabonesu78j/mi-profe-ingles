@@ -1,0 +1,131 @@
+/* Espiritualidad práctica sections, inside the site theme. Tokens match the hub page. */
+.lp {
+	--lp-gold: #d6af5b;
+	--lp-gold-dark: #8a6a1f;
+	--lp-night: #2b2140;
+	--lp-night-2: #3a2f55;
+	--lp-cream: #fbfaf3;
+	--lp-ink: #111;
+	--lp-muted: #5b5566;
+	--lp-line: #e7e2d4;
+	--lp-radius: 16px;
+	--lp-gap: clamp(16px, 2.5vw, 28px);
+	max-width: 1120px;
+	margin: 0 auto;
+	padding: clamp(16px, 3vw, 32px) clamp(16px, 4vw, 40px) 64px;
+	color: var(--lp-ink);
+	box-sizing: border-box;
+}
+.lp *, .lp *::before, .lp *::after { box-sizing: border-box; }
+.lp h1, .lp h2, .lp h3 { line-height: 1.2; margin: 0 0 .5em; }
+.lp h1 { font-size: clamp(2rem, 4.5vw, 3rem); }
+.lp h2 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
+.lp h3 { font-size: 1.15rem; font-weight: 600; }
+.lp p, .lp li, .lp dd { font-size: 1.05rem; }
+.lp p { margin: 0 0 1em; line-height: 1.6; }
+.lp a { color: inherit; }
+.lp :focus-visible { outline: 3px solid var(--lp-gold); outline-offset: 3px; border-radius: 4px; }
+
+.lp-crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: .4em; padding: 0; margin: 0 0 24px; font-size: .875rem; color: var(--lp-muted); }
+.lp-crumbs li + li::before { content: "›"; margin-right: .4em; }
+.lp-crumbs a { text-decoration: none; }
+.lp-crumbs a:hover { text-decoration: underline; }
+
+.lp-kicker { text-transform: uppercase; letter-spacing: .08em; font-size: .78rem; font-weight: 600; color: var(--lp-gold-dark); margin: 0 0 .6em; }
+.lp .lp-lead { font-size: 1.15rem; max-width: 62ch; }
+.lp-muted { color: var(--lp-muted); }
+.lp .lp-small { font-size: .875rem; }
+.lp-link { font-weight: 600; text-underline-offset: 3px; }
+
+/* hero */
+.lp-hero { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--lp-gap); align-items: center; margin-bottom: 40px; }
+.lp-hero--plain { grid-template-columns: 1fr; }
+.lp-moon-today { display: flex; gap: 20px; align-items: center; background: var(--lp-night); color: #fff; border-radius: var(--lp-radius); padding: 24px; }
+.lp-moon-today .lp-kicker { color: var(--lp-gold); }
+.lp-moon-today .lp-muted { color: #cfc8df; }
+.lp-moon-today p { margin: 0 0 .35em; }
+.lp-moon-today a { color: var(--lp-gold); font-weight: 600; }
+.lp .lp-moon-name { font-size: 1.35rem; font-weight: 700; }
+.lp-moon { flex: none; display: block; }
+
+.lp-section { margin: 0 0 48px; }
+.lp-band { background: var(--lp-cream); border-radius: var(--lp-radius); padding: clamp(20px, 3vw, 36px); }
+
+/* upcoming phases */
+.lp-phases { list-style: none; padding: 0; margin: 0 0 12px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.lp-phases a { display: flex; gap: 12px; align-items: center; padding: 14px; border: 1px solid var(--lp-line); border-radius: 12px; text-decoration: none; height: 100%; }
+.lp-phases a:hover { border-color: var(--lp-gold); }
+.lp-phases span { display: flex; flex-direction: column; font-size: .9rem; line-height: 1.35; }
+.lp-phases strong { font-size: 1rem; }
+.lp-phases time::first-letter { text-transform: uppercase; }
+
+/* cards */
+.lp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--lp-gap); }
+.lp-grid--small { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.lp-card { display: flex; flex-direction: column; gap: 10px; padding: 22px; border: 1px solid var(--lp-line); border-radius: var(--lp-radius); text-decoration: none; background: #fff; transition: border-color .2s, transform .2s; }
+.lp-card:hover { border-color: var(--lp-gold); transform: translateY(-2px); }
+.lp-card h3 { margin: 0; }
+.lp-card p { margin: 0; color: var(--lp-muted); font-size: .95rem; }
+.lp-card-icon { width: 56px; height: 56px; border-radius: 50%; background: var(--lp-night); color: var(--lp-gold); display: grid; place-items: center; font-size: 1.5rem; }
+.lp-tag { align-self: flex-start; font-size: .78rem; font-weight: 600; background: #f3ead2; color: #5e4710; padding: 3px 10px; border-radius: 99px; }
+
+.lp-steps3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--lp-gap); }
+.lp-steps3 span { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--lp-gold); color: var(--lp-gold-dark); font-weight: 700; margin-bottom: 8px; }
+.lp-steps3 p { margin: 0; }
+
+/* ritual page */
+.lp-facts { display: grid; grid-template-columns: 1fr 2fr; gap: 12px; margin: 0 0 40px; }
+.lp-facts div { background: var(--lp-cream); border-radius: 12px; padding: 14px 18px; }
+.lp-facts dt { font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--lp-gold-dark); }
+.lp-facts dd { margin: 4px 0 0; }
+.lp-two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--lp-gap); }
+.lp-box { background: var(--lp-night); color: #fff; border-radius: var(--lp-radius); padding: 24px; }
+.lp-checks, .lp-prompts, .lp-tips { padding: 0; margin: 0; list-style: none; }
+.lp-checks li, .lp-tips li { position: relative; padding: 0 0 10px 28px; line-height: 1.5; }
+.lp-checks li::before { content: "✓"; position: absolute; left: 0; color: var(--lp-gold-dark); font-weight: 700; }
+.lp-tips li::before { content: "✦"; position: absolute; left: 0; color: var(--lp-gold-dark); }
+.lp .lp-prompts li { font-size: 1.1rem; font-style: italic; padding: 0 0 14px; }
+.lp-steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+.lp-steps li { counter-increment: s; position: relative; padding: 18px 20px 18px 72px; border: 1px solid var(--lp-line); border-radius: 12px; }
+.lp-steps li::before { content: counter(s); position: absolute; left: 20px; top: 18px; width: 36px; height: 36px; border-radius: 50%; background: var(--lp-gold); color: var(--lp-ink); display: grid; place-items: center; font-weight: 700; }
+.lp-steps h3 { margin: 0 0 4px; }
+.lp-steps p { margin: 0; }
+.lp-note { margin-top: 16px; padding: 12px 16px; border-left: 4px solid var(--lp-gold); background: var(--lp-cream); border-radius: 0 8px 8px 0; }
+
+/* calendar */
+.lp-years { display: flex; flex-wrap: wrap; gap: 8px; margin: -16px 0 28px; }
+.lp-years a, .lp-years span { padding: 6px 16px; border-radius: 99px; border: 1px solid var(--lp-line); text-decoration: none; font-weight: 600; }
+.lp-years span { background: var(--lp-night); color: #fff; border-color: var(--lp-night); }
+.lp-calendar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--lp-gap); margin-bottom: 20px; }
+.lp-month { border: 1px solid var(--lp-line); border-radius: var(--lp-radius); padding: 18px; }
+.lp-month h2 { font-size: 1.15rem; }
+.lp-month ul { list-style: none; padding: 0; margin: 0; }
+.lp-month a { display: grid; grid-template-columns: 28px 1fr auto; gap: 10px; align-items: center; padding: 7px 0; text-decoration: none; border-top: 1px solid #f0ece0; font-size: .92rem; }
+.lp-month li:first-child a { border-top: 0; }
+.lp-month a:hover .lp-cal-name { text-decoration: underline; }
+.lp-cal-name small { display: block; color: var(--lp-muted); font-size: .78rem; }
+.lp-month time { color: var(--lp-muted); white-space: nowrap; }
+
+/* faq + cta */
+.lp-faq details { border-bottom: 1px solid var(--lp-line); padding: 14px 0; }
+.lp-faq summary { cursor: pointer; font-weight: 600; font-size: 1.05rem; }
+.lp-faq details p { margin: 10px 0 0; color: var(--lp-muted); }
+.lp-cta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; background: var(--lp-night); color: #fff; border-radius: var(--lp-radius); padding: clamp(22px, 3vw, 36px); margin: 0 0 48px; }
+.lp-cta h2 { color: #fff; }
+.lp-cta p { margin: 0; color: #e2dcef; }
+.lp-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+.lp-btn { display: inline-block; padding: 12px 22px; border-radius: 99px; background: var(--lp-gold); color: var(--lp-ink) !important; font-weight: 600; text-decoration: none; border: 1px solid var(--lp-gold); }
+.lp-btn:hover { filter: brightness(1.05); }
+.lp-btn--ghost { background: transparent; color: #fff !important; border-color: #fff; }
+
+@media (max-width: 900px) {
+	.lp-hero, .lp-two { grid-template-columns: 1fr; }
+	.lp-grid, .lp-calendar, .lp-grid--small { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.lp-phases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+	.lp-grid, .lp-calendar, .lp-grid--small, .lp-steps3, .lp-phases, .lp-facts { grid-template-columns: 1fr; }
+	.lp-moon-today { padding: 18px; }
+	.lp-steps li { padding-left: 64px; }
+}
+@media (prefers-reduced-motion: reduce) { .lp-card { transition: none; } .lp-card:hover { transform: none; } }
