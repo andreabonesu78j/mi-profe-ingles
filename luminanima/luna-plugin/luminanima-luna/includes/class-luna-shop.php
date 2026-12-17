@@ -26,6 +26,9 @@ class Luna_Shop {
 		'amorpropio' => 'LUM-CUADERNO-AMOR-PROPIO',
 		'vision'     => 'LUM-KIT-VISION-2027',
 		'calma'      => 'LUM-GUIA-CALMA',
+		'consciente' => 'LUM-PACK-ANO-CONSCIENTE',
+		'naturaleza' => 'LUM-PACK-NATURALEZA',
+		'biblioteca' => 'LUM-BIBLIOTECA',
 	);
 
 	public static function init() {
@@ -237,6 +240,9 @@ class Luna_Shop {
 			'amorpropio' => array( 'Treinta días para tratarte con cariño', 'El <strong>Cuaderno de Amor Propio</strong> en PDF: un ejercicio, una pregunta y una afirmación para cada día, en cuatro semanas para conocerte, cuidarte, poner límites y celebrarte.' ),
 			'vision'     => array( 'Tu tablero de sueños para 2027', 'El <strong>Kit Visión 2027</strong> en PDF: rueda de la vida, láminas para recortar y crear tu tablero, tres metas con pasos por trimestre y una hoja para cada luna nueva del año.' ),
 			'calma'      => array( 'Respirar mejor, dormir mejor', 'La <strong>Guía de Calma</strong> en PDF: cuatro respiraciones paso a paso, pausas de un minuto, una rutina para la noche, ejercicios para cuando la cabeza no para y un diario de sueño de 4 semanas.' ),
+			'consciente' => array( 'Un año con más calma e intención', 'El <strong>Pack Año Consciente 2027</strong>: Kit Visión, Diario de Gratitud, Cuaderno de Amor Propio y Guía de Calma. Cuatro guías en PDF por 27,90 € en lugar de 41,60 €.' ),
+			'naturaleza' => array( 'La naturaleza, todo el año', 'El <strong>Pack Magia de la Naturaleza</strong>: La Rueda del Año y El Pequeño Pueblo juntos, por 18,90 € en lugar de 24,80 €.' ),
+			'biblioteca' => array( 'Todas las guías en una', 'La <strong>Biblioteca Luminanima</strong>: las 13 guías en PDF, de los rituales lunares a la Guía de Calma, más de 390 páginas por 49,90 € en lugar de 129,70 €.' ),
 			'anonuevo'   => array( 'Cierra el año con calma', 'La guía <strong>Año Nuevo 2027</strong> en PDF: el ritual completo de cierre y nuevo comienzo, del 21 de diciembre al 6 de enero, con hojas para escribir y las 12 intenciones del año.' ),
 		);
 		list( $title, $text ) = $copy[ $key ];
