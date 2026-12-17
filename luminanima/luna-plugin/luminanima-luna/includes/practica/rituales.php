@@ -368,6 +368,211 @@ function luna_rituales() {
 				array( '¿Se puede hacer con ruda?', 'No lo recomendamos: la ruda irrita la piel y puede causar quemaduras con el sol, y está contraindicada en el embarazo. El romero, la lavanda o la manzanilla son alternativas más suaves.' ),
 			),
 		),
+		'rueda-del-ano' => array(
+			'phase'     => null,
+			'group'     => 'naturaleza',
+			'icon'      => '✺',
+			'promo'     => 'anonuevo',
+			'promo_key' => 'rueda',
+			'datebox'   => 'luna_rit_dates_rueda',
+			'name'      => 'La Rueda del Año',
+			'title'     => 'La Rueda del Año: las 8 celebraciones de la naturaleza',
+			'seo'       => 'La Rueda del Año: fechas 2027, significado y cómo celebrarla (también en el hemisferio sur)',
+			'desc'      => 'Qué es la Rueda del Año, las fechas de sus 8 celebraciones (Imbolc, Ostara, Beltane, Litha, Lughnasadh, Mabon, Samhain y Yule) en ambos hemisferios y un gesto sencillo para cada una.',
+			'short'     => 'Ocho fiestas de las estaciones, con sus fechas en el norte y en el sur, y un gesto sencillo para cada una.',
+			'theme'     => 'Las estaciones',
+			'duration'  => 'Todo el año',
+			'when'      => 'Ocho veces al año: en los solsticios, los equinoccios y los cuatro días que quedan a medio camino entre ellos.',
+			'intro'     => array(
+				'La Rueda del Año es una forma de vivir el calendario al ritmo de la naturaleza. Reúne ocho celebraciones: los dos solsticios, los dos equinoccios y cuatro fiestas de origen celta y europeo que caen a mitad de camino entre ellos.',
+				'No hace falta pertenecer a ninguna tradición para disfrutarla. Puedes tomarla como una invitación a parar cada seis semanas, mirar por la ventana y preguntarte qué está naciendo, creciendo o terminando en tu vida, igual que en el campo.',
+			),
+			'materials' => array( 'Un calendario o tu agenda', 'Un cuaderno para anotar cada celebración', 'Elementos de la estación: hojas, flores, frutas, ramas, piedras', 'Una vela segura o una lámpara cálida' ),
+			'steps'     => array(
+				array( 'Apunta las ocho fechas', 'Escríbelas en tu agenda para todo el año, en tu hemisferio (las tienes más abajo).' ),
+				array( 'Sal a mirar', 'En cada fecha, da un paseo y fíjate en la luz, los árboles, la temperatura y los olores. Anota tres cosas que veas.' ),
+				array( 'Haz un pequeño altar de estación', 'Una bandeja o un rincón con lo que traigas del paseo. Cámbialo en cada celebración.' ),
+				array( 'Pregúntate', 'Cada fiesta tiene su pregunta: ¿qué siembro?, ¿qué celebro?, ¿qué recojo?, ¿qué suelto? Escribe tu respuesta.' ),
+				array( 'Comparte algo', 'Una comida de temporada con alguien querido es la forma más antigua de celebrar.' ),
+			),
+			'prompts'   => array( '¿En qué estación de mi vida estoy ahora?', '¿Qué quiero sembrar este año?', '¿Qué cosecha quiero celebrar?' ),
+			'sections'  => array(
+				array(
+					'Las ocho celebraciones (hemisferio norte)',
+					array(
+						array( 'Imbolc · 1 de febrero', 'La luz vuelve poco a poco. Fiesta de las velas, la limpieza y los primeros brotes. Pregunta: ¿qué quiero despertar?' ),
+						array( 'Ostara · equinoccio de marzo', 'Día y noche iguales. Semillas, huevos y flores. Pregunta: ¿qué siembro?' ),
+						array( 'Beltane · 1 de mayo', 'La primavera en su esplendor. Flores, fuego al aire libre y alegría. Es la noche de las hadas en el folclore.' ),
+						array( 'Litha · solsticio de junio', 'El día más largo. En España coincide con la noche de San Juan: hierbas, agua y deseos.' ),
+						array( 'Lughnasadh · 1 de agosto', 'La primera cosecha, el pan y el trigo. Pregunta: ¿qué estoy recogiendo de lo que sembré?' ),
+						array( 'Mabon · equinoccio de septiembre', 'Otra vez el equilibrio. Gratitud por la cosecha y preparación para el otoño.' ),
+						array( 'Samhain · 31 de octubre', 'El fin del año celta. Recordar a quienes ya no están y soltar lo que ha terminado.' ),
+						array( 'Yule · solsticio de diciembre', 'La noche más larga y el regreso de la luz. Velas, ramas verdes y descanso.' ),
+					),
+				),
+				array(
+					'Si vives en el hemisferio sur',
+					array(
+						array( 'Las estaciones van al revés', 'En Argentina, Chile, Uruguay o Australia la rueda se desplaza seis meses: Samhain se celebra el 1 de mayo y Beltane el 31 de octubre.' ),
+						array( 'Yule en junio', 'El solsticio de junio es la noche más larga del año en el sur: es tu Yule. Litha llega en diciembre, con el verano.' ),
+						array( 'Sigue a tu cielo', 'Lo importante no es la fecha de un libro, sino lo que ves por la ventana. Celebra lo que tu tierra está viviendo.' ),
+					),
+				),
+			),
+			'safety'    => 'las velas, siempre vigiladas y lejos de cortinas; las hogueras, solo al aire libre, en lugares permitidos y con agua cerca. Si recoges plantas en el campo, toma poco, nunca especies protegidas, y no comas nada que no conozcas con total seguridad.',
+			'tips'      => array( 'Empieza solo con los solsticios y los equinoccios: son cuatro y caen solos en el calendario.', 'Haz una foto del mismo árbol en cada celebración: al final del año tendrás tu propia rueda.', 'Con niños, el altar de estación es un juego precioso para aprender las estaciones.' ),
+			'faq'       => array(
+				array( '¿La Rueda del Año es una religión?', 'Es un calendario de fiestas de las estaciones que hoy celebran personas de muchas creencias, también sin ninguna. Las fiestas tienen raíces en tradiciones celtas, germánicas y populares europeas; la rueda tal como se conoce hoy se popularizó en el siglo XX.' ),
+				array( '¿Cuáles son las fechas de 2027?', 'Imbolc el 1 de febrero, Ostara el 20 de marzo, Beltane el 1 de mayo, Litha el 21 de junio, Lughnasadh el 1 de agosto, Mabon el 23 de septiembre, Samhain el 31 de octubre y Yule el 22 de diciembre (en España). En el hemisferio sur, desplaza seis meses.' ),
+				array( '¿Tengo que celebrar las ocho?', 'No. Elige las que te inspiren. Muchas personas empiezan por los solsticios y equinoccios.' ),
+			),
+		),
+		'beltane' => array(
+			'phase'     => null,
+			'group'     => 'naturaleza',
+			'icon'      => '❀',
+			'promo'     => 'anonuevo',
+			'promo_key' => 'hadas',
+			'datebox'   => 'luna_rit_dates_beltane',
+			'name'      => 'Beltane',
+			'title'     => 'Beltane: ritual de flores para el 1 de mayo',
+			'seo'       => 'Beltane: qué es, cuándo es y un ritual sencillo de flores para el 1 de mayo',
+			'desc'      => 'Qué es Beltane, la fiesta del 1 de mayo, su folclore de flores, fuego y hadas, y un ritual sencillo y seguro para celebrar la primavera en casa o al aire libre.',
+			'short'     => 'Flores, alegría y el folclore de las hadas para celebrar la primavera en plenitud.',
+			'theme'     => 'La primavera',
+			'duration'  => '30–60 minutos',
+			'when'      => 'La noche del 30 de abril y el día 1 de mayo (en el hemisferio sur, el 31 de octubre).',
+			'intro'     => array(
+				'Beltane es la fiesta celta que abre la mitad luminosa del año. En Irlanda y Escocia se encendían hogueras, se adornaban las casas con flores y se celebraba la fertilidad de la tierra. En España su eco está en las mayas y los mayos, y en muchas tradiciones europeas la víspera del 1 de mayo era la noche en que las hadas andaban sueltas.',
+				'Este ritual celebra la vida que florece, también la tuya: lo que te da alegría, lo que quieres que crezca y la belleza que tienes alrededor.',
+			),
+			'materials' => array( 'Flores de temporada (del jardín, del mercado o recogidas con respeto)', 'Una cinta o un cordel', 'Una vela segura o, si estás al aire libre, una pequeña hoguera permitida', 'Papel y bolígrafo', 'Opcional: pan, miel y fruta para compartir' ),
+			'steps'     => array(
+				array( 'Recoge flores', 'Por la mañana, recoge o compra unas flores. Si estás en el campo, toma pocas y solo de lugares donde abunden.' ),
+				array( 'Teje una corona o un ramillete', 'Con la cinta, haz una corona, un ramillete para la puerta o un pequeño jarrón. Mientras lo haces, piensa en lo que te da alegría.' ),
+				array( 'Escribe lo que quieres que florezca', 'Tres cosas que quieres ver crecer en los próximos meses: un proyecto, una relación, un hábito, tu creatividad.' ),
+				array( 'Enciende la luz', 'Al atardecer, enciende la vela (o la hoguera permitida, al aire libre) y lee en voz alta lo que escribiste.' ),
+				array( 'Una ofrenda a la tierra', 'Deja unas flores, un poco de pan o agua en el jardín, en una maceta o al pie de un árbol: en el folclore, era el regalo para las hadas. Hoy, un gracias a la naturaleza.' ),
+				array( 'Celebra', 'Comparte pan, miel y fruta, pon música, baila. Beltane es alegría.' ),
+			),
+			'prompts'   => array( '¿Qué me hace sentir viva o vivo?', '¿Qué quiero ver florecer este verano?', '¿Qué belleza tengo cerca y no miro?' ),
+			'sections'  => array(
+				array(
+					'Tradiciones de Beltane',
+					array(
+						array( 'Las hogueras', 'En Irlanda se pasaba el ganado entre dos fuegos para protegerlo. Hoy, una vela en la mesa guarda el mismo símbolo de luz.' ),
+						array( 'El rocío de mayo', 'Lavarse la cara con el rocío de la mañana del 1 de mayo traía belleza, según la tradición británica. Un paseo descalzo por la hierba húmeda es un gesto precioso.' ),
+						array( 'El árbol de mayo', 'En muchos pueblos de Europa, también en España, se planta un mayo: un tronco adornado con cintas alrededor del que se baila.' ),
+						array( 'Las hadas', 'La víspera de mayo era una noche de puertas abiertas entre mundos. Se dejaban flores y leche para los seres del bosque: un relato bonito sobre el respeto a la naturaleza.' ),
+					),
+				),
+			),
+			'safety'    => 'el fuego, solo al aire libre, en lugares permitidos, sin viento y con agua cerca; en casa, una vela vigilada o una vela LED. No recojas flores protegidas ni en parques naturales. Ofrendas solo biodegradables: flores, pan sin sal o agua, nunca purpurina ni plástico.',
+			'tips'      => array( 'Si no tienes jardín, una maceta de flores en la ventana es tu altar de Beltane.', 'Con niños, hacer coronas de flores es la mejor forma de celebrar.', 'Guarda una flor de tu corona entre las páginas de un libro.' ),
+			'faq'       => array(
+				array( '¿Cuándo es Beltane?', 'En el hemisferio norte, la noche del 30 de abril al 1 de mayo. En el hemisferio sur, del 31 de octubre al 1 de noviembre.' ),
+				array( '¿Qué tiene que ver Beltane con las hadas?', 'En el folclore celta y europeo, la víspera de mayo (como la de San Juan) era una noche en la que el mundo de las hadas estaba más cerca. Lo contamos como folclore y como una invitación a cuidar la naturaleza.' ),
+				array( '¿Puedo celebrarlo sin fuego?', 'Claro. Flores, agua, música y una comida compartida son suficientes.' ),
+			),
+		),
+		'noche-de-san-juan' => array(
+			'phase'     => null,
+			'group'     => 'naturaleza',
+			'icon'      => '✹',
+			'promo'     => 'anonuevo',
+			'promo_key' => 'hadas',
+			'datebox'   => 'luna_rit_dates_sanjuan',
+			'name'      => 'Noche de San Juan',
+			'title'     => 'Noche de San Juan: ritual de los deseos, las hierbas y el agua',
+			'seo'       => 'Rituales de la noche de San Juan 2027: deseos, hierbas y agua de San Juan, paso a paso',
+			'desc'      => 'Los rituales de la noche de San Juan explicados paso a paso: los deseos escritos, el agua de las siete hierbas, el folclore de las xanas y las mouras, y cómo hacerlo con seguridad.',
+			'short'     => 'Deseos escritos, el agua de las hierbas y el folclore de las xanas en la noche más mágica del año.',
+			'theme'     => 'El verano',
+			'duration'  => 'La noche del 23 al 24 de junio',
+			'when'      => 'La noche del 23 de junio, víspera de San Juan, muy cerca del solsticio de verano.',
+			'intro'     => array(
+				'La noche de San Juan es la fiesta más mágica del calendario popular español: hogueras en las playas y las plazas, saltos sobre el fuego, baños de medianoche y ramos de hierbas. Muy cerca del solsticio, celebra la noche más corta y el triunfo de la luz.',
+				'En el folclore del norte de España, es la noche en que las xanas asturianas peinan sus cabellos de oro junto a las fuentes y las mouras gallegas aparecen en los castros. Te proponemos un ritual sencillo para vivirla en casa o con tu gente.',
+			),
+			'materials' => array( 'Siete hierbas o flores (romero, lavanda, hinojo, hierbabuena, rosas, hipérico o las que tengas)', 'Un cuenco grande con agua', 'Papel y bolígrafo', 'Un recipiente metálico y un lugar al aire libre (si vas a quemar los papeles)' ),
+			'steps'     => array(
+				array( 'Recoge las hierbas', 'Por la tarde, recoge o compra siete hierbas o flores. Si las recoges en el campo, toma poco y de plantas que conozcas bien.' ),
+				array( 'Prepara el agua de San Juan', 'Al anochecer, pon las hierbas en el cuenco con agua y déjalo fuera toda la noche, en un balcón o una ventana, «al sereno».' ),
+				array( 'Escribe lo que dejas atrás', 'En un papel, escribe lo que quieres soltar de esta primera mitad del año.' ),
+				array( 'Escribe tus deseos', 'En otro papel, escribe tus deseos para el verano: tradicionalmente son tres o siete.' ),
+				array( 'Suelta', 'Al aire libre y en un lugar permitido, quema el papel de lo que sueltas en el recipiente metálico (o rómpelo y tíralo). Guarda el de los deseos.' ),
+				array( 'Al despertar', 'El 24 por la mañana, lávate la cara y las manos con el agua de las hierbas. Después, devuelve las hierbas a la tierra.' ),
+			),
+			'prompts'   => array( '¿Qué dejo atrás de esta mitad del año?', '¿Qué deseo para el verano?', '¿Qué me da luz?' ),
+			'sections'  => array(
+				array(
+					'Tradiciones de San Juan',
+					array(
+						array( 'La hoguera', 'Se salta tres veces sobre el fuego para dejar atrás lo malo. Hazlo solo en hogueras organizadas y pequeñas.' ),
+						array( 'Las siete olas', 'En la costa, saltar siete olas a medianoche trae buena suerte para todo el año.' ),
+						array( 'El ramo de San Juan', 'En Galicia se prepara la cacharela y el agua de San Xoán con flores de siete tipos para lavarse la cara al amanecer.' ),
+						array( 'Las xanas y las mouras', 'Hadas del agua del folclore asturiano y gallego. La noche de San Juan se dejan ver junto a las fuentes: el relato invita a cuidar el agua y los lugares antiguos.' ),
+					),
+				),
+			),
+			'safety'    => 'nada de fuego dentro de casa. Quema los papeles solo al aire libre, en un recipiente metálico, en un lugar permitido y con agua cerca, o mejor rómpelos y tíralos. El agua de San Juan es solo para la piel: no se bebe. Haz antes una prueba en el brazo si tienes la piel sensible, y no uses ruda, que irrita con el sol. En el mar, cuidado con las olas por la noche.',
+			'tips'      => array( 'Si vives en el hemisferio sur, el 24 de junio es pleno invierno: puedes celebrar San Juan como una noche de luz en la oscuridad.', 'Guarda el papel de los deseos y léelo en Año Nuevo.', 'Pon unas flores en una fuente o un río solo si son flores sueltas y biodegradables.' ),
+			'faq'       => array(
+				array( '¿Cuándo es la noche de San Juan?', 'La noche del 23 al 24 de junio. Coincide casi con el solsticio de verano del hemisferio norte.' ),
+				array( '¿Qué hierbas se usan?', 'Depende de la región: romero, hinojo, hierba de San Juan (hipérico), saúco, rosas, malva, lavanda o hierbabuena. Usa siete que tengas a mano.' ),
+				array( '¿Es obligatorio quemar los deseos?', 'No. Puedes guardarlos, enterrarlos en una maceta o romperlos. Lo importante es escribirlos.' ),
+			),
+		),
+		'altar-de-hadas' => array(
+			'phase'     => null,
+			'group'     => 'naturaleza',
+			'icon'      => '✿',
+			'promo'     => 'anonuevo',
+			'promo_key' => 'hadas',
+			'datebox'   => 'luna_rit_dates_hadas',
+			'name'      => 'Altar de hadas',
+			'title'     => 'Cómo hacer un altar o jardín de hadas paso a paso',
+			'seo'       => 'Cómo hacer un altar de hadas (o un jardín de hadas) en casa: ideas y pasos',
+			'desc'      => 'Ideas para hacer un altar o un pequeño jardín de hadas en una maceta o un rincón de casa: materiales naturales, ofrendas biodegradables, plantas seguras y el folclore de las hadas.',
+			'short'     => 'Un rincón de musgo, flores y piedras para jugar con la imaginación y cuidar la naturaleza.',
+			'theme'     => 'La imaginación',
+			'duration'  => '1–2 horas',
+			'when'      => 'En primavera, en Beltane o en la noche de San Juan, o cualquier tarde en que te apetezca crear algo bonito.',
+			'intro'     => array(
+				'En el folclore europeo, las hadas viven en los bosques, las fuentes y los jardines, y premian a quien cuida la naturaleza. Hacer un altar o un pequeño jardín de hadas es una manualidad preciosa para hacer en familia o a solas, y una forma de llenar de magia un rincón de casa.',
+				'No necesitas creer en las hadas: basta con disfrutar de crear algo con las manos, mirar la naturaleza con atención y dejar volar la imaginación.',
+			),
+			'materials' => array( 'Una maceta ancha, una bandeja o una caja de madera', 'Tierra y musgo (de vivero, no arrancado del bosque)', 'Plantas pequeñas seguras: tomillo, musgo, suculentas, violetas, margaritas', 'Piedras, piñas, ramitas, conchas', 'Opcional: una casita o una puerta en miniatura, una luz LED pequeña' ),
+			'steps'     => array(
+				array( 'Elige el lugar', 'Un rincón con luz cerca de una ventana, un balcón o un trozo de jardín.' ),
+				array( 'Prepara la base', 'Llena la maceta o bandeja con tierra y crea un paisaje: una colina, un camino de piedras, un claro.' ),
+				array( 'Planta', 'Coloca las plantas pequeñas y el musgo. Deja un espacio abierto en el centro.' ),
+				array( 'Construye', 'Añade la puerta en miniatura, un banco de ramitas, un camino de piedrecitas o un estanque con una tapa de agua.' ),
+				array( 'Una ofrenda', 'En el claro, deja una flor, una gota de miel en una concha o un poco de agua. Son los regalos tradicionales de los cuentos.' ),
+				array( 'Una intención', 'Escribe en un papelito muy pequeño un deseo bonito para tu casa y escóndelo bajo una piedra.' ),
+			),
+			'prompts'   => array( '¿Qué rincón de la naturaleza me hace sentir en un cuento?', '¿Qué me pedirían las hadas que cuidara?', '¿Qué historia vive en mi jardín?' ),
+			'sections'  => array(
+				array(
+					'Hadas del folclore',
+					array(
+						array( 'Xanas (Asturias)', 'Hadas del agua de cabellos largos que viven en fuentes y cuevas.' ),
+						array( 'Mouras (Galicia)', 'Guardianas de tesoros en los castros y las piedras antiguas.' ),
+						array( 'Lamias (País Vasco)', 'Seres de los ríos que peinan su cabello con peines de oro.' ),
+						array( 'Aos sí (Irlanda)', 'El pueblo de las colinas, que vive bajo los túmulos y sale en Beltane y Samhain.' ),
+						array( 'Elfos (Escandinavia)', 'Seres de la luz de los bosques nórdicos, que bailan en los prados al amanecer.' ),
+						array( 'Duendes y trasgos', 'Los traviesos de la casa en toda la península: esconden cosas y ayudan a quien los trata bien.' ),
+					),
+				),
+			),
+			'safety'    => 'evita plantas tóxicas si hay niños o mascotas: dedalera, adelfa, lirio del valle, hiedra y potus. No arranques musgo ni piedras de espacios naturales: compra el musgo en un vivero. Si usas luz, que sea LED y no una vela. Ofrendas solo biodegradables, nunca purpurina, plástico ni comida que atraiga plagas dentro de casa.',
+			'tips'      => array( 'Cambia los detalles con cada estación: flores en primavera, conchas en verano, hojas y piñas en otoño, ramas verdes en invierno.', 'Con niños, escribid juntos una carta a las hadas y dejadla en el altar.', 'Un tarro de cristal con musgo y una luz LED es un jardín de hadas en miniatura para la mesilla.' ),
+			'faq'       => array(
+				array( '¿Qué se pone en un altar de hadas?', 'Elementos naturales (musgo, flores, piedras, piñas, conchas), algo de agua, una ofrenda pequeña y, si quieres, una casita o puerta en miniatura.' ),
+				array( '¿Qué ofrendas se dejan a las hadas?', 'En los cuentos, leche, miel, pan, flores y agua limpia. Dentro de casa, mejor flores y agua; fuera, nada que pueda dañar a los animales.' ),
+				array( '¿Es algo religioso?', 'No. Las hadas son parte del folclore y de los cuentos de muchos pueblos. Aquí lo tomamos como un juego de imaginación y de cuidado de la naturaleza.' ),
+			),
+		),
 	);
 }
 
@@ -472,6 +677,71 @@ function luna_rit_dates_bano() {
 		'kicker' => 'Próxima luna llena',
 		'main'   => array( $f[0], 'datetime' ),
 		'rows'   => isset( $f[1] ) ? array( array( 'La siguiente', $f[1], 'datetime' ) ) : array(),
+	);
+}
+
+/** The eight festivals of the Wheel of the Year in $year (northern hemisphere), as [name, ts]. */
+function luna_rit_sabbats( $year ) {
+	return array(
+		array( 'Imbolc', luna_rit_noon( $year, 2, 1 ) ),
+		array( 'Ostara', Luna_Moon::season( $year, 0 ) ),
+		array( 'Beltane', luna_rit_noon( $year, 5, 1 ) ),
+		array( 'Litha', Luna_Moon::season( $year, 1 ) ),
+		array( 'Lughnasadh', luna_rit_noon( $year, 8, 1 ) ),
+		array( 'Mabon', Luna_Moon::season( $year, 2 ) ),
+		array( 'Samhain', luna_rit_noon( $year, 10, 31 ) ),
+		array( 'Yule', Luna_Moon::season( $year, 3 ) ),
+	);
+}
+
+function luna_rit_dates_rueda() {
+	$now  = time() - DAY_IN_SECONDS;
+	$y    = (int) wp_date( 'Y' );
+	$next = array();
+	foreach ( array_merge( luna_rit_sabbats( $y ), luna_rit_sabbats( $y + 1 ) ) as $s ) {
+		if ( $s[1] > $now ) {
+			$next[] = $s;
+		}
+	}
+	return array(
+		'kicker' => 'Próxima celebración: ' . $next[0][0],
+		'main'   => array( $next[0][1], 'weekday' ),
+		'rows'   => array( array( $next[1][0], $next[1][1], 'weekday' ), array( $next[2][0], $next[2][1], 'weekday' ) ),
+	);
+}
+
+/** Next occurrence (noon, site time) of month/day; within a day after it still counts. */
+function luna_rit_next_md( $m, $d ) {
+	$y  = (int) wp_date( 'Y' );
+	$ts = luna_rit_noon( $y, $m, $d );
+	return $ts < time() - DAY_IN_SECONDS ? luna_rit_noon( $y + 1, $m, $d ) : $ts;
+}
+
+function luna_rit_dates_beltane() {
+	$b = luna_rit_next_md( 5, 1 );
+	return array(
+		'kicker' => 'Próximo Beltane',
+		'main'   => array( $b, 'weekday' ),
+		'rows'   => array( array( 'Víspera (noche de Walpurgis)', $b - DAY_IN_SECONDS, 'weekday' ), array( 'En el hemisferio sur', luna_rit_next_md( 10, 31 ), 'weekday' ) ),
+	);
+}
+
+function luna_rit_dates_sanjuan() {
+	$j = luna_rit_next_md( 6, 23 );
+	return array(
+		'kicker' => 'Próxima noche de San Juan',
+		'main'   => array( $j, 'weekday' ),
+		'rows'   => array( array( 'Solsticio de junio', Luna_Moon::season( (int) gmdate( 'Y', $j ), 1 ), 'datetime' ) ),
+	);
+}
+
+function luna_rit_dates_hadas() {
+	$b = luna_rit_next_md( 5, 1 );
+	$j = luna_rit_next_md( 6, 23 );
+	return array(
+		'kicker' => 'Noches de hadas en el folclore',
+		'main'   => array( min( $b, $j ), 'weekday' ),
+		'rows'   => array( array( $b < $j ? 'Noche de San Juan' : 'Beltane', max( $b, $j ), 'weekday' ) ),
 	);
 }
 

@@ -20,6 +20,8 @@ class Luna_Shop {
 		'hogar'      => 'LUM-GUIA-LIMPIEZA-HOGAR',
 		'personal'   => 'LUM-GUIA-LIMPIEZA-PERSONAL',
 		'packlimp'   => 'LUM-PACK-LIMPIEZA',
+		'rueda'      => 'LUM-GUIA-RUEDA-ANO',
+		'hadas'      => 'LUM-GUIA-PEQUENO-PUEBLO',
 	);
 
 	public static function init() {
@@ -181,6 +183,8 @@ class Luna_Shop {
 			'hogar'      => array( 'Tu casa, ligera de nuevo', 'La guía <strong>Limpieza y bendición del hogar</strong> en PDF: el ritual completo, la versión de 10 minutos, habitación por habitación, aguas de limpieza seguras y la bendición de una casa nueva.' ),
 			'personal'   => array( 'Baños para volver a ti', 'La guía <strong>Limpieza energética personal</strong> en PDF: cinco baños rituales (sal, flores, hierbas, ducha y pies), prácticas sin agua y una tabla de hierbas con sus precauciones.' ),
 			'packlimp'   => array( 'Tu casa y tú, ligeras de nuevo', 'El <strong>Pack Limpieza</strong>: las guías del hogar y del cuerpo juntas, 40 páginas en PDF con descuento.' ),
+			'rueda'      => array( 'Vive las ocho fiestas del año', 'La guía <strong>La Rueda del Año</strong> en PDF: folclore, un ritual sencillo, una manualidad y páginas para escribir en cada una de las 8 celebraciones, con fechas 2027 para los dos hemisferios.' ),
+			'hadas'      => array( 'Leyendas para leer y vivir', 'La guía <strong>El Pequeño Pueblo</strong> en PDF: hadas, duendes y elfos del folclore de España y Europa, cómo hacer un jardín de hadas, las noches mágicas de 2027 y juegos en familia.' ),
 			'anonuevo'   => array( 'Cierra el año con calma', 'La guía <strong>Año Nuevo 2027</strong> en PDF: el ritual completo de cierre y nuevo comienzo, del 21 de diciembre al 6 de enero, con hojas para escribir y las 12 intenciones del año.' ),
 		);
 		list( $title, $text ) = $copy[ $key ];
