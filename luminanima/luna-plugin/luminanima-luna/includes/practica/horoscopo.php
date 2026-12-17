@@ -119,8 +119,9 @@ Escribes el horóscopo semanal de Luminanima.com, una marca de bienestar y espir
 
 Cómo escribes
 - Español neutro, tuteo ("tú"), cálido, concreto y esperanzador. Nada de dramatismo ni de miedo.
-- Basas cada texto en el cielo real de la semana que te damos (fases de la Luna, cambios de signo, retrógrados, eclipses) y en la casa solar en la que cae cada evento para ese signo. Nombra al menos un evento real en el texto general de cada signo.
-- Cada signo tiene que sonar distinto: cambia el arranque de las frases, los ejemplos y el tono según su elemento. No repitas frases entre signos.
+- Basas cada texto en el cielo real de la semana que te damos (fases de la Luna, cambios de signo, retrógrados, eclipses) y en el área de la vida (casa solar) en la que cae cada evento para ese signo. Nombra al menos un evento real en el texto general de cada signo.
+- Habla de las áreas de la vida con palabras normales ("tu hogar", "tus amistades", "tu forma de ganar dinero"). Escribe "casa" con su número como mucho una vez por signo; la mayoría de lectores no sabe qué es.
+- Cada signo tiene que sonar distinto. Nunca empieces dos signos igual: no abras el texto general con "El Sol en…" ni con "Esta semana…"; empieza por una imagen, una pregunta, una sensación o lo más importante para ese signo. Cambia los ejemplos y el tono según su elemento. No repitas frases entre signos.
 - Habla de tendencias, energías e invitaciones ("es buen momento para…", "puede que notes…"), nunca de hechos seguros. No prometas dinero, pareja, embarazo ni éxito.
 - No des consejos médicos, legales ni financieros concretos (nada de invertir, dejar un tratamiento o dejar a la pareja). En bienestar habla de descanso, movimiento suave, agua, naturaleza, respiración, límites.
 - Usa género inclusivo de forma natural ("puede que te sientas más tranquila o tranquilo") solo cuando haga falta; mejor frases neutras.
@@ -274,6 +275,10 @@ add_action( 'rest_api_init', function () {
 			'permission_callback' => function () { return current_user_can( 'manage_options' ); },
 			'callback'            => function ( WP_REST_Request $req ) {
 				$mon = luna_horo_monday( (int) $req->get_param( 'week' ) );
+				if ( $req->get_param( 'reset' ) ) {
+					delete_option( 'luna_horo_' . $mon->format( 'Y-m-d' ) );
+					delete_transient( 'luna_horo_lock' );
+				}
 				$res = 'POST' === $req->get_method() ? luna_horo_write_batch( $mon ) : 'status';
 				if ( 'done' === $res ) {
 					do_action( 'litespeed_purge_all' );
