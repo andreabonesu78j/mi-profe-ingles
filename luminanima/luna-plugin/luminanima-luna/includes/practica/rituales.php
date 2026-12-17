@@ -8,6 +8,7 @@ defined( 'ABSPATH' ) || exit;
 function luna_rituales() {
 	return array(
 		'luna-nueva'       => array(
+			'promo_key' => 'vision', // intentions + one sheet per new moon in the kit
 			'phase'    => 0,
 			'name'     => 'Luna nueva',
 			'title'    => 'Ritual de luna nueva: sembrar tus intenciones',

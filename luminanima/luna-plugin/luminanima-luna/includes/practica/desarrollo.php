@@ -548,8 +548,12 @@ function luna_dp_render_practice( $page ) {
 	<?php echo luna_dp_question_html(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 	<?php if ( ! empty( $r['faq'] ) ) { echo luna_pr_faq_html( $r['faq'] ); } // phpcs:ignore WordPress.Security.EscapeOutput ?>
 	<?php
-	// The gratitude journal goes with the gratitude practice; the self-love workbook with the rest.
-	echo Luna_Shop::promo( in_array( $page['slug'], array( 'diario-de-gratitud', 'revision-semanal' ), true ) ? 'gratitud' : 'amorpropio' ); // phpcs:ignore WordPress.Security.EscapeOutput
+	// Each practice shows the guide that fits it best; the self-love workbook is the default.
+	$promo = array(
+		'diario-de-gratitud' => 'gratitud',
+		'revision-semanal'   => 'vision',
+	);
+	echo Luna_Shop::promo( isset( $promo[ $page['slug'] ] ) ? $promo[ $page['slug'] ] : 'amorpropio' ); // phpcs:ignore WordPress.Security.EscapeOutput
 	?>
 
 	<section class="lp-section">

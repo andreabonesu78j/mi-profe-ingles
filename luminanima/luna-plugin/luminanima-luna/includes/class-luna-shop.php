@@ -24,6 +24,7 @@ class Luna_Shop {
 		'hadas'      => 'LUM-GUIA-PEQUENO-PUEBLO',
 		'gratitud'   => 'LUM-DIARIO-GRATITUD-90',
 		'amorpropio' => 'LUM-CUADERNO-AMOR-PROPIO',
+		'vision'     => 'LUM-KIT-VISION-2027',
 	);
 
 	public static function init() {
@@ -233,6 +234,7 @@ class Luna_Shop {
 			'hadas'      => array( 'Leyendas para leer y vivir', 'La guía <strong>El Pequeño Pueblo</strong> en PDF: hadas, duendes y elfos del folclore de España y Europa, cómo hacer un jardín de hadas, las noches mágicas de 2027 y juegos en familia.' ),
 			'gratitud'   => array( 'Noventa días mirando lo bueno', 'El <strong>Diario de Gratitud</strong> en PDF: una pregunta distinta para cada día, tres gratitudes con su «porque…», un repaso al final de cada mes y una rueda para ver cómo cambia tu mirada.' ),
 			'amorpropio' => array( 'Treinta días para tratarte con cariño', 'El <strong>Cuaderno de Amor Propio</strong> en PDF: un ejercicio, una pregunta y una afirmación para cada día, en cuatro semanas para conocerte, cuidarte, poner límites y celebrarte.' ),
+			'vision'     => array( 'Tu tablero de sueños para 2027', 'El <strong>Kit Visión 2027</strong> en PDF: rueda de la vida, láminas para recortar y crear tu tablero, tres metas con pasos por trimestre y una hoja para cada luna nueva del año.' ),
 			'anonuevo'   => array( 'Cierra el año con calma', 'La guía <strong>Año Nuevo 2027</strong> en PDF: el ritual completo de cierre y nuevo comienzo, del 21 de diciembre al 6 de enero, con hojas para escribir y las 12 intenciones del año.' ),
 		);
 		list( $title, $text ) = $copy[ $key ];
