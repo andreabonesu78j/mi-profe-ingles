@@ -556,7 +556,7 @@ function luna_dp_render_practice( $page ) {
 		'meditacion-de-cinco-minutos' => 'calma',
 		'soltar-preocupaciones'       => 'calma',
 		'carta-a-ti-misma'            => 'nino',
-		'escritura-libre'             => 'nino',
+		'escritura-libre'             => 'sombra',
 	);
 	echo Luna_Shop::promo( isset( $promo[ $page['slug'] ] ) ? $promo[ $page['slug'] ] : 'amorpropio' ); // phpcs:ignore WordPress.Security.EscapeOutput
 	?>

@@ -60,6 +60,7 @@ function luna_rituales() {
 			'tips'     => array( 'Si ves que una intención ya no te encaja, cámbiala. Las intenciones son tuyas, no un contrato.', 'Celebra el paso aunque sea mínimo: el impulso viene de hacer, no de pensar.' ),
 		),
 		'luna-llena'       => array(
+			'promo_key' => 'tarot', // a full moon reading fits the tarot workbook
 			'phase'    => 2,
 			'name'     => 'Luna llena',
 			'title'    => 'Ritual de luna llena: agradecer y soltar',
@@ -87,6 +88,7 @@ function luna_rituales() {
 			'safety'   => 'Nunca dejes una vela encendida sin vigilancia y no quemes papeles dentro de casa.',
 		),
 		'cuarto-menguante' => array(
+			'promo_key' => 'suenos', // rest and letting go: the dream diary
 			'phase'    => 3,
 			'name'     => 'Cuarto menguante',
 			'title'    => 'Ritual de cuarto menguante: ordenar y descansar',
