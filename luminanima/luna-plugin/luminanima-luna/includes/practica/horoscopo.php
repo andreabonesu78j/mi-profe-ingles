@@ -308,6 +308,9 @@ add_action( 'rest_api_init', function () {
 /* ---------- pages ---------- */
 
 function luna_horo_route( $path ) {
+	if ( 'diario' === $path || 0 === strpos( $path, 'diario/' ) ) {
+		return luna_horod_route( trim( substr( $path, 6 ), '/' ) );
+	}
 	$signs = luna_astro_signs();
 	$home  = Luna_Practica::url( 'horoscopo' );
 	$crumb = array( 'Horóscopo semanal', $home );
@@ -414,6 +417,7 @@ function luna_horo_render_index( $page ) {
 		<p><a class="lp-btn" href="<?php echo esc_url( Luna_Practica::url( 'astrologia/carta-natal' ) ); ?>">Calcular mi carta natal</a></p>
 	</section>
 	<?php
+	echo luna_horod_promo(); // phpcs:ignore WordPress.Security.EscapeOutput
 	echo luna_horo_note(); // phpcs:ignore WordPress.Security.EscapeOutput
 	echo Luna_Shop::promo( 'agenda' ); // phpcs:ignore WordPress.Security.EscapeOutput
 	return ob_get_clean();
@@ -461,6 +465,7 @@ function luna_horo_render_sign( $page ) {
 	</section>
 	<section class="lp-section"><h2>Horóscopo de los otros signos</h2><?php echo luna_astro_signs_grid( $page['slug'], 'horoscopo' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></section>
 	<?php
+	echo luna_horod_promo( $page['slug'] ); // phpcs:ignore WordPress.Security.EscapeOutput
 	echo luna_horo_note(); // phpcs:ignore WordPress.Security.EscapeOutput
 	echo Luna_Shop::promo( 'signos' ); // phpcs:ignore WordPress.Security.EscapeOutput
 	return ob_get_clean();

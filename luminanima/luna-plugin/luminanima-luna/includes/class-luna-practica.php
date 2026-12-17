@@ -8,6 +8,7 @@ require_once LUNA_DIR . 'includes/practica/desarrollo.php';
 require_once LUNA_DIR . 'includes/practica/meditacion.php';
 require_once LUNA_DIR . 'includes/practica/astrologia.php';
 require_once LUNA_DIR . 'includes/practica/horoscopo.php';
+require_once LUNA_DIR . 'includes/practica/diario.php';
 
 /**
  * "Espiritualidad práctica" sections under /espiritualidad-practica/<section>/, rendered inside the site theme
@@ -168,7 +169,7 @@ class Luna_Practica {
 
 	public static function sitemap_urls() {
 		$urls = array();
-		foreach ( array_merge( luna_rituales_paths(), luna_dp_paths(), luna_med_paths(), luna_astro_paths(), luna_horo_paths() ) as $p ) {
+		foreach ( array_merge( luna_rituales_paths(), luna_dp_paths(), luna_med_paths(), luna_astro_paths(), luna_horo_paths(), luna_horod_paths() ) as $p ) {
 			$urls[] = self::url( $p );
 		}
 		$app = home_url( '/' . LUNA_BASE . '/' );

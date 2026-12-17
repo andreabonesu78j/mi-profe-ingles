@@ -110,7 +110,14 @@ class Luna_Shop {
 	/** Reassurance under the buy button of our digital guides. */
 	public static function trust_list() {
 		global $product;
-		if ( ! $product || ! is_a( $product, 'WC_Product' ) || ! $product->is_downloadable() ) {
+		if ( ! $product || ! is_a( $product, 'WC_Product' ) ) {
+			return;
+		}
+		if ( $product->get_meta( '_luna_pass_days' ) ) {
+			echo '<ul class="lb-trust"><li>Acceso inmediato</li><li>Sin renovación automática</li><li>Pago seguro</li><li>Aviso antes de que termine</li></ul>';
+			return;
+		}
+		if ( ! $product->is_downloadable() ) {
 			return;
 		}
 		echo '<ul class="lb-trust"><li>Descarga inmediata</li><li>PDF para imprimir o leer en el móvil</li><li>Pago seguro</li><li>Enlace también en tu correo</li></ul>';

@@ -41,7 +41,11 @@ class Luna_Consent {
 				'post_status'    => 'publish',
 				'posts_per_page' => -1,
 				'fields'         => 'ids',
-				'meta_query'     => array( array( 'key' => '_downloadable', 'value' => 'yes' ) ), // phpcs:ignore WordPress.DB.SlowDBQuery
+				'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery
+					'relation' => 'OR',
+					array( 'key' => '_downloadable', 'value' => 'yes' ),
+					array( 'key' => '_luna_pass_days', 'compare' => 'EXISTS' ),
+				),
 			)
 		);
 		$ids = array_values( array_map( 'intval', $ids ) );
@@ -80,13 +84,13 @@ class Luna_Consent {
 		woocommerce_register_additional_checkout_field(
 			array(
 				'id'            => self::FIELD,
-				'label'         => 'Quiero recibir ahora mis guías digitales (PDF) y acepto que, al empezar la descarga, pierdo el derecho de desistimiento sobre ellas.',
-				'optionalLabel' => 'Quiero recibir ahora mis guías digitales (PDF) y acepto que, al empezar la descarga, pierdo el derecho de desistimiento sobre ellas.',
+				'label'         => 'Quiero recibir ahora mi contenido digital (guías en PDF o acceso al horóscopo diario) y acepto que, al empezar la descarga o el acceso, pierdo el derecho de desistimiento sobre él.',
+				'optionalLabel' => 'Quiero recibir ahora mi contenido digital (guías en PDF o acceso al horóscopo diario) y acepto que, al empezar la descarga o el acceso, pierdo el derecho de desistimiento sobre él.',
 				'location'      => 'order',
 				'type'          => 'checkbox',
 				'required'      => $has,
 				'hidden'        => $none,
-				'error_message' => 'Para recibir tus guías digitales al momento, marca la casilla de consentimiento.',
+				'error_message' => 'Para recibir tu contenido digital al momento, marca la casilla de consentimiento.',
 			)
 		);
 	}
@@ -94,7 +98,7 @@ class Luna_Consent {
 	private static function order_has_digital( $order ) {
 		foreach ( $order->get_items() as $item ) {
 			$product = is_callable( array( $item, 'get_product' ) ) ? $item->get_product() : null;
-			if ( $product && $product->is_downloadable() ) {
+			if ( $product && ( $product->is_downloadable() || $product->get_meta( '_luna_pass_days' ) ) ) {
 				return true;
 			}
 		}
@@ -110,7 +114,7 @@ class Luna_Consent {
 		if ( empty( $fields[ self::FIELD ] ) ) {
 			throw new \Automattic\WooCommerce\StoreApi\Exceptions\RouteException(
 				'luna_digital_consent',
-				'Para recibir tus guías digitales al momento, marca la casilla de consentimiento.',
+				'Para recibir tu contenido digital al momento, marca la casilla de consentimiento.',
 				400
 			);
 		}
@@ -121,7 +125,7 @@ class Luna_Consent {
 		if ( ! $order || ! self::order_has_digital( $order ) || ! $order->get_meta( '_luna_digital_consent' ) ) {
 			return;
 		}
-		$txt = 'Confirmación: pediste recibir tus guías digitales de inmediato y aceptaste que, al empezar la descarga, se pierde el derecho de desistimiento sobre esos archivos (art. 103 m) LGDCU / § 356 (5) BGB). Este derecho se mantiene para los productos impresos de tu pedido.';
+		$txt = 'Confirmación: pediste recibir tu contenido digital de inmediato (guías en PDF o acceso al horóscopo diario) y aceptaste que, al empezar la descarga o el acceso, se pierde el derecho de desistimiento sobre ese contenido (art. 103 m) LGDCU / § 356 (5) BGB). Este derecho se mantiene para los productos impresos de tu pedido.';
 		if ( $plain_text ) {
 			echo "\n" . esc_html( $txt ) . "\n";
 		} else {
