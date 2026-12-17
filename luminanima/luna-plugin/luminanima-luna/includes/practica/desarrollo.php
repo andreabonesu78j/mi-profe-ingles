@@ -375,7 +375,11 @@ function luna_dp_breath_html( $heading = 'Respira conmigo' ) {
 	$out = '<section class="lp-section lb-breath" data-breath>'
 		. '<span class="lp-stars" aria-hidden="true"></span>'
 		. '<div class="lb-breath-stage"><div class="lb-breath-orb" aria-hidden="true"><span class="lb-breath-ring"></span><span class="lb-breath-core"></span></div>'
-		. '<p class="lb-breath-cue" aria-live="polite" data-breath-cue>Pulsa empezar</p><p class="lb-breath-count" data-breath-count aria-hidden="true"></p></div>'
+		. '<p class="lb-breath-cue" aria-live="polite" data-breath-cue>Pulsa empezar</p><p class="lb-breath-count" data-breath-count aria-hidden="true"></p>'
+		. '<svg class="lb-breath-progress" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48"/><circle class="lb-bp-bar" cx="50" cy="50" r="48" pathLength="100" data-breath-bar/></svg></div>'
+		. '<div class="lb-breath-timer" role="timer" aria-live="off"><div><span class="lb-bt-num" data-breath-left>3:00</span><span class="lb-bt-lab">restante</span></div>'
+		. '<div><span class="lb-bt-num" data-breath-elapsed>0:00</span><span class="lb-bt-lab">llevas</span></div>'
+		. '<div><span class="lb-bt-num" data-breath-cycles>0</span><span class="lb-bt-lab">respiraciones</span></div></div>'
 		. '<div class="lb-breath-panel"><h2>' . esc_html( $heading ) . '</h2>'
 		. '<p>Elige un ritmo, pulsa empezar y sigue el círculo: crece cuando tomas aire, se queda quieto en las pausas y se encoge cuando lo sueltas.</p>'
 		. '<div class="lb-breath-modes" role="radiogroup" aria-label="Ritmo de respiración">';
@@ -385,8 +389,8 @@ function luna_dp_breath_html( $heading = 'Respira conmigo' ) {
 		$first = false;
 	}
 	$out .= '</div><p class="lp-muted" data-breath-help>' . esc_html( reset( $b )[2] ) . '</p>'
-		. '<div class="lb-breath-actions"><label>Duración <select data-breath-min><option value="1">1 minuto</option><option value="3" selected>3 minutos</option><option value="5">5 minutos</option></select></label>'
-		. '<button type="button" class="lp-btn" data-breath-go>Empezar</button></div>'
+		. '<div class="lb-breath-actions"><label>Duración <select data-breath-min><option value="1">1 minuto</option><option value="2">2 minutos</option><option value="3" selected>3 minutos</option><option value="5">5 minutos</option><option value="10">10 minutos</option></select></label>'
+		. '<button type="button" class="lp-btn" data-breath-go>Empezar</button><button type="button" class="lp-chip" data-breath-reset hidden>Reiniciar</button></div>'
 		. '<p class="lp-note"><strong>Con cuidado:</strong> si te mareas, vuelve a respirar normal.</p></div></section>';
 	return $out;
 }

@@ -200,58 +200,87 @@
     });
   }
 
-  /* ---------- breathing guide: the orb grows on the inhale, rests on the holds, shrinks on the exhale ---------- */
+  /* ---------- breathing guide: the orb grows on the inhale, rests on the holds, shrinks on the exhale.
+     A session timer shows time left, time done and breaths; Parar pauses, Empezar resumes. ---------- */
   $$('[data-breath]').forEach(function (box) {
     var orb = $('.lb-breath-orb', box), cue = $('[data-breath-cue]', box), cnt = $('[data-breath-count]', box);
     var help = $('[data-breath-help]', box), go = $('[data-breath-go]', box), minSel = $('[data-breath-min]', box);
+    var resetBtn = $('[data-breath-reset]', box), bar = $('[data-breath-bar]', box);
+    var leftEl = $('[data-breath-left]', box), elEl = $('[data-breath-elapsed]', box), cyEl = $('[data-breath-cycles]', box);
     var modes = $$('.lb-breath-modes button', box);
-    var t = modes[0].getAttribute('data-t').split(',').map(Number), timer = null, tick = null, running = false;
+    var t = modes[0].getAttribute('data-t').split(',').map(Number);
     var labels = ['Toma aire', 'Mantén', 'Suelta el aire', 'Pausa'];
+    var timer = null, tick = null, clock = null, running = false;
+    var total = 0, done = 0, startAt = 0, cycles = 0, i = 0;
+    var mmss = function (ms) { var s = Math.max(0, Math.round(ms / 1000)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); };
+    var paint = function () {
+      var d = done + (running && startAt ? Date.now() - startAt : 0);
+      leftEl.textContent = mmss(total - d); elEl.textContent = mmss(d); cyEl.textContent = cycles;
+      if (bar) bar.style.strokeDashoffset = String(100 - Math.min(100, d / total * 100));
+      return d;
+    };
+    var setTotal = function () { total = Number(minSel.value) * 60000; paint(); };
+    var halt = function () {
+      clearTimeout(timer); clearInterval(tick); clearInterval(clock);
+      if (startAt) { done += Date.now() - startAt; startAt = 0; }
+      running = false; box.classList.remove('is-running');
+    };
+    var reset = function (msg) {
+      halt(); done = 0; cycles = 0; i = 0; setTotal();
+      orb.style.transition = 'transform 1.2s ease'; orb.style.transform = 'scale(.62)'; orb.setAttribute('data-phase', '');
+      cue.textContent = msg || 'Pulsa empezar'; cnt.textContent = ''; go.textContent = 'Empezar'; resetBtn.hidden = true;
+    };
+    var phase = function () {
+      if (!running) return;
+      var k = i % 4;
+      if (k === 0 && i > 0) cycles++;
+      if (k === 0 && paint() >= total) {
+        halt(); paint(); go.textContent = 'Empezar'; resetBtn.hidden = false;
+        orb.style.transition = 'transform 1.2s ease'; orb.style.transform = 'scale(.62)'; orb.setAttribute('data-phase', '');
+        cue.textContent = 'Hecho. Respira normal y vuelve poco a poco.'; cnt.textContent = '';
+        done = 0; i = 0; // the breath count stays on screen until the next start
+        box.setAttribute('data-finished', '1');
+        return;
+      }
+      var sec = t[k];
+      i++;
+      if (!sec) { phase(); return; }
+      cue.textContent = labels[k];
+      orb.setAttribute('data-phase', k);
+      orb.style.transition = 'transform ' + sec + 's ' + (k === 0 || k === 2 ? 'cubic-bezier(.45,.05,.55,.95)' : 'linear');
+      if (k === 0) orb.style.transform = 'scale(1)';
+      if (k === 2) orb.style.transform = 'scale(.62)';
+      var left = sec; cnt.textContent = left;
+      clearInterval(tick);
+      tick = setInterval(function () { left--; cnt.textContent = left > 0 ? left : ''; }, 1000);
+      timer = setTimeout(phase, sec * 1000);
+    };
     modes.forEach(function (b) {
       b.addEventListener('click', function () {
         modes.forEach(function (o) { o.setAttribute('aria-checked', o === b ? 'true' : 'false'); });
         t = b.getAttribute('data-t').split(',').map(Number);
         help.textContent = b.getAttribute('data-help');
-        if (running) stop('Pulsa empezar');
+        if (running || done) reset('Ritmo cambiado. Pulsa empezar.');
       });
     });
-    var stop = function (msg) {
-      running = false; clearTimeout(timer); clearInterval(tick);
-      box.classList.remove('is-running');
-      orb.style.transition = 'transform 1.2s ease'; orb.style.transform = 'scale(.62)';
-      orb.setAttribute('data-phase', '');
-      cue.textContent = msg; cnt.textContent = '';
-      go.textContent = 'Empezar';
-    };
-    var run = function (end) {
-      var i = 0;
-      var phase = function () {
-        if (!running) return;
-        if (Date.now() >= end && i % 4 === 0) { stop('Hecho. Respira normal y vuelve poco a poco.'); return; }
-        var k = i % 4, sec = t[k];
-        i++;
-        if (!sec) { phase(); return; }
-        cue.textContent = labels[k];
-        orb.setAttribute('data-phase', k);
-        orb.style.transition = 'transform ' + sec + 's ' + (k === 0 || k === 2 ? 'cubic-bezier(.45,.05,.55,.95)' : 'linear');
-        if (k === 0) orb.style.transform = 'scale(1)';
-        if (k === 2) orb.style.transform = 'scale(.62)';
-        var left = sec; cnt.textContent = left;
-        clearInterval(tick);
-        tick = setInterval(function () { left--; cnt.textContent = left > 0 ? left : ''; }, 1000);
-        timer = setTimeout(phase, sec * 1000);
-      };
-      phase();
-    };
+    minSel.addEventListener('change', function () { if (!running && !done) setTotal(); else reset('Duración cambiada. Pulsa empezar.'); });
+    resetBtn.addEventListener('click', function () { reset(); });
     go.addEventListener('click', function () {
-      if (running) { stop('En pausa. Pulsa empezar para seguir.'); return; }
-      running = true; box.classList.add('is-running'); go.textContent = 'Parar';
+      if (running) { // pause
+        halt(); paint(); clearTimeout(timer);
+        orb.style.transition = 'transform .8s ease'; orb.style.transform = 'scale(.62)'; orb.setAttribute('data-phase', '');
+        cue.textContent = 'En pausa'; cnt.textContent = ''; go.textContent = 'Seguir'; resetBtn.hidden = false;
+        i = 0; // resume from a fresh inhale
+        return;
+      }
+      if (box.getAttribute('data-finished')) { box.removeAttribute('data-finished'); cycles = 0; done = 0; setTotal(); }
+      running = true; box.classList.add('is-running'); go.textContent = 'Parar'; resetBtn.hidden = false;
       cue.textContent = 'Prepárate…'; cnt.textContent = '';
       orb.style.transition = 'transform .6s ease'; orb.style.transform = 'scale(.62)';
-      var end = Date.now() + Number(minSel.value) * 60000;
-      timer = setTimeout(function () { run(end); }, 1500);
+      timer = setTimeout(function () { startAt = Date.now(); clock = setInterval(paint, 250); phase(); }, 1500);
     });
     orb.style.transform = 'scale(.62)';
+    setTotal();
   });
 
   /* ---------- writing question: today's is server-rendered; offer another on request ---------- */

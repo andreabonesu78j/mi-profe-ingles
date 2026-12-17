@@ -180,3 +180,19 @@ body.lb-hub main .wp-block-group.has-global-padding:first-child { padding-top: 0
 .lp .lb-question .lb-question-help { color: rgba(255,255,255,.8); max-width: 52ch; margin-left: auto; margin-right: auto; }
 @keyframes lb-rise { from { opacity: 0; transform: translateY(8px); } }
 @media (prefers-reduced-motion: reduce) { .lb-breath-ring, .lb-breath-orb .lb-breath-core, .lb-question-text.is-new { animation: none !important; } }
+/* Breathing session timer (0.8.1) */
+.lb-breath-progress { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); pointer-events: none; }
+.lb-breath-progress circle { fill: none; stroke: rgba(226, 196, 124, .14); stroke-width: 1.4; }
+.lb-breath-progress .lb-bp-bar { stroke: #e2c47c; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset .3s linear; }
+.lb-breath-timer { grid-column: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 340px; width: 100%; margin: 4px auto 0; text-align: center; }
+.lb-breath-timer > div { padding: 10px 6px; border-radius: 14px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(226, 196, 124, .22); }
+.lb-bt-num { display: block; font-family: "Luna Literata", Literata, Georgia, serif; font-size: 24px; color: #fbf3df; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.lb-bt-lab { display: block; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #e2c47c; margin-top: 3px; }
+.lb-breath.is-running .lb-breath-timer > div:first-child { border-color: #e2c47c; }
+.lb-breath-stage { grid-row: span 1; }
+@media (min-width: 821px) {
+	.lb-breath { grid-template-rows: auto auto; }
+	.lb-breath-stage { grid-column: 1; grid-row: 1; }
+	.lb-breath-timer { grid-column: 1; grid-row: 2; align-self: start; }
+	.lb-breath-panel { grid-column: 2; grid-row: 1 / span 2; }
+}
