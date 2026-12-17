@@ -31,6 +31,50 @@ class Luna_Shop {
 		add_filter( 'wpmm_is_excluded', array( __CLASS__, 'store_is_open' ), 10, 1 );
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'brand_css' ), 20 );
 		add_action( 'woocommerce_after_add_to_cart_form', array( __CLASS__, 'trust_list' ) );
+		// Site-wide: brand colours for the currency notice and the cookie banner, and Spanish text for the notice.
+		add_action( 'wp_head', array( __CLASS__, 'banner_css' ), 99 );
+		// /tienda/ is the address people guess: send it to the real shop page.
+		add_action( 'template_redirect', array( __CLASS__, 'tienda_redirect' ), 1 );
+		add_filter( 'gettext_woocommerce-payments', array( __CLASS__, 'currency_notice_text' ), 10, 2 );
+	}
+
+	public static function tienda_redirect() {
+		$path = trim( (string) parse_url( isset( $_SERVER['REQUEST_URI'] ) ? (string) $_SERVER['REQUEST_URI'] : '', PHP_URL_PATH ), '/' ); // phpcs:ignore
+		if ( in_array( $path, array( 'tienda', 'shop' ), true ) && function_exists( 'wc_get_page_permalink' ) ) {
+			$to = wc_get_page_permalink( 'shop' );
+			if ( $to && false === strpos( $to, '/' . $path . '/' ) ) {
+				wp_safe_redirect( $to, 301 );
+				exit;
+			}
+		}
+	}
+
+	/** Spanish wording for the WooPayments currency notice (its own translation is missing). */
+	public static function currency_notice_text( $translation, $text ) {
+		if ( 0 === strpos( $text, 'We noticed you\'re visiting from' ) ) {
+			return 'Hola, nos visitas desde %1$s: te mostramos los precios en %2$s. <a href="%4$s">Prefiero verlos en %3$s</a>';
+		}
+		if ( 'Dismiss' === $text ) {
+			return 'Cerrar';
+		}
+		return $translation;
+	}
+
+	/** Night-and-gold look for the store notice and the Complianz cookie banner. */
+	public static function banner_css() {
+		echo '<style id="luna-banners">'
+			. 'p.woocommerce-store-notice,p.demo_store{background:linear-gradient(90deg,#211936,#2b2140 50%,#211936)!important;color:#f4efe2!important;font-size:14px!important;line-height:1.5!important;padding:12px 48px 12px 20px!important;margin:0!important;border-top:1px solid rgba(214,175,91,.45);box-shadow:0 -8px 30px rgba(0,0,0,.25);text-align:center;letter-spacing:.01em}'
+			. 'p.woocommerce-store-notice a,p.demo_store a{color:#e2c47c!important;text-decoration:underline;text-underline-offset:3px;font-weight:600}'
+			. 'p.woocommerce-store-notice a.woocommerce-store-notice__dismiss-link{display:inline-block;margin-left:14px;padding:3px 14px;border:1px solid rgba(214,175,91,.6);border-radius:999px;text-decoration:none;font-weight:600}'
+			. 'body .cmplz-cookiebanner{--cmplz_banner_background_color:#fbf7ee;--cmplz_banner_border_color:rgba(214,175,91,.45);--cmplz_banner_border_width:1px;--cmplz_banner_border_radius:18px;--cmplz_text_color:#2b2140;--cmplz_hyperlink_color:#8a6a2a;'
+			. '--cmplz_button_accept_background_color:#d6af5b;--cmplz_button_accept_border_color:#d6af5b;--cmplz_button_accept_text_color:#2b2140;'
+			. '--cmplz_button_deny_background_color:#fff;--cmplz_button_deny_border_color:#2b2140;--cmplz_button_deny_text_color:#2b2140;'
+			. '--cmplz_button_settings_background_color:#fff;--cmplz_button_settings_border_color:#cdbf9f;--cmplz_button_settings_text_color:#2b2140;'
+			. '--cmplz_button_border_radius:999px;--cmplz_slider_active_color:#b8913f;box-shadow:0 20px 50px rgba(43,33,64,.22)!important}'
+			. 'body .cmplz-cookiebanner .cmplz-title{font-family:"Luna Literata",Literata,Georgia,serif;font-size:19px;color:#2b2140}'
+			. 'body .cmplz-cookiebanner .cmplz-btn{font-weight:700;letter-spacing:.02em}'
+			. 'body .cmplz-cookiebanner .cmplz-btn.cmplz-accept{background:linear-gradient(180deg,#e2c47c,#c79a3b)!important}'
+			. '</style>';
 	}
 
 	/** Brand layer (fonts, gold buttons) on shop pages. */
@@ -79,7 +123,7 @@ class Luna_Shop {
 		$path = '/' . trim( (string) parse_url( $uri, PHP_URL_PATH ), '/' ) . '/'; // phpcs:ignore WordPress.WP.AlternativeFunctions
 		$home = trim( (string) parse_url( (string) get_option( 'home' ), PHP_URL_PATH ), '/' ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 		// Plain slugs only (no permalink filters, so nothing can call back into the maintenance plugin).
-		$slugs = array();
+		$slugs = array( 'tienda', 'shop' );
 		$ids   = array( 'woocommerce_shop_page_id', 'woocommerce_cart_page_id', 'woocommerce_checkout_page_id', 'woocommerce_myaccount_page_id', 'woocommerce_terms_page_id', 'woocommerce_refund_returns_page_id', 'wp_page_for_privacy_policy' );
 		foreach ( $ids as $opt ) {
 			$id = (int) get_option( $opt );
