@@ -552,6 +552,9 @@ function luna_dp_render_practice( $page ) {
 	$promo = array(
 		'diario-de-gratitud' => 'gratitud',
 		'revision-semanal'   => 'vision',
+		'respiracion-consciente'      => 'calma',
+		'meditacion-de-cinco-minutos' => 'calma',
+		'soltar-preocupaciones'       => 'calma',
 	);
 	echo Luna_Shop::promo( isset( $promo[ $page['slug'] ] ) ? $promo[ $page['slug'] ] : 'amorpropio' ); // phpcs:ignore WordPress.Security.EscapeOutput
 	?>
