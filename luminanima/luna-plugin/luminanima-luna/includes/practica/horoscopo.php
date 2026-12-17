@@ -419,7 +419,8 @@ function luna_horo_render_index( $page ) {
 	<?php
 	echo luna_horod_promo(); // phpcs:ignore WordPress.Security.EscapeOutput
 	echo luna_horo_note(); // phpcs:ignore WordPress.Security.EscapeOutput
-	echo Luna_Shop::promo( 'agenda' ); // phpcs:ignore WordPress.Security.EscapeOutput
+	echo Luna_Shop::promo( 'horo2027' ); // phpcs:ignore WordPress.Security.EscapeOutput
+	echo Luna_Shop::promo( 'mercurio' ); // phpcs:ignore WordPress.Security.EscapeOutput
 	return ob_get_clean();
 }
 
@@ -467,6 +468,7 @@ function luna_horo_render_sign( $page ) {
 	<?php
 	echo luna_horod_promo( $page['slug'] ); // phpcs:ignore WordPress.Security.EscapeOutput
 	echo luna_horo_note(); // phpcs:ignore WordPress.Security.EscapeOutput
-	echo Luna_Shop::promo( 'signos' ); // phpcs:ignore WordPress.Security.EscapeOutput
+	echo Luna_Shop::promo( 'horo2027' ); // phpcs:ignore WordPress.Security.EscapeOutput
+	echo Luna_Shop::promo( 'compat' ); // phpcs:ignore WordPress.Security.EscapeOutput
 	return ob_get_clean();
 }

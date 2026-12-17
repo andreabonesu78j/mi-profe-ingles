@@ -695,6 +695,7 @@ function luna_horod_render( $page ) {
 				<li>Tu <strong>mejor momento</strong> del día</li>
 				<li>Un <strong>cristal</strong> que te acompaña y una <strong>afirmación</strong></li>
 				<li>El horóscopo de <strong>mañana</strong>, desde la tarde anterior</li>
+				<li><strong>Los 12 signos</strong> incluidos: el tuyo, tu ascendente y los de tu gente</li>
 			</ul>
 		</section>
 		<section class="lp-section lp-box">
@@ -736,6 +737,6 @@ function luna_horod_promo( $slug = '' ) {
 	return '<section class="lp-section lp-box ld-promo"><span class="lp-stars" aria-hidden="true"></span>'
 		. '<p class="lp-kicker">Nuevo · Horóscopo diario</p>'
 		. '<h2>Tu día completo, cada mañana</h2>'
-		. '<p>Amor, trabajo, dinero y bienestar, la energía del día de 1 a 5, tu mejor momento, un cristal y una afirmación. Desde <strong>2,99 € al mes</strong>, sin renovación automática.</p>'
+		. '<p>Amor, trabajo, dinero y bienestar, la energía del día de 1 a 5, tu mejor momento, un cristal y una afirmación, para <strong>los 12 signos</strong>. Desde <strong>2,99 € al mes</strong>, sin renovación automática.</p>'
 		. '<p><a class="lp-btn" href="' . esc_url( $url ) . '">Leer mi horóscopo de hoy</a></p></section>';
 }

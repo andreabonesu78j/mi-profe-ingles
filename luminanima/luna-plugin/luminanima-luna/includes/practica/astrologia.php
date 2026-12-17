@@ -278,5 +278,6 @@ function luna_astro_render_sign( $page ) {
 	<p class="lp-note">La astrología es, para nosotros, un lenguaje simbólico para conocerte y reflexionar, no una forma de predecir el futuro.</p>
 	<?php
 	echo Luna_Shop::promo( 'signos' ); // phpcs:ignore WordPress.Security.EscapeOutput
+	echo Luna_Shop::promo( 'compat' ); // phpcs:ignore WordPress.Security.EscapeOutput
 	return ob_get_clean();
 }
