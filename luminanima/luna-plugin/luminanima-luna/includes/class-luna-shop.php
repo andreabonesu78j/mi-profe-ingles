@@ -22,6 +22,8 @@ class Luna_Shop {
 		'packlimp'   => 'LUM-PACK-LIMPIEZA',
 		'rueda'      => 'LUM-GUIA-RUEDA-ANO',
 		'hadas'      => 'LUM-GUIA-PEQUENO-PUEBLO',
+		'gratitud'   => 'LUM-DIARIO-GRATITUD-90',
+		'amorpropio' => 'LUM-CUADERNO-AMOR-PROPIO',
 	);
 
 	public static function init() {
@@ -229,6 +231,8 @@ class Luna_Shop {
 			'packlimp'   => array( 'Tu casa y tú, ligeras de nuevo', 'El <strong>Pack Limpieza</strong>: las guías del hogar y del cuerpo juntas, 40 páginas en PDF con descuento.' ),
 			'rueda'      => array( 'Vive las ocho fiestas del año', 'La guía <strong>La Rueda del Año</strong> en PDF: folclore, un ritual sencillo, una manualidad y páginas para escribir en cada una de las 8 celebraciones, con fechas 2027 para los dos hemisferios.' ),
 			'hadas'      => array( 'Leyendas para leer y vivir', 'La guía <strong>El Pequeño Pueblo</strong> en PDF: hadas, duendes y elfos del folclore de España y Europa, cómo hacer un jardín de hadas, las noches mágicas de 2027 y juegos en familia.' ),
+			'gratitud'   => array( 'Noventa días mirando lo bueno', 'El <strong>Diario de Gratitud</strong> en PDF: una pregunta distinta para cada día, tres gratitudes con su «porque…», un repaso al final de cada mes y una rueda para ver cómo cambia tu mirada.' ),
+			'amorpropio' => array( 'Treinta días para tratarte con cariño', 'El <strong>Cuaderno de Amor Propio</strong> en PDF: un ejercicio, una pregunta y una afirmación para cada día, en cuatro semanas para conocerte, cuidarte, poner límites y celebrarte.' ),
 			'anonuevo'   => array( 'Cierra el año con calma', 'La guía <strong>Año Nuevo 2027</strong> en PDF: el ritual completo de cierre y nuevo comienzo, del 21 de diciembre al 6 de enero, con hojas para escribir y las 12 intenciones del año.' ),
 		);
 		list( $title, $text ) = $copy[ $key ];
@@ -240,7 +244,7 @@ class Luna_Shop {
 				<a class="lp-shop-img" href="<?php echo esc_url( $p->get_permalink() ); ?>" tabindex="-1" aria-hidden="true"><img src="<?php echo esc_url( $img ); ?>" alt="" loading="lazy" width="420" height="420"></a>
 			<?php endif; ?>
 			<div class="lp-shop-text">
-				<p class="lp-shop-kicker">Guía en PDF · descarga inmediata</p>
+				<p class="lp-shop-kicker">PDF imprimible · descarga inmediata</p>
 				<h2><?php echo esc_html( $title ); ?></h2>
 				<p><?php echo wp_kses( $text, array( 'strong' => array() ) ); ?></p>
 				<p class="lp-shop-buy">

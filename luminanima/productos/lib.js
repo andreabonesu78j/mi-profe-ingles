@@ -155,8 +155,20 @@ td .moon{vertical-align:middle;margin-right:1.5mm}
 .wm .moon{width:150mm;height:150mm}
 `;
 
+// Logo + web on every page, so whoever prints a page remembers where it came from.
+const LOGO = 'data:image/png;base64,' + fs.readFileSync(path.join(__dirname, 'assets', 'logo.png')).toString('base64');
+const MARK = `<a class="brandmark" href="https://luminanima.com"><img src="${LOGO}" alt="Luminanima"><span>luminanima.com</span></a>`;
+const MARK_CSS = `.brandmark{display:flex;align-items:center;gap:2mm;text-decoration:none;font-family:Manrope,sans-serif;font-size:8.4pt;font-weight:600;letter-spacing:.1em;text-transform:none;color:#9a7a35}
+.brandmark img{width:8mm;height:8mm;border-radius:50%;box-shadow:0 0 0 .25mm rgba(214,175,91,.7)}
+.dark .brandmark{color:#e2c47c}
+.foot{align-items:center}
+.brandmark.solo{position:absolute;left:50%;bottom:11mm;transform:translateX(-50%);z-index:5}
+.brandmark.cover{font-size:10pt;bottom:14mm}.brandmark.cover img{width:12mm;height:12mm}`;
 function doc(title, pages) {
-  return `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>${esc(title)}</title><style>${CSS}</style></head><body>${pages.join('\n')}</body></html>`;
+  const branded = pages.map((pg, i) => (pg.includes('<div class="foot"><span>')
+    ? pg.replace(/(<div class="foot"><span>[\s\S]*?<\/span>)/, '$1' + MARK)
+    : pg.replace(/<\/section>\s*$/, MARK.replace('class="brandmark"', `class="brandmark solo${i === 0 ? ' cover' : ''}"`) + '</section>')));
+  return `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>${esc(title)}</title><style>${CSS}${MARK_CSS}</style></head><body>${branded.join('\n')}</body></html>`;
 }
 
 function foot(left, n) {
@@ -173,7 +185,7 @@ async function toPdf(html, out) {
   await p.evaluate(() => document.fonts.ready);
   // warn if any page overflows its A4 box
   const over = await p.evaluate(() => [...document.querySelectorAll('.page')].map((el, i) => {
-    const kids = [...el.children].filter((c) => !['stars','foot','wm'].some((k) => c.classList.contains(k)));
+    const kids = [...el.children].filter((c) => !['stars','foot','wm','brandmark'].some((k) => c.classList.contains(k)));
     const bottom = Math.max(0, ...kids.map((c) => c.getBoundingClientRect().bottom - el.getBoundingClientRect().top));
     return bottom > el.clientHeight - 70 ? i + 1 : 0;
   }).filter(Boolean));

@@ -456,7 +456,8 @@ function luna_dp_render_index( $page ) {
 	</section>
 	<?php
 	echo luna_pr_faq_html( luna_dp_faq() ); // phpcs:ignore WordPress.Security.EscapeOutput
-	echo Luna_Shop::promo( 'diario' ); // phpcs:ignore WordPress.Security.EscapeOutput
+	echo Luna_Shop::promo( 'gratitud' ); // phpcs:ignore WordPress.Security.EscapeOutput
+	echo Luna_Shop::promo( 'amorpropio' ); // phpcs:ignore WordPress.Security.EscapeOutput
 	echo luna_pr_tarot_cta(); // phpcs:ignore WordPress.Security.EscapeOutput
 	return ob_get_clean();
 }
@@ -546,7 +547,10 @@ function luna_dp_render_practice( $page ) {
 
 	<?php echo luna_dp_question_html(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 	<?php if ( ! empty( $r['faq'] ) ) { echo luna_pr_faq_html( $r['faq'] ); } // phpcs:ignore WordPress.Security.EscapeOutput ?>
-	<?php echo Luna_Shop::promo( 'diario' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+	<?php
+	// The gratitude journal goes with the gratitude practice; the self-love workbook with the rest.
+	echo Luna_Shop::promo( in_array( $page['slug'], array( 'diario-de-gratitud', 'revision-semanal' ), true ) ? 'gratitud' : 'amorpropio' ); // phpcs:ignore WordPress.Security.EscapeOutput
+	?>
 
 	<section class="lp-section">
 		<h2>Otras prácticas</h2>
