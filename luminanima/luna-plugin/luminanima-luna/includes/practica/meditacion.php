@@ -399,7 +399,7 @@ function luna_med_render_index( $page ) {
 	<?php
 	echo luna_pr_faq_html( luna_med_faq() ); // phpcs:ignore WordPress.Security.EscapeOutput
 	echo Luna_Shop::promo( 'meditaciones' ); // phpcs:ignore WordPress.Security.EscapeOutput
-	echo Luna_Shop::promo( 'calma' ); // phpcs:ignore WordPress.Security.EscapeOutput
+	echo Luna_Shop::promo( 'bienestar' ); // phpcs:ignore WordPress.Security.EscapeOutput
 	echo '<section class="lp-section"><p class="lp-muted">¿Prefieres un ritmo de respiración guiado con animación? Prueba la <a href="' . esc_url( Luna_Practica::url( 'desarrollo-personal/respiracion-consciente' ) ) . '">respiración consciente</a>.</p></section>';
 	return ob_get_clean();
 }
@@ -474,6 +474,10 @@ function luna_med_render_page( $page ) {
 		'meditacion-para-la-ansiedad'  => 'calma',
 		'meditacion-de-bondad-amorosa' => 'afirmaciones',
 		'meditacion-de-luna-llena'     => 'guia',
+		'escaneo-corporal'             => 'chakras',
+		'meditacion-caminando'         => 'mindfulness',
+		'meditacion-de-la-manana'      => 'visualizaciones',
+		'meditacion-para-principiantes' => 'bienestar',
 	);
 	echo Luna_Shop::promo( isset( $promo[ $page['slug'] ] ) ? $promo[ $page['slug'] ] : 'meditaciones' ); // phpcs:ignore WordPress.Security.EscapeOutput
 	?>

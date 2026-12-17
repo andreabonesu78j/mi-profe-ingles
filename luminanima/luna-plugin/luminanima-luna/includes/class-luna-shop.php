@@ -37,6 +37,10 @@ class Luna_Shop {
 		'meditaciones' => 'LUM-CUADERNO-MEDITACIONES',
 		'afirmaciones' => 'LUM-DIARIO-AFIRMACIONES',
 		'cristales'    => 'LUM-GUIA-CRISTALES-VELAS',
+		'chakras'      => 'LUM-MEDITACIONES-CHAKRAS',
+		'mindfulness'  => 'LUM-MINDFULNESS-21',
+		'visualizaciones' => 'LUM-VISUALIZACIONES',
+		'bienestar'    => 'LUM-PACK-BIENESTAR',
 	);
 
 	public static function init() {
@@ -250,10 +254,14 @@ class Luna_Shop {
 			'calma'      => array( 'Respirar mejor, dormir mejor', 'La <strong>Guía de Calma</strong> en PDF: cuatro respiraciones paso a paso, pausas de un minuto, una rutina para la noche, ejercicios para cuando la cabeza no para y un diario de sueño de 4 semanas.' ),
 			'consciente' => array( 'Un año con más calma e intención', 'El <strong>Pack Año Consciente 2027</strong>: Kit Visión, Diario de Gratitud, Cuaderno de Amor Propio y Guía de Calma. Cuatro guías en PDF por 27,90 € en lugar de 41,60 €.' ),
 			'naturaleza' => array( 'La naturaleza, todo el año', 'El <strong>Pack Magia de la Naturaleza</strong>: La Rueda del Año y El Pequeño Pueblo juntos, por 18,90 € en lugar de 24,80 €.' ),
-			'biblioteca' => array( 'Todas las guías en una', 'La <strong>Biblioteca Luminanima</strong>: las 21 guías en PDF, de los rituales lunares a las meditaciones guiadas, más de 660 páginas por 59,90 € en lugar de 210,90 €.' ),
+			'biblioteca' => array( 'Todas las guías en una', 'La <strong>Biblioteca Luminanima</strong>: las 24 guías en PDF, de los rituales lunares a las meditaciones guiadas, más de 750 páginas por 59,90 € en lugar de 239,60 €.' ),
 			'tarot'      => array( 'Aprende tarot escribiendo', 'El <strong>Cuaderno de Tarot para principiantes</strong> en PDF: las 78 cartas con su imagen, sus claves y una pregunta para escribir, seis tiradas sencillas y un reto de 22 días.' ),
 			'suenos'     => array( 'Lo que la noche te cuenta', 'El <strong>Diario de Sueños</strong> en PDF: trucos para recordar lo que sueñas, 30 símbolos frecuentes, tu propio diccionario y una página para cada sueño durante 30 noches.' ),
 			'sombra'     => array( 'Conoce tu lado oculto', 'El cuaderno <strong>Luz y sombra</strong> en PDF: 30 preguntas para ver, comprender y abrazar lo que escondes, el ejercicio del espejo y tus dones escondidos.' ),
+			'chakras'      => array( 'Un viaje por tus siete centros', 'Las <strong>Meditaciones de los 7 chakras</strong> en PDF: una meditación guiada para cada chakra, con preguntas, un plan de 21 días y diario.' ),
+			'mindfulness'  => array( 'Atención plena en 21 días', '<strong>Mindfulness en 21 días</strong>: una práctica corta al día, en PDF, con espacio para anotar lo que notas.' ),
+			'visualizaciones' => array( 'Viajes interiores', '<strong>12 visualizaciones guiadas</strong> en PDF para leer o grabar con tu voz: el jardín, el lago, la casa interior y más.' ),
+			'bienestar'    => array( 'Tu kit de calma', 'El <strong>Pack Bienestar</strong>: meditaciones, afirmaciones, calma y mindfulness, 4 guías en PDF por 24,90 € en lugar de 38,60 €.' ),
 			'meditaciones' => array( 'Medita con tu propia voz', 'El <strong>Cuaderno de Meditaciones guiadas</strong> en PDF: 12 guiones para leer o grabar, de la respiración ancla a la luna llena, con un reto de 30 días y diario.' ),
 			'afirmaciones' => array( 'Háblate con más cariño', 'El <strong>Diario de Afirmaciones</strong> en PDF: cómo escribir frases que te creas, 120 afirmaciones en 10 temas, 30 días de práctica y 32 tarjetas para recortar.' ),
 			'cristales'    => array( 'Una llama y una piedra', 'La <strong>Guía de Cristales y Velas</strong> en PDF: el significado tradicional de 12 colores y 16 cristales, seguridad con el fuego y 8 rituales sencillos.' ),

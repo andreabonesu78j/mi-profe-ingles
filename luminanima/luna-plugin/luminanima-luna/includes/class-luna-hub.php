@@ -106,7 +106,7 @@ class Luna_Hub {
 			array( 'sol', 'Carta del día', 'Una carta cada mañana con una idea sencilla para tu día. Gratis y sin registro.', $b . 'espiritualidad/carta-del-dia/' ),
 			array( 'luna', 'Rituales', 'Luna nueva, luna llena, limpiezas, la Rueda del Año y las fechas especiales, paso a paso.', $b . 'espiritualidad-practica/rituales/' ),
 			array( 'estrella', 'Horóscopo', 'Tu signo cada semana, con ideas para el amor, el trabajo y el bienestar.', '' ),
-			array( 'zodiaco', 'Astrología', 'Tu carta natal explicada con palabras claras: Sol, Luna y ascendente.', '' ),
+			array( 'zodiaco', 'Astrología', 'Tu carta natal gratis, explicada con palabras claras: Sol, Luna, ascendente y planetas.', $b . 'espiritualidad-practica/astrologia/' ),
 			array( 'hoja', 'Desarrollo personal', 'Prácticas cortas de escritura, respiración y gratitud para bajar el ritmo.', $b . 'espiritualidad-practica/desarrollo-personal/' ),
 			array( 'loto', 'Meditación', 'Un temporizador con campana y ocho meditaciones guiadas: para empezar, dormir, calmarte y más.', $b . 'espiritualidad-practica/meditacion/' ),
 			array( 'libro', 'Guías imprimibles', 'Cuadernos y guías en PDF para rituales, tarot, sueños y bienestar. Descarga inmediata.', $b . 'categoria-producto/tarot-y-espiritualidad/' ),

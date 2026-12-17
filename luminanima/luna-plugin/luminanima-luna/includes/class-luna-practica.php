@@ -6,6 +6,7 @@ require_once LUNA_DIR . 'includes/practica/rituales.php';
 require_once LUNA_DIR . 'includes/practica/view-rituales.php';
 require_once LUNA_DIR . 'includes/practica/desarrollo.php';
 require_once LUNA_DIR . 'includes/practica/meditacion.php';
+require_once LUNA_DIR . 'includes/practica/astrologia.php';
 
 /**
  * "Espiritualidad práctica" sections under /espiritualidad-practica/<section>/, rendered inside the site theme
@@ -14,7 +15,7 @@ require_once LUNA_DIR . 'includes/practica/meditacion.php';
 class Luna_Practica {
 
 	const HUB      = 'espiritualidad-practica';
-	const SECTIONS = array( 'rituales', 'desarrollo-personal', 'meditacion' );
+	const SECTIONS = array( 'rituales', 'desarrollo-personal', 'meditacion', 'astrologia' );
 
 	public static function init() {
 		add_action( 'init', array( __CLASS__, 'add_rewrite' ) );
@@ -76,6 +77,9 @@ class Luna_Practica {
 		if ( 'meditacion' === $section ) {
 			return luna_med_route( $path );
 		}
+		if ( 'astrologia' === $section ) {
+			return luna_astro_route( $path );
+		}
 		return null;
 	}
 
@@ -97,6 +101,11 @@ class Luna_Practica {
 		wp_enqueue_style( 'luna-practica', LUNA_URL . 'assets/practica.css', array(), LUNA_VERSION );
 		wp_enqueue_style( 'luna-brand', LUNA_URL . 'assets/brand.css', array( 'luna-practica' ), LUNA_VERSION );
 		wp_enqueue_script( 'luna-practica', LUNA_URL . 'assets/practica.js', array(), LUNA_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
+		if ( 'astrologia' === get_query_var( 'luna_pr' ) ) {
+			wp_enqueue_style( 'luna-astro', LUNA_URL . 'assets/astro.css', array( 'luna-brand' ), LUNA_VERSION );
+			wp_enqueue_script( 'luna-astro-calc', LUNA_URL . 'assets/astro-calc.js', array(), LUNA_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
+			wp_enqueue_script( 'luna-astro', LUNA_URL . 'assets/astro.js', array( 'luna-astro-calc' ), LUNA_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
+		}
 		return LUNA_DIR . 'templates/practica.php';
 	}
 
@@ -152,7 +161,7 @@ class Luna_Practica {
 
 	public static function sitemap_urls() {
 		$urls = array();
-		foreach ( array_merge( luna_rituales_paths(), luna_dp_paths(), luna_med_paths() ) as $p ) {
+		foreach ( array_merge( luna_rituales_paths(), luna_dp_paths(), luna_med_paths(), luna_astro_paths() ) as $p ) {
 			$urls[] = self::url( $p );
 		}
 		$app = home_url( '/' . LUNA_BASE . '/' );
