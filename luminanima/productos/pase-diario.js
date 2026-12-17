@@ -10,7 +10,7 @@ const LOGO = 'data:image/png;base64,' + fs.readFileSync(path.join(__dirname, 'as
 const passes = [
   { file: 'pase-diario-1m', label: '1 mes', price: '2,99 €', sub: '30 días de horóscopo' },
   { file: 'pase-diario-3m', label: '3 meses', price: '7,99 €', sub: '2,66 € al mes' },
-  { file: 'pase-diario-12m', label: '1 año', price: '24,99 €', sub: '2,08 € al mes · el mejor precio' },
+  { file: 'pase-diario-12m', label: '1 año', price: '29,90 €', sub: '2,49 € al mes · el mejor precio' },
 ];
 
 const html = (p) => `<!doctype html><html><head><meta charset="utf-8"><style>

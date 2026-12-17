@@ -596,7 +596,7 @@ function luna_horod_pricing( $sign = '' ) {
 			. ( $i === $best ? '<span class="ld-badge">El mejor precio</span>' : '' )
 			. '<p class="lp-kicker">' . esc_html( $label ) . '</p>'
 			. '<p class="ld-amount">' . wp_kses_post( wc_price( $p->get_price() ) ) . '</p>'
-			. ( $days > 31 ? '<p class="ld-per">' . esc_html( number_format_i18n( $per, 2 ) ) . ' € al mes</p>' : '<p class="ld-per">' . esc_html( $days ) . ' días de horóscopo</p>' )
+			. ( $days > 31 ? '<p class="ld-per">' . wp_kses_post( wc_price( $per ) ) . ' al mes</p>' : '<p class="ld-per">' . esc_html( $days ) . ' días de horóscopo</p>' )
 			. '<a class="lp-btn" href="' . esc_url( add_query_arg( 'add-to-cart', $p->get_id(), $checkout ) ) . '">Activar ' . esc_html( $label ) . '</a>'
 			. '</div>';
 	}
