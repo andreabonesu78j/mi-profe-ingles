@@ -203,6 +203,13 @@ function luna_horo_write_batch( DateTimeImmutable $mon ) {
 		}
 		$msg .= '- ' . $slug . ' (' . $s['name'] . ', ' . $s['element'] . ', regente ' . $s['ruler'] . ')' . ( $where ? ': ' . implode( '; ', array_unique( $where ) ) : '' ) . "\n";
 	}
+	if ( $have['signs'] ) {
+		$used = array();
+		foreach ( $have['signs'] as $x ) {
+			$used[] = '"' . implode( ' ', array_slice( preg_split( '/\s+/', $x['general'] ), 0, 8 ) ) . '…"';
+		}
+		$msg .= "\nOtros signos ya escritos empiezan así; no repitas esas aperturas ni sus ideas:\n" . implode( "\n", $used ) . "\n";
+	}
 	$msg .= "\n" . ( '' === $have['intro']
 		? 'En "intro" escribe 60 a 90 palabras sobre el clima general de la semana para todo el mundo.'
 		: 'En "intro" deja una cadena vacía.' );
