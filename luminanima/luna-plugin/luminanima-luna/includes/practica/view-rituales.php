@@ -186,7 +186,8 @@ function luna_rituales_render_index( $page ) {
 
 	<?php
 	$groups = array(
-		'ano'  => array( 'Rituales del año', 'Para las fechas especiales y para tu casa: el solsticio, el cambio de año, el inicio de cada mes y la limpieza del hogar.' ),
+		'ano'  => array( 'Rituales del año', 'Para las fechas especiales: el solsticio, el cambio de año y el inicio de cada mes.' ),
+		'limpieza' => array( 'Limpiezas: tu casa y tú', 'Rituales sencillos y seguros para soltar lo que pesa, en tu hogar y en tu cuerpo.' ),
 		'luna' => array( 'Rituales de la luna', 'Uno para cada fase del ciclo, y uno de intención para cualquier día.' ),
 	);
 	foreach ( $groups as $gkey => $g ) :

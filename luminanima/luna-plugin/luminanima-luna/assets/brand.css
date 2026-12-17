@@ -1,0 +1,77 @@
+/* Luminanima brand layer (0.7.7): Literata headings, night & gold surfaces, shop pages. */
+@font-face { font-family: "Luna Literata"; src: url(fonts/literata-400.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Luna Literata"; src: url(fonts/literata-400-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Luna Literata"; src: url(fonts/literata-500.woff2) format("woff2"); font-weight: 500 700; font-style: normal; font-display: swap; }
+
+:root {
+	--lb-night: #1c1530; --lb-night-2: #2b2140; --lb-gold: #d6af5b; --lb-gold-light: #ecd49a; --lb-gold-dark: #8a6a1f;
+	--lb-cream: #fbfaf3; --lb-line-gold: rgba(214, 175, 91, .35);
+	--lb-serif: "Luna Literata", Georgia, "Times New Roman", serif;
+	--lb-shadow: 0 1px 2px rgba(28, 21, 48, .06), 0 12px 32px -12px rgba(28, 21, 48, .18);
+	--lb-glow: 0 0 0 1px var(--lb-line-gold), 0 20px 60px -20px rgba(214, 175, 91, .35);
+	--lb-night-bg: radial-gradient(120% 80% at 50% 0%, rgba(214, 175, 91, .16) 0%, transparent 55%), radial-gradient(60% 50% at 85% 100%, rgba(122, 92, 180, .25), transparent 70%), linear-gradient(180deg, #1c1530 0%, #2b2140 100%);
+}
+
+/* ---------- typography ---------- */
+.lp h1, .lp h2, .lp h3, .lp .lp-moon-name, .lp-shop h2 { font-family: var(--lb-serif); font-weight: 500; letter-spacing: -.01em; }
+.lp h1 { font-weight: 400; font-size: clamp(2.2rem, 1.5rem + 3vw, 3.6rem); line-height: 1.08; }
+.lp h2 { font-size: clamp(1.6rem, 1.25rem + 1.4vw, 2.3rem); }
+.lp p, .lp li, .lp dd { font-weight: 400; }
+.lp-kicker { letter-spacing: .2em; font-size: .74rem; }
+.lp-section > h2::after, .lp-band > h2::after { content: ""; display: block; width: 92px; height: 10px; margin-top: 10px;
+	background: linear-gradient(var(--lb-gold), var(--lb-gold)) left center / 38px 1px no-repeat, linear-gradient(var(--lb-gold), var(--lb-gold)) right center / 38px 1px no-repeat,
+	conic-gradient(from 45deg at 50% 50%, var(--lb-gold) 0 25%, transparent 0 50%, var(--lb-gold) 0 75%, transparent 0) center / 7px 7px no-repeat; }
+
+/* ---------- ritual hero: night panel ---------- */
+.lp-hero--ritual { position: relative; isolation: isolate; overflow: hidden; background: var(--lb-night-bg); color: #f4efe2; border-radius: 28px; padding: clamp(28px, 5vw, 64px); border: 1px solid var(--lb-line-gold); }
+.lp-hero--ritual::before { content: ""; position: absolute; z-index: -1; width: 520px; height: 520px; right: -140px; top: -160px; border-radius: 50%;
+	border: 1px dashed rgba(214, 175, 91, .35); box-shadow: 0 0 0 40px transparent, inset 0 0 0 60px rgba(214, 175, 91, .03); }
+.lp-hero--ritual h1 { color: #fbf6ea; }
+.lp-hero--ritual .lp-kicker { color: var(--lb-gold); }
+.lp-hero--ritual .lp-lead { color: #ddd5ea; }
+.lp-hero--ritual .lp-lead:first-of-type { font-family: var(--lb-serif); font-style: italic; font-size: 1.22rem; color: #f0e7d2; }
+.lp-hero--ritual .lp-moon-today { background: rgba(255, 255, 255, .04); border: 1px solid var(--lb-line-gold); backdrop-filter: blur(4px); box-shadow: var(--lb-glow); }
+.lp-hero--ritual .lp-moon .moon, .lp-hero--ritual .lp-moon-today svg { filter: drop-shadow(0 0 24px rgba(236, 212, 154, .35)); }
+@media (prefers-reduced-motion: no-preference) {
+	.lp-hero--ritual::before { animation: lb-orbit 240s linear infinite; }
+	@keyframes lb-orbit { to { transform: rotate(360deg); } }
+}
+
+/* ---------- steps: golden thread ---------- */
+.lp-steps { gap: 0; position: relative; }
+.lp-steps li { border: 0; border-radius: 0; padding: 4px 0 26px 66px; }
+.lp-steps li::after { content: ""; position: absolute; left: 20px; top: 46px; bottom: 0; width: 1px; background: linear-gradient(var(--lb-gold), var(--lb-line-gold)); }
+.lp-steps li:last-child::after { display: none; }
+.lp-steps li::before { left: 0; top: 0; width: 42px; height: 42px; background: var(--lb-cream); border: 1px solid var(--lb-gold); color: var(--lb-gold-dark); font-family: var(--lb-serif); font-weight: 500; font-size: 1.15rem; box-shadow: 0 0 0 5px #fff; }
+.lp-steps h3 { font-size: 1.2rem; padding-top: 8px; }
+
+/* ---------- cards ---------- */
+.lp-card { border-color: rgba(43, 33, 64, .08); border-radius: 18px; box-shadow: var(--lb-shadow); transition: transform .3s, box-shadow .3s, border-color .3s; }
+.lp-card:hover, .lp-anim .lp-card.is-in:hover { transform: translateY(-4px) !important; box-shadow: var(--lb-glow); border-color: var(--lb-line-gold); }
+.lp-card h3 { font-size: 1.25rem; }
+.lp-card .lp-card-icon, .lp-card > svg { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--lb-night-bg); color: var(--lb-gold-light); font-size: 26px; box-shadow: 0 0 0 1px var(--lb-line-gold); }
+.lp-card .lp-tag { align-self: flex-start; background: rgba(214, 175, 91, .15); color: var(--lb-gold-dark); border-radius: 99px; padding: 3px 10px; font-size: .74rem; letter-spacing: .04em; font-weight: 600; }
+
+/* ---------- notebook prompts ---------- */
+.lp-band { background: linear-gradient(180deg, #fbfaf3, #f4efe0); border: 1px solid rgba(214, 175, 91, .25); }
+
+/* ---------- WooCommerce: product, cart, checkout ---------- */
+body.woocommerce-page .wp-block-post-title, body.single-product .product_title, body.woocommerce-page h1, body.woocommerce-page h2.wp-block-heading { font-family: var(--lb-serif); font-weight: 400; letter-spacing: -.01em; }
+body.single-product .wp-block-post-title, body.single-product .product_title { font-size: clamp(1.9rem, 1.3rem + 2vw, 3rem); line-height: 1.1; }
+body.single-product .price, body.single-product .wc-block-components-product-price, body.single-product .wp-block-woocommerce-product-price { font-family: var(--lb-serif); font-size: 1.7rem !important; color: var(--lb-gold-dark); }
+body.single-product .price del { opacity: .5; font-size: .75em; }
+body.single-product .price ins { text-decoration: none; }
+body.single-product .woocommerce-product-gallery img, body.single-product .wp-block-woocommerce-product-image-gallery img, body.single-product .wc-block-product-gallery-large-image img { border-radius: 22px; box-shadow: var(--lb-glow); }
+body.woocommerce-page .single_add_to_cart_button, body.woocommerce-page .wc-block-components-button:not(.is-link), body.woocommerce-page .checkout-button, body.woocommerce-page .wp-block-button__link.add_to_cart_button {
+	background: linear-gradient(180deg, #e2bf72, #c99c42) !important; color: #1c1530 !important; border: 0 !important; border-radius: 999px !important;
+	padding: 1rem 2.2rem !important; font-weight: 700 !important; letter-spacing: .12em; text-transform: uppercase; font-size: .85rem !important;
+	box-shadow: 0 10px 30px -10px rgba(214, 175, 91, .7); transition: transform .2s, box-shadow .2s; }
+body.woocommerce-page .single_add_to_cart_button:hover, body.woocommerce-page .wc-block-components-button:not(.is-link):hover { transform: translateY(-2px); box-shadow: 0 14px 34px -10px rgba(214, 175, 91, .85); }
+.lb-trust { list-style: none; margin: 18px 0 0; padding: 16px 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; border: 1px solid var(--lb-line-gold); border-radius: 16px; background: linear-gradient(180deg, #fbfaf3, #f6efdf); font-size: .9rem; }
+.lb-trust li { display: flex; gap: 8px; align-items: center; color: #3a3346; }
+.lb-trust li::before { content: "✦"; color: var(--lb-gold); font-size: .8rem; }
+body.single-product .woocommerce-tabs ul.tabs, body.single-product .wc-tabs { border: 0 !important; }
+body.single-product .woocommerce-Tabs-panel, body.single-product .wp-block-woocommerce-product-details { max-width: 72ch; }
+body.single-product .woocommerce-Tabs-panel h3, body.single-product .wp-block-woocommerce-product-details h3 { font-family: var(--lb-serif); font-weight: 500; }
+body.single-product .woocommerce-Tabs-panel ul li::marker, body.single-product .wp-block-woocommerce-product-details ul li::marker { color: var(--lb-gold); }
+@media (max-width: 600px) { .lb-trust { grid-template-columns: 1fr; } }

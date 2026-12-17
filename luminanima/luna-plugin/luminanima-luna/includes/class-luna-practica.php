@@ -87,6 +87,7 @@ class Luna_Practica {
 		$GLOBALS['luna_pr_page'] = $page;
 		self::head_hooks( $page );
 		wp_enqueue_style( 'luna-practica', LUNA_URL . 'assets/practica.css', array(), LUNA_VERSION );
+		wp_enqueue_style( 'luna-brand', LUNA_URL . 'assets/brand.css', array( 'luna-practica' ), LUNA_VERSION );
 		wp_enqueue_script( 'luna-practica', LUNA_URL . 'assets/practica.js', array(), LUNA_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
 		return LUNA_DIR . 'templates/practica.php';
 	}

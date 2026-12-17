@@ -270,9 +270,10 @@ function luna_rituales() {
 		),
 		'limpieza-energetica-de-la-casa' => array(
 			'phase'    => null,
-			'group'    => 'ano',
+			'group'    => 'limpieza',
 			'icon'     => '⌂',
 			'promo'    => 'anonuevo',
+			'promo_key' => 'hogar',
 			'datebox'  => 'luna_rit_dates_limpieza',
 			'name'     => 'Limpieza energética de la casa',
 			'title'    => 'Limpieza energética de la casa: ritual sencillo paso a paso',
@@ -317,6 +318,54 @@ function luna_rituales() {
 				array( '¿Hace falta usar salvia o incienso?', 'No. Son tradiciones de algunas culturas, pero el aire fresco, el orden y la limpieza son lo esencial. Si las usas, hazlo con ventilación y cuidado.' ),
 				array( '¿Qué hago con la sal después?', 'Tírala al fregadero con agua abundante o a la basura. No la uses para cocinar.' ),
 				array( '¿Cada cuánto hacerla?', 'Una limpieza a fondo al cambiar de estación o de año, y una versión corta cada mes es más que suficiente.' ),
+			),
+		),
+		'bano-de-sal' => array(
+			'phase'    => null,
+			'group'    => 'limpieza',
+			'icon'     => '◈',
+			'promo'    => 'anonuevo',
+			'promo_key' => 'personal',
+			'datebox'  => 'luna_rit_dates_bano',
+			'name'     => 'Baño de sal',
+			'title'    => 'Baño de sal: limpieza energética paso a paso',
+			'seo'      => 'Baño de sal para limpieza energética: para qué sirve y cómo hacerlo',
+			'desc'     => 'Cómo hacer un baño de sal de limpieza energética en bañera, en la ducha o solo para los pies: materiales, pasos, cuándo hacerlo y precauciones importantes.',
+			'short'    => 'El ritual clásico para soltar el cansancio y las malas rachas, en bañera, ducha o baño de pies.',
+			'theme'    => 'Tu cuerpo',
+			'duration' => '20 minutos',
+			'when'     => 'Después de un día pesado, de una discusión o de estar con mucha gente. Tradicionalmente, en luna llena o en la fase menguante, las fases de soltar.',
+			'intro'    => array(
+				'La sal se usa desde hace siglos en muchas culturas para limpiar y proteger: en el Mediterráneo se echaba en el umbral, en Latinoamérica se usa en baños y limpias. El baño de sal es la forma más sencilla de hacer una limpieza energética personal.',
+				'Es, sobre todo, un ritual de autocuidado: un rato de agua caliente, silencio e intención para soltar lo que llevas encima. Aquí tienes la versión clásica y dos alternativas si no tienes bañera.',
+			),
+			'materials' => array( 'Un puñado de sal gruesa o sal de Epsom (unos 200 g para la bañera)', 'Opcional: el zumo de un limón o unas ramas de romero', 'Una vela segura o luz suave', 'Una toalla y ropa limpias' ),
+			'steps'    => array(
+				array( 'Prepara el baño', 'Limpia la bañera, baja la luz y deja el móvil fuera. Llena con agua agradable, no ardiendo (36–38 °C).' ),
+				array( 'Disuelve la sal', 'Echa la sal con el grifo abierto y remueve con la mano hasta que se disuelva. Añade el limón o el romero si quieres.' ),
+				array( 'Di tu intención', 'Antes de entrar, di en voz baja qué quieres soltar: «Suelto el cansancio de esta semana. Recibo calma».' ),
+				array( 'Suelta', 'Entra despacio y moja nuca y hombros con las manos. Con cada exhalación, imagina que lo que te pesa se disuelve en el agua como la sal.' ),
+				array( 'Quédate', 'Diez o quince minutos, respirando despacio. Si te mareas o te agobias, sal antes.' ),
+				array( 'Vacía y aclara', 'Quita el tapón antes de salir y mira cómo se va el agua. Después, aclárate con agua limpia en la ducha, bebe un vaso de agua y abrígate.' ),
+			),
+			'prompts'  => array( '¿Qué quiero soltar hoy?', '¿Cómo me siento antes y después del baño?', '¿Qué gesto de cuidado me regalo esta semana?' ),
+			'sections' => array(
+				array(
+					'Si no tienes bañera',
+					array(
+						array( 'En la ducha', 'Mezcla una cucharada de sal fina con un poco de gel o aceite y frótala suavemente por brazos, piernas y espalda, sin tocar la cara ni heridas. Aclara de arriba abajo imaginando que el agua se lo lleva todo.' ),
+						array( 'Baño de pies', 'Un barreño con agua templada y dos cucharadas de sal gruesa. Quince minutos sentada o sentado, respirando hacia los pies. Ideal en el sofá al final del día.' ),
+						array( 'Agua de sal en las manos', 'Un cuenco con agua y una pizca de sal: lávate las manos y las muñecas despacio, sécalas y sacúdelas. Para cuando no tienes tiempo.' ),
+					),
+				),
+			),
+			'safety'   => 'no lo hagas si tienes heridas abiertas, eccema en brote o piel muy irritada. Si estás embarazada, tienes la tensión alta, problemas de corazón o de riñón, consulta antes con tu médico. Agua templada, máximo 20 minutos y levántate despacio. No añadas vinagre ni aceites esenciales sin diluir. Las velas, siempre vigiladas y lejos de toallas.',
+			'tips'     => array( 'La sal de Epsom (sulfato de magnesio) es la más agradable para la piel; la sal gruesa de cocina también vale.', 'Después del baño, evita pantallas y planes exigentes durante una hora.', 'Combínalo con la limpieza de la casa: primero la casa, después tú.' ),
+			'faq'      => array(
+				array( '¿Para qué sirve un baño de sal?', 'Tradicionalmente, para limpiar el cansancio y la «mala energía» después de días difíciles. A nivel práctico, es un momento de calma y agua caliente que ayuda a relajarte. No cura enfermedades ni sustituye ayuda médica.' ),
+				array( '¿Qué sal se usa?', 'Sal gruesa de cocina, sal marina o sal de Epsom. Evita sales con colorantes o perfumes fuertes si tienes la piel sensible.' ),
+				array( '¿Cada cuánto puedo hacerlo?', 'Una vez por semana como mucho es suficiente. Muchas personas lo hacen en cada luna llena.' ),
+				array( '¿Se puede hacer con ruda?', 'No lo recomendamos: la ruda irrita la piel y puede causar quemaduras con el sol, y está contraindicada en el embarazo. El romero, la lavanda o la manzanilla son alternativas más suaves.' ),
 			),
 		),
 	);
@@ -412,6 +461,20 @@ function luna_rit_dates_canela() {
 }
 
 /** Next last quarters: the classic moment to clean and let go. */
+function luna_rit_dates_bano() {
+	$f = array();
+	foreach ( Luna_Moon::upcoming( time(), 10 ) as $p ) {
+		if ( 2 === $p['phase'] ) {
+			$f[] = $p['ts'];
+		}
+	}
+	return array(
+		'kicker' => 'Próxima luna llena',
+		'main'   => array( $f[0], 'datetime' ),
+		'rows'   => isset( $f[1] ) ? array( array( 'La siguiente', $f[1], 'datetime' ) ) : array(),
+	);
+}
+
 function luna_rit_dates_limpieza() {
 	$q = array();
 	foreach ( Luna_Moon::upcoming( time(), 10 ) as $p ) {

@@ -17,6 +17,9 @@ class Luna_Shop {
 		'pack'       => 'LUM-PACK-LUNAR',
 		'anonuevo'   => 'LUM-GUIA-ANO-NUEVO-2027',
 		'dia1'       => 'LUM-RITUAL-DIA-1-2027',
+		'hogar'      => 'LUM-GUIA-LIMPIEZA-HOGAR',
+		'personal'   => 'LUM-GUIA-LIMPIEZA-PERSONAL',
+		'packlimp'   => 'LUM-PACK-LIMPIEZA',
 	);
 
 	public static function init() {
@@ -24,6 +27,24 @@ class Luna_Shop {
 		// LightStart (wp-maintenance-mode) sends every page it does not exclude to the home page.
 		// Keep the shop open while the rest of the site stays in maintenance. Option luna_store_open = 'no' closes it again.
 		add_filter( 'wpmm_is_excluded', array( __CLASS__, 'store_is_open' ), 10, 1 );
+		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'brand_css' ), 20 );
+		add_action( 'woocommerce_after_add_to_cart_form', array( __CLASS__, 'trust_list' ) );
+	}
+
+	/** Brand layer (fonts, gold buttons) on shop pages. */
+	public static function brand_css() {
+		if ( function_exists( 'is_woocommerce' ) && ( is_woocommerce() || is_cart() || is_checkout() || is_account_page() ) ) {
+			wp_enqueue_style( 'luna-brand', LUNA_URL . 'assets/brand.css', array(), LUNA_VERSION );
+		}
+	}
+
+	/** Reassurance under the buy button of our digital guides. */
+	public static function trust_list() {
+		global $product;
+		if ( ! $product || ! is_a( $product, 'WC_Product' ) || ! $product->is_downloadable() ) {
+			return;
+		}
+		echo '<ul class="lb-trust"><li>Descarga inmediata</li><li>PDF para imprimir o leer en el móvil</li><li>Pago seguro</li><li>Enlace también en tu correo</li></ul>';
 	}
 
 	/** True when the request is for a shop page: products, categories, cart, checkout, account, legal pages and WooCommerce endpoints. */
@@ -157,6 +178,9 @@ class Luna_Shop {
 			'diario'     => array( 'Diario de 13 lunas', 'Un año de páginas guiadas para cada luna nueva y llena.' ),
 			'pack'       => array( 'Pack lunar completo', 'Guía, calendario y diario juntos, con descuento.' ),
 			'dia1'       => array( 'Un ritual para cada día 1', 'La guía <strong>El ritual del día 1</strong> en PDF: la canela paso a paso, un tema y un gesto para cada mes de 2027 y una hoja para abrir y cerrar cada mes con intención.' ),
+			'hogar'      => array( 'Tu casa, ligera de nuevo', 'La guía <strong>Limpieza y bendición del hogar</strong> en PDF: el ritual completo, la versión de 10 minutos, habitación por habitación, aguas de limpieza seguras y la bendición de una casa nueva.' ),
+			'personal'   => array( 'Baños para volver a ti', 'La guía <strong>Limpieza energética personal</strong> en PDF: cinco baños rituales (sal, flores, hierbas, ducha y pies), prácticas sin agua y una tabla de hierbas con sus precauciones.' ),
+			'packlimp'   => array( 'Tu casa y tú, ligeras de nuevo', 'El <strong>Pack Limpieza</strong>: las guías del hogar y del cuerpo juntas, 40 páginas en PDF con descuento.' ),
 			'anonuevo'   => array( 'Cierra el año con calma', 'La guía <strong>Año Nuevo 2027</strong> en PDF: el ritual completo de cierre y nuevo comienzo, del 21 de diciembre al 6 de enero, con hojas para escribir y las 12 intenciones del año.' ),
 		);
 		list( $title, $text ) = $copy[ $key ];
