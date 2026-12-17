@@ -105,7 +105,7 @@ class Luna_Hub {
 			array( 'luna', 'Rituales', 'Luna nueva, luna llena, limpiezas, la Rueda del Año y las fechas especiales, paso a paso.', $b . 'espiritualidad-practica/rituales/' ),
 			array( 'estrella', 'Horóscopo', 'Tu signo cada semana, con ideas para el amor, el trabajo y el bienestar.', '' ),
 			array( 'zodiaco', 'Astrología', 'Tu carta natal explicada con palabras claras: Sol, Luna y ascendente.', '' ),
-			array( 'hoja', 'Desarrollo personal', 'Prácticas cortas de escritura, respiración y gratitud para bajar el ritmo.', '' ),
+			array( 'hoja', 'Desarrollo personal', 'Prácticas cortas de escritura, respiración y gratitud para bajar el ritmo.', $b . 'espiritualidad-practica/desarrollo-personal/' ),
 		);
 		ob_start();
 		?>

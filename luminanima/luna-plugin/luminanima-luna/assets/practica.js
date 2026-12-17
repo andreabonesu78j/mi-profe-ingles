@@ -150,7 +150,7 @@
     };
     var finish = function () {
       $('.lp-g-count', ov).textContent = '';
-      $('.lp-g-title', ov).textContent = 'Ritual terminado';
+      $('.lp-g-title', ov).textContent = 'Has terminado';
       $('.lp-g-text', ov).textContent = 'Gracias por regalarte este momento. Respira hondo una vez más antes de volver a tu día.';
       $('.lp-g-nav', ov).innerHTML = '<button type="button" class="lp-btn lp-g-close2">Cerrar</button>';
       $('.lp-g-close2', ov).addEventListener('click', close);
@@ -199,4 +199,70 @@
       $('.lp-g-next', ov).focus();
     });
   }
+
+  /* ---------- breathing guide: the orb grows on the inhale, rests on the holds, shrinks on the exhale ---------- */
+  $$('[data-breath]').forEach(function (box) {
+    var orb = $('.lb-breath-orb', box), cue = $('[data-breath-cue]', box), cnt = $('[data-breath-count]', box);
+    var help = $('[data-breath-help]', box), go = $('[data-breath-go]', box), minSel = $('[data-breath-min]', box);
+    var modes = $$('.lb-breath-modes button', box);
+    var t = modes[0].getAttribute('data-t').split(',').map(Number), timer = null, tick = null, running = false;
+    var labels = ['Toma aire', 'Mantén', 'Suelta el aire', 'Pausa'];
+    modes.forEach(function (b) {
+      b.addEventListener('click', function () {
+        modes.forEach(function (o) { o.setAttribute('aria-checked', o === b ? 'true' : 'false'); });
+        t = b.getAttribute('data-t').split(',').map(Number);
+        help.textContent = b.getAttribute('data-help');
+        if (running) stop('Pulsa empezar');
+      });
+    });
+    var stop = function (msg) {
+      running = false; clearTimeout(timer); clearInterval(tick);
+      box.classList.remove('is-running');
+      orb.style.transition = 'transform 1.2s ease'; orb.style.transform = 'scale(.62)';
+      orb.setAttribute('data-phase', '');
+      cue.textContent = msg; cnt.textContent = '';
+      go.textContent = 'Empezar';
+    };
+    var run = function (end) {
+      var i = 0;
+      var phase = function () {
+        if (!running) return;
+        if (Date.now() >= end && i % 4 === 0) { stop('Hecho. Respira normal y vuelve poco a poco.'); return; }
+        var k = i % 4, sec = t[k];
+        i++;
+        if (!sec) { phase(); return; }
+        cue.textContent = labels[k];
+        orb.setAttribute('data-phase', k);
+        orb.style.transition = 'transform ' + sec + 's ' + (k === 0 || k === 2 ? 'cubic-bezier(.45,.05,.55,.95)' : 'linear');
+        if (k === 0) orb.style.transform = 'scale(1)';
+        if (k === 2) orb.style.transform = 'scale(.62)';
+        var left = sec; cnt.textContent = left;
+        clearInterval(tick);
+        tick = setInterval(function () { left--; cnt.textContent = left > 0 ? left : ''; }, 1000);
+        timer = setTimeout(phase, sec * 1000);
+      };
+      phase();
+    };
+    go.addEventListener('click', function () {
+      if (running) { stop('En pausa. Pulsa empezar para seguir.'); return; }
+      running = true; box.classList.add('is-running'); go.textContent = 'Parar';
+      cue.textContent = 'Prepárate…'; cnt.textContent = '';
+      orb.style.transition = 'transform .6s ease'; orb.style.transform = 'scale(.62)';
+      var end = Date.now() + Number(minSel.value) * 60000;
+      timer = setTimeout(function () { run(end); }, 1500);
+    });
+    orb.style.transform = 'scale(.62)';
+  });
+
+  /* ---------- writing question: today's is server-rendered; offer another on request ---------- */
+  $$('[data-questions]').forEach(function (box) {
+    var list; try { list = JSON.parse(box.getAttribute('data-questions')); } catch (e) { return; }
+    var el = $('[data-question]', box), btn = $('[data-question-next]', box);
+    btn.hidden = false;
+    btn.addEventListener('click', function () {
+      var cur = el.textContent, q = cur;
+      while (q === cur && list.length > 1) q = list[Math.floor(Math.random() * list.length)];
+      el.classList.remove('is-new'); void el.offsetWidth; el.textContent = q; el.classList.add('is-new');
+    });
+  });
 })();

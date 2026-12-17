@@ -4,6 +4,7 @@ defined( 'ABSPATH' ) || exit;
 require_once LUNA_DIR . 'includes/practica/moon.php';
 require_once LUNA_DIR . 'includes/practica/rituales.php';
 require_once LUNA_DIR . 'includes/practica/view-rituales.php';
+require_once LUNA_DIR . 'includes/practica/desarrollo.php';
 
 /**
  * "Espiritualidad práctica" sections under /espiritualidad-practica/<section>/, rendered inside the site theme
@@ -12,7 +13,7 @@ require_once LUNA_DIR . 'includes/practica/view-rituales.php';
 class Luna_Practica {
 
 	const HUB      = 'espiritualidad-practica';
-	const SECTIONS = array( 'rituales' );
+	const SECTIONS = array( 'rituales', 'desarrollo-personal' );
 
 	public static function init() {
 		add_action( 'init', array( __CLASS__, 'add_rewrite' ) );
@@ -67,6 +68,9 @@ class Luna_Practica {
 		$path    = trim( strtolower( (string) get_query_var( 'luna_pr_path' ) ), '/' );
 		if ( 'rituales' === $section ) {
 			return luna_rituales_route( $path );
+		}
+		if ( 'desarrollo-personal' === $section ) {
+			return luna_dp_route( $path );
 		}
 		return null;
 	}
@@ -144,7 +148,7 @@ class Luna_Practica {
 
 	public static function sitemap_urls() {
 		$urls = array();
-		foreach ( luna_rituales_paths() as $p ) {
+		foreach ( array_merge( luna_rituales_paths(), luna_dp_paths() ) as $p ) {
 			$urls[] = self::url( $p );
 		}
 		$app = home_url( '/' . LUNA_BASE . '/' );
