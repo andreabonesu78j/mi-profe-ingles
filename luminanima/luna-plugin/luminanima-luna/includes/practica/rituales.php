@@ -112,6 +112,7 @@ function luna_rituales() {
 			'tips'     => array( 'Mejor un cajón terminado que una habitación a medias.', 'Lleva la bolsa de donaciones al coche o a la entrada hoy mismo, para que salga de casa.' ),
 		),
 		'intencion'        => array(
+			'promo_key' => 'habitos', // small daily steps for the intention
 			'phase'    => null,
 			'name'     => 'Ritual de intención',
 			'title'    => 'Ritual de intención de 5 minutos (para cualquier día)',

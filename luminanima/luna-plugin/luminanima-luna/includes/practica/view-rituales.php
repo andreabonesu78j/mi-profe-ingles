@@ -424,6 +424,7 @@ function luna_rituales_render_calendar( $page ) {
 	<p class="lp-muted lp-small">Los nombres de las lunas llenas (Luna del Lobo, Luna de Fresa…) son nombres tradicionales de origen norteamericano que hoy se usan en todo el mundo. Las fases están calculadas con fórmulas astronómicas (precisión de un par de minutos).</p>
 	<?php
 	echo Luna_Shop::promo( 'pack' ); // phpcs:ignore WordPress.Security.EscapeOutput
+	echo Luna_Shop::promo( 'habitos' ); // phpcs:ignore WordPress.Security.EscapeOutput
 	echo luna_pr_tarot_cta(); // phpcs:ignore WordPress.Security.EscapeOutput
 	return ob_get_clean();
 }

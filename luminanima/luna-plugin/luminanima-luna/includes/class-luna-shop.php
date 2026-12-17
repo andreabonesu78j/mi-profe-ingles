@@ -29,6 +29,8 @@ class Luna_Shop {
 		'consciente' => 'LUM-PACK-ANO-CONSCIENTE',
 		'naturaleza' => 'LUM-PACK-NATURALEZA',
 		'biblioteca' => 'LUM-BIBLIOTECA',
+		'habitos'    => 'LUM-TRACKER-HABITOS-2027',
+		'nino'       => 'LUM-CUADERNO-NINO-INTERIOR',
 	);
 
 	public static function init() {
@@ -242,7 +244,9 @@ class Luna_Shop {
 			'calma'      => array( 'Respirar mejor, dormir mejor', 'La <strong>Guía de Calma</strong> en PDF: cuatro respiraciones paso a paso, pausas de un minuto, una rutina para la noche, ejercicios para cuando la cabeza no para y un diario de sueño de 4 semanas.' ),
 			'consciente' => array( 'Un año con más calma e intención', 'El <strong>Pack Año Consciente 2027</strong>: Kit Visión, Diario de Gratitud, Cuaderno de Amor Propio y Guía de Calma. Cuatro guías en PDF por 27,90 € en lugar de 41,60 €.' ),
 			'naturaleza' => array( 'La naturaleza, todo el año', 'El <strong>Pack Magia de la Naturaleza</strong>: La Rueda del Año y El Pequeño Pueblo juntos, por 18,90 € en lugar de 24,80 €.' ),
-			'biblioteca' => array( 'Todas las guías en una', 'La <strong>Biblioteca Luminanima</strong>: las 13 guías en PDF, de los rituales lunares a la Guía de Calma, más de 390 páginas por 49,90 € en lugar de 129,70 €.' ),
+			'biblioteca' => array( 'Todas las guías en una', 'La <strong>Biblioteca Luminanima</strong>: las 15 guías en PDF, de los rituales lunares al cuaderno de la niña o el niño interior, más de 440 páginas por 49,90 € en lugar de 147,50 €.' ),
+			'habitos'    => array( 'Pequeños pasos al ritmo de la luna', 'El <strong>Tracker de Hábitos Lunar 2027</strong> en PDF: una hoja por mes con las lunas ya marcadas, 40 ideas de hábitos pequeños, intención en luna nueva y repaso en luna llena.' ),
+			'nino'       => array( 'Escucha a la niña o el niño que fuiste', 'El cuaderno <strong>Tu niña o niño interior</strong> en PDF: 21 días con un ejercicio, una pregunta y una frase para cada día, un kit de calma, tu lista de juego y tarjetas para recortar.' ),
 			'anonuevo'   => array( 'Cierra el año con calma', 'La guía <strong>Año Nuevo 2027</strong> en PDF: el ritual completo de cierre y nuevo comienzo, del 21 de diciembre al 6 de enero, con hojas para escribir y las 12 intenciones del año.' ),
 		);
 		list( $title, $text ) = $copy[ $key ];
