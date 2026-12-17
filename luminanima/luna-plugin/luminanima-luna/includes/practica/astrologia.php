@@ -121,7 +121,7 @@ function luna_astro_render_index( $page ) {
 	</section>
 	<?php
 	echo luna_pr_faq_html( luna_astro_faq() ); // phpcs:ignore WordPress.Security.EscapeOutput
-	echo Luna_Shop::promo( 'tarot' ); // phpcs:ignore WordPress.Security.EscapeOutput
+	echo Luna_Shop::promo( 'astropack' ); // phpcs:ignore WordPress.Security.EscapeOutput
 	return ob_get_clean();
 }
 
@@ -212,7 +212,7 @@ function luna_astro_render_calc( $page ) {
 	<?php
 	echo luna_pr_faq_html( luna_astro_faq() ); // phpcs:ignore WordPress.Security.EscapeOutput
 	echo '<section class="lp-section"><h2>Los 12 signos</h2>' . luna_astro_signs_grid() . '</section>'; // phpcs:ignore WordPress.Security.EscapeOutput
-	echo Luna_Shop::promo( 'tarot' ); // phpcs:ignore WordPress.Security.EscapeOutput
+	echo Luna_Shop::promo( 'cartanatal' ); // phpcs:ignore WordPress.Security.EscapeOutput
 	return ob_get_clean();
 }
 
@@ -277,6 +277,6 @@ function luna_astro_render_sign( $page ) {
 	<section class="lp-section"><h2>Los otros signos</h2><?php echo luna_astro_signs_grid( $page['slug'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?></section>
 	<p class="lp-note">La astrología es, para nosotros, un lenguaje simbólico para conocerte y reflexionar, no una forma de predecir el futuro.</p>
 	<?php
-	echo Luna_Shop::promo( 'tarot' ); // phpcs:ignore WordPress.Security.EscapeOutput
+	echo Luna_Shop::promo( 'signos' ); // phpcs:ignore WordPress.Security.EscapeOutput
 	return ob_get_clean();
 }

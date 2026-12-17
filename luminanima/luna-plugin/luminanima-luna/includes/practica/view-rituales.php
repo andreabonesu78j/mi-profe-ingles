@@ -425,6 +425,7 @@ function luna_rituales_render_calendar( $page ) {
 	<?php
 	echo Luna_Shop::promo( 'pack' ); // phpcs:ignore WordPress.Security.EscapeOutput
 	echo Luna_Shop::promo( 'habitos' ); // phpcs:ignore WordPress.Security.EscapeOutput
+	echo Luna_Shop::promo( 'agenda' ); // phpcs:ignore WordPress.Security.EscapeOutput
 	echo luna_pr_tarot_cta(); // phpcs:ignore WordPress.Security.EscapeOutput
 	return ob_get_clean();
 }
