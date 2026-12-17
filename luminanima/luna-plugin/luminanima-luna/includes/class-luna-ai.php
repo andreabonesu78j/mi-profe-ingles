@@ -156,4 +156,47 @@ TXT;
 		}
 		return $base + array( 'status' => 'failed', 'error' => 'parse' );
 	}
+
+	/**
+	 * One structured-output call for site content (weekly horoscope). Returns array( 'status', 'data', 'cost' ).
+	 */
+	public static function json( $system, $user, $schema, $model = self::MODEL_PAID, $effort = 'low', $max_tokens = 8000 ) {
+		if ( ! self::has_key() ) {
+			return array( 'status' => 'failed', 'error' => 'no_key' );
+		}
+		try {
+			$message = self::client()->messages->create(
+				model: $model,
+				maxTokens: $max_tokens,
+				system: array(
+					array( 'type' => 'text', 'text' => $system, 'cacheControl' => array( 'type' => 'ephemeral' ) ),
+				),
+				messages: array(
+					array( 'role' => 'user', 'content' => $user ),
+				),
+				outputConfig: array(
+					'effort' => $effort,
+					'format' => array( 'type' => 'json_schema', 'schema' => $schema ),
+				),
+			);
+		} catch ( \Throwable $e ) {
+			error_log( 'Luminanima AI error: ' . get_class( $e ) . ' ' . $e->getMessage() );
+			return array( 'status' => 'failed', 'error' => 'api' );
+		}
+		$u    = $message->usage;
+		$p    = self::PRICES[ $model ] ?? array( 0, 0, 0 );
+		$cost = ( ( (int) $u->inputTokens + (int) ( $u->cacheCreationInputTokens ?? 0 ) ) * $p[0] + (int) $u->outputTokens * $p[1] + (int) ( $u->cacheReadInputTokens ?? 0 ) * $p[2] ) / 1e6;
+		if ( 'end_turn' !== $message->stopReason ) {
+			return array( 'status' => 'failed', 'error' => (string) $message->stopReason, 'cost' => $cost );
+		}
+		foreach ( $message->content as $block ) {
+			if ( 'text' === $block->type ) {
+				$data = json_decode( $block->text, true );
+				if ( is_array( $data ) ) {
+					return array( 'status' => 'done', 'data' => $data, 'cost' => $cost );
+				}
+			}
+		}
+		return array( 'status' => 'failed', 'error' => 'parse', 'cost' => $cost );
+	}
 }

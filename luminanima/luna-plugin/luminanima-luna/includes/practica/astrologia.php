@@ -68,8 +68,8 @@ function luna_astro_glyph( $g ) {
 	return '<span class="la-glyph" aria-hidden="true">' . esc_html( $g ) . "\u{FE0E}</span>";
 }
 
-function luna_astro_signs_grid( $current = '' ) {
-	$base = Luna_Practica::url( 'astrologia' );
+function luna_astro_signs_grid( $current = '', $section = 'astrologia' ) {
+	$base = Luna_Practica::url( $section );
 	$out  = '<div class="la-signs">';
 	foreach ( luna_astro_signs() as $slug => $s ) {
 		if ( $slug === $current ) {

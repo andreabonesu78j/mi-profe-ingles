@@ -130,3 +130,17 @@
 	.la-w-sign { fill: #111; }
 	.la-seg, .la-w-planet { opacity: 1 !important; animation: none !important; }
 }
+
+/* ---------- Horóscopo semanal ---------- */
+.lh-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+.lh-card { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 18px 18px 16px; border-radius: 18px; background: #fff; border: 1px solid var(--lp-line); border-top: 4px solid var(--la-c); text-decoration: none; color: inherit; overflow: hidden; transition: transform .25s, box-shadow .25s; }
+.lh-card::after { content: ""; position: absolute; right: -40px; top: -40px; width: 140px; height: 140px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--la-c) 22%, transparent), transparent 70%); pointer-events: none; }
+.lh-card:hover, .lh-card:focus-visible { transform: translateY(-3px); box-shadow: var(--lb-shadow); }
+.lh-head { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; }
+.lh-head .la-glyph { grid-row: span 2; font-size: 34px; color: var(--la-c); line-height: 1; }
+.lh-head strong { font-family: var(--lb-serif); font-size: 1.25rem; font-weight: 500; }
+.lh-head small { font-size: .78rem; color: var(--lp-muted); }
+.lh-teaser { font-size: .95rem; line-height: 1.55; flex: 1; }
+.lh-card .lp-link { font-size: .9rem; }
+.lh-advice { font-family: var(--lb-serif); font-style: italic; font-size: clamp(1.25rem, 2.6vw, 1.6rem); line-height: 1.4; margin: 4px 0 0; }
+@media (prefers-reduced-motion: reduce) { .lh-card { transition: none; } .lh-card:hover { transform: none; } }
