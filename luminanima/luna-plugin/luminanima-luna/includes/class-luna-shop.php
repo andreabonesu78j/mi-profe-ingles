@@ -146,7 +146,7 @@ class Luna_Shop {
 		$path = '/' . trim( (string) parse_url( $uri, PHP_URL_PATH ), '/' ) . '/'; // phpcs:ignore WordPress.WP.AlternativeFunctions
 		$home = trim( (string) parse_url( (string) get_option( 'home' ), PHP_URL_PATH ), '/' ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 		// Plain slugs only (no permalink filters, so nothing can call back into the maintenance plugin).
-		$slugs = array( 'tienda', 'shop' );
+		$slugs = array( 'tienda', 'shop', 'aviso-legal', 'contacto', 'cookie-policy-eu', 'derecho-de-desistimiento', 'preguntas-frecuentes', 'privacidad', 'terminos-y-condiciones', 'envios-y-devoluciones' );
 		$ids   = array( 'woocommerce_shop_page_id', 'woocommerce_cart_page_id', 'woocommerce_checkout_page_id', 'woocommerce_myaccount_page_id', 'woocommerce_terms_page_id', 'woocommerce_refund_returns_page_id', 'wp_page_for_privacy_policy' );
 		foreach ( $ids as $opt ) {
 			$id = (int) get_option( $opt );
