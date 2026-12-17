@@ -132,6 +132,7 @@ a.lb-path:hover .lb-icon { transform: scale(1.08) rotate(-4deg); }
 .lb-path-go { margin-top: 4px; font-weight: 700; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--lb-gold-dark); }
 .lb-path.is-soon { opacity: .72; }
 .lb-soon { display: inline-block; vertical-align: middle; margin-left: 6px; padding: 2px 9px; border-radius: 99px; background: rgba(214, 175, 91, .16); color: var(--lb-gold-dark); font: 700 .62rem/1.6 Manrope, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+@media (min-width: 1100px) { .lb-paths { grid-template-columns: repeat(4, minmax(0, 1fr)); } .lb-path-arch { height: 150px; } }
 @media (max-width: 900px) { .lb-paths { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .lb-paths { grid-template-columns: 1fr; } .lb-path-arch { height: 140px; } }
 
@@ -196,3 +197,14 @@ body.lb-hub main .wp-block-group.has-global-padding:first-child { padding-top: 0
 	.lb-breath-timer { grid-column: 1; grid-row: 2; align-self: start; }
 	.lb-breath-panel { grid-column: 2; grid-row: 1 / span 2; }
 }
+
+/* ---------- meditation timer ---------- */
+.lb-med .lb-med-time { font-size: clamp(34px, 5vw, 52px); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.lb-med .lb-breath-count { letter-spacing: .08em; font-size: 14px; bottom: 6%; }
+.lb-med-orb { transform: scale(.78); transition: transform 1.2s ease; }
+.lb-med.is-med-running .lb-med-orb { animation: lb-med-pulse 10s ease-in-out infinite; }
+@keyframes lb-med-pulse { 0%, 100% { transform: scale(.74); } 50% { transform: scale(.86); } }
+.lb-med-opts { flex-direction: column; align-items: stretch; gap: 10px; }
+.lb-med-opts label { justify-content: space-between; }
+.lb-med-opts select { min-width: 190px; }
+@media (prefers-reduced-motion: reduce) { .lb-med.is-med-running .lb-med-orb { animation: none; } }

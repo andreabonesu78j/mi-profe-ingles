@@ -215,7 +215,7 @@
     var mmss = function (ms) { var s = Math.max(0, Math.round(ms / 1000)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); };
     var paint = function () {
       var d = done + (running && startAt ? Date.now() - startAt : 0);
-      leftEl.textContent = mmss(total - d); elEl.textContent = mmss(d); cyEl.textContent = cycles;
+      leftEl.textContent = mmss(total - d); elEl.textContent = mmss(Math.floor(d / 1000) * 1000); cyEl.textContent = cycles;
       if (bar) bar.style.strokeDashoffset = String(100 - Math.min(100, d / total * 100));
       return d;
     };
@@ -280,6 +280,87 @@
       timer = setTimeout(function () { startAt = Date.now(); clock = setInterval(paint, 250); phase(); }, 1500);
     });
     orb.style.transform = 'scale(.62)';
+    setTotal();
+  });
+
+  /* ---------- meditation timer: a soft bowl-like bell made with Web Audio, no sound files ---------- */
+  var actx = null;
+  var bell = function (times) {
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === 'suspended') actx.resume();
+    } catch (e) { return; }
+    for (var n = 0; n < times; n++) {
+      var t0 = actx.currentTime + 0.05 + n * 2.6;
+      [[392, 0.32, 7], [392 * 2.76, 0.11, 4], [392 * 5.4, 0.05, 2.2], [394.5, 0.12, 7]].forEach(function (p) {
+        var o = actx.createOscillator(), g = actx.createGain();
+        o.type = 'sine'; o.frequency.value = p[0];
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(p[1], t0 + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + p[2]);
+        o.connect(g); g.connect(actx.destination); o.start(t0); o.stop(t0 + p[2] + 0.1);
+      });
+    }
+  };
+  $$('[data-medtimer]').forEach(function (box) {
+    var big = $('[data-med-big]', box), cue = $('[data-med-cue]', box), bar = $('[data-med-bar]', box);
+    var leftEl = $('[data-med-left]', box), elEl = $('[data-med-elapsed]', box), bellEl = $('[data-med-bells]', box);
+    var minSel = $('[data-med-min]', box), everySel = $('[data-med-every]', box), endSel = $('[data-med-end]', box);
+    var go = $('[data-med-go]', box), resetBtn = $('[data-med-reset]', box), test = $('[data-med-test]', box);
+    var total = 0, done = 0, startAt = 0, clock = null, running = false, rung = 0, lock = null, last = 0;
+    var mmss = function (ms) { var s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); };
+    var elapsed = function () { return done + (running && startAt ? Date.now() - startAt : 0); };
+    var wake = function (on) {
+      try {
+        if (on && navigator.wakeLock && !lock) navigator.wakeLock.request('screen').then(function (l) { lock = l; }).catch(function () {});
+        if (!on && lock) { lock.release(); lock = null; }
+      } catch (e) {}
+    };
+    var paint = function () {
+      var d = Math.min(elapsed(), total);
+      big.textContent = mmss(total - d); leftEl.textContent = mmss(total - d); elEl.textContent = mmss(d);
+      bellEl.textContent = rung;
+      if (bar) bar.style.strokeDashoffset = String(100 - Math.min(100, d / total * 100));
+      return d;
+    };
+    var setTotal = function () { total = Number(minSel.value) * 60000; paint(); };
+    var stop = function () {
+      clearInterval(clock);
+      if (startAt) { done += Date.now() - startAt; startAt = 0; }
+      running = false; box.classList.remove('is-running', 'is-med-running'); wake(false);
+    };
+    var ring = function (n) { if (n > 0) { bell(n); rung += n; } };
+    var tickFn = function () {
+      var d = paint(), every = Number(everySel.value) * 60000;
+      if (d >= total) {
+        stop(); ring(Number(endSel.value)); paint();
+        cue.textContent = 'Hecho. Quédate un momento y vuelve despacio.'; go.textContent = 'Empezar'; resetBtn.hidden = false;
+        box.setAttribute('data-finished', '1');
+        return;
+      }
+      if (every && Math.floor(d / every) > Math.floor(last / every)) {
+        ring(1); cue.textContent = 'Vuelve a tu ancla';
+        setTimeout(function () { if (running) cue.textContent = 'Meditando…'; }, 6000);
+      }
+      last = d;
+    };
+    var reset = function () {
+      stop(); done = 0; rung = 0; last = 0; box.removeAttribute('data-finished'); setTotal();
+      cue.textContent = 'Pulsa empezar'; go.textContent = 'Empezar'; resetBtn.hidden = true;
+    };
+    minSel.addEventListener('change', reset);
+    resetBtn.addEventListener('click', reset);
+    test.addEventListener('click', function () { bell(1); });
+    go.addEventListener('click', function () {
+      if (running) { stop(); paint(); cue.textContent = 'En pausa'; go.textContent = 'Seguir'; resetBtn.hidden = false; return; }
+      if (box.getAttribute('data-finished')) reset();
+      var fresh = !done;
+      running = true; box.classList.add('is-running', 'is-med-running'); go.textContent = 'Pausar'; resetBtn.hidden = false; wake(true);
+      if (fresh) ring(1);
+      cue.textContent = 'Meditando…';
+      startAt = Date.now(); clock = setInterval(tickFn, 250);
+    });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && running) { tickFn(); wake(true); } });
     setTotal();
   });
 

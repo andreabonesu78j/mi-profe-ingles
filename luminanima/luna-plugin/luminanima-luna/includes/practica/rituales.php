@@ -35,6 +35,7 @@ function luna_rituales() {
 			'tips'     => array( 'Si no sabes qué escribir, empieza por cómo quieres sentirte, no por lo que quieres conseguir.', 'Tres intenciones son suficientes. Si escribes diez, ninguna tendrá espacio.', 'Vuelve a leerlas en el cuarto creciente para ver cómo van.' ),
 		),
 		'cuarto-creciente' => array(
+			'promo_key' => 'cristales', // candle and stone for the growing moon
 			'phase'    => 1,
 			'name'     => 'Cuarto creciente',
 			'title'    => 'Ritual de cuarto creciente: dar el primer paso',

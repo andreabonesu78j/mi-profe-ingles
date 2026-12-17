@@ -34,6 +34,9 @@ class Luna_Shop {
 		'tarot'      => 'LUM-CUADERNO-TAROT',
 		'suenos'     => 'LUM-DIARIO-SUENOS',
 		'sombra'     => 'LUM-CUADERNO-LUZ-SOMBRA',
+		'meditaciones' => 'LUM-CUADERNO-MEDITACIONES',
+		'afirmaciones' => 'LUM-DIARIO-AFIRMACIONES',
+		'cristales'    => 'LUM-GUIA-CRISTALES-VELAS',
 	);
 
 	public static function init() {
@@ -247,10 +250,13 @@ class Luna_Shop {
 			'calma'      => array( 'Respirar mejor, dormir mejor', 'La <strong>Guía de Calma</strong> en PDF: cuatro respiraciones paso a paso, pausas de un minuto, una rutina para la noche, ejercicios para cuando la cabeza no para y un diario de sueño de 4 semanas.' ),
 			'consciente' => array( 'Un año con más calma e intención', 'El <strong>Pack Año Consciente 2027</strong>: Kit Visión, Diario de Gratitud, Cuaderno de Amor Propio y Guía de Calma. Cuatro guías en PDF por 27,90 € en lugar de 41,60 €.' ),
 			'naturaleza' => array( 'La naturaleza, todo el año', 'El <strong>Pack Magia de la Naturaleza</strong>: La Rueda del Año y El Pequeño Pueblo juntos, por 18,90 € en lugar de 24,80 €.' ),
-			'biblioteca' => array( 'Todas las guías en una', 'La <strong>Biblioteca Luminanima</strong>: las 18 guías en PDF, de los rituales lunares al Cuaderno de Tarot, más de 570 páginas por 49,90 € en lugar de 181,20 €.' ),
+			'biblioteca' => array( 'Todas las guías en una', 'La <strong>Biblioteca Luminanima</strong>: las 21 guías en PDF, de los rituales lunares a las meditaciones guiadas, más de 660 páginas por 59,90 € en lugar de 210,90 €.' ),
 			'tarot'      => array( 'Aprende tarot escribiendo', 'El <strong>Cuaderno de Tarot para principiantes</strong> en PDF: las 78 cartas con su imagen, sus claves y una pregunta para escribir, seis tiradas sencillas y un reto de 22 días.' ),
 			'suenos'     => array( 'Lo que la noche te cuenta', 'El <strong>Diario de Sueños</strong> en PDF: trucos para recordar lo que sueñas, 30 símbolos frecuentes, tu propio diccionario y una página para cada sueño durante 30 noches.' ),
 			'sombra'     => array( 'Conoce tu lado oculto', 'El cuaderno <strong>Luz y sombra</strong> en PDF: 30 preguntas para ver, comprender y abrazar lo que escondes, el ejercicio del espejo y tus dones escondidos.' ),
+			'meditaciones' => array( 'Medita con tu propia voz', 'El <strong>Cuaderno de Meditaciones guiadas</strong> en PDF: 12 guiones para leer o grabar, de la respiración ancla a la luna llena, con un reto de 30 días y diario.' ),
+			'afirmaciones' => array( 'Háblate con más cariño', 'El <strong>Diario de Afirmaciones</strong> en PDF: cómo escribir frases que te creas, 120 afirmaciones en 10 temas, 30 días de práctica y 32 tarjetas para recortar.' ),
+			'cristales'    => array( 'Una llama y una piedra', 'La <strong>Guía de Cristales y Velas</strong> en PDF: el significado tradicional de 12 colores y 16 cristales, seguridad con el fuego y 8 rituales sencillos.' ),
 			'habitos'    => array( 'Pequeños pasos al ritmo de la luna', 'El <strong>Tracker de Hábitos Lunar 2027</strong> en PDF: una hoja por mes con las lunas ya marcadas, 40 ideas de hábitos pequeños, intención en luna nueva y repaso en luna llena.' ),
 			'nino'       => array( 'Escucha a la niña o el niño que fuiste', 'El cuaderno <strong>Tu niña o niño interior</strong> en PDF: 21 días con un ejercicio, una pregunta y una frase para cada día, un kit de calma, tu lista de juego y tarjetas para recortar.' ),
 			'anonuevo'   => array( 'Cierra el año con calma', 'La guía <strong>Año Nuevo 2027</strong> en PDF: el ritual completo de cierre y nuevo comienzo, del 21 de diciembre al 6 de enero, con hojas para escribir y las 12 intenciones del año.' ),

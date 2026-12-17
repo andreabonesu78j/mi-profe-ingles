@@ -91,6 +91,8 @@ class Luna_Hub {
 			'luna'     => '<path d="M31 9a15 15 0 1 0 8 26 12 12 0 1 1-8-26z"/><path d="M36 12l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z"/>',
 			'zodiaco'  => '<circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="10"/><path d="M24 7v7M24 34v7M7 24h7M34 24h7M12 12l5 5M31 31l5 5M12 36l5-5M31 17l5-5"/>',
 			'estrella' => '<path d="M24 6l3.6 9.6L37 16l-7.4 6.2L32 32l-8-5.4L16 32l2.4-9.8L11 16l9.4-.4z"/><path d="M10 36l2 4M38 36l-2 4M24 38v4"/>',
+			'libro'    => '<path d="M24 14c-5-3-11-4-16-3v24c5-1 11 0 16 3 5-3 11-4 16-3V11c-5-1-11 0-16 3z"/><path d="M24 14v24"/>',
+			'loto'     => '<path d="M24 38c-6-4-9-9-9-15 4 1 7 4 9 8 2-4 5-7 9-8 0 6-3 11-9 15z"/><path d="M24 31c-2-5-2-11 0-17 2 6 2 12 0 17z"/><path d="M15 26c-4-1-7 0-9 2 3 4 9 7 18 10M33 26c4-1 7 0 9 2-3 4-9 7-18 10"/>',
 			'hoja'     => '<path d="M12 36C12 18 22 10 38 10c0 16-8 26-26 26z"/><path d="M12 36L28 20"/>',
 		);
 		return '<svg class="lb-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">' . $paths[ $name ] . '</svg>';
@@ -106,6 +108,8 @@ class Luna_Hub {
 			array( 'estrella', 'Horóscopo', 'Tu signo cada semana, con ideas para el amor, el trabajo y el bienestar.', '' ),
 			array( 'zodiaco', 'Astrología', 'Tu carta natal explicada con palabras claras: Sol, Luna y ascendente.', '' ),
 			array( 'hoja', 'Desarrollo personal', 'Prácticas cortas de escritura, respiración y gratitud para bajar el ritmo.', $b . 'espiritualidad-practica/desarrollo-personal/' ),
+			array( 'loto', 'Meditación', 'Un temporizador con campana y ocho meditaciones guiadas: para empezar, dormir, calmarte y más.', $b . 'espiritualidad-practica/meditacion/' ),
+			array( 'libro', 'Guías imprimibles', 'Cuadernos y guías en PDF para rituales, tarot, sueños y bienestar. Descarga inmediata.', $b . 'categoria-producto/tarot-y-espiritualidad/' ),
 		);
 		ob_start();
 		?>
