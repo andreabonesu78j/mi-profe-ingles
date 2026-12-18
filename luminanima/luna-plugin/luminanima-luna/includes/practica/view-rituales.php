@@ -230,6 +230,7 @@ function luna_rituales_render_index( $page ) {
 	echo luna_pr_faq_html( luna_rituales_faq() ); // phpcs:ignore WordPress.Security.EscapeOutput
 	echo Luna_Shop::promo( 'guia' ); // phpcs:ignore WordPress.Security.EscapeOutput
 	echo Luna_Shop::promo( 'biblioteca' ); // phpcs:ignore WordPress.Security.EscapeOutput
+	echo Luna_Shop::promo( 'runas' ); // phpcs:ignore WordPress.Security.EscapeOutput
 	echo luna_pr_tarot_cta(); // phpcs:ignore WordPress.Security.EscapeOutput
 	return ob_get_clean();
 }

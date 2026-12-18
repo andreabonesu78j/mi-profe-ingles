@@ -122,6 +122,7 @@ function luna_astro_render_index( $page ) {
 	<?php
 	echo luna_pr_faq_html( luna_astro_faq() ); // phpcs:ignore WordPress.Security.EscapeOutput
 	echo Luna_Shop::promo( 'astropack' ); // phpcs:ignore WordPress.Security.EscapeOutput
+	echo Luna_Shop::promo( 'numero' ); // phpcs:ignore WordPress.Security.EscapeOutput
 	return ob_get_clean();
 }
 

@@ -48,6 +48,9 @@ class Luna_Shop {
 		'horo2027'     => 'LUM-HOROSCOPO-2027',
 		'mercurio'     => 'LUM-MERCURIO-RETRO-2027',
 		'compat'       => 'LUM-COMPATIBILIDAD-SIGNOS',
+		'numero'       => 'LUM-NUMEROLOGIA-2027',
+		'runas'        => 'LUM-GUIA-RUNAS',
+		'tiradas'      => 'LUM-TIRADAS-TAROT',
 	);
 
 	public static function init() {
@@ -268,7 +271,7 @@ class Luna_Shop {
 			'calma'      => array( 'Respirar mejor, dormir mejor', 'La <strong>Guía de Calma</strong> en PDF: cuatro respiraciones paso a paso, pausas de un minuto, una rutina para la noche, ejercicios para cuando la cabeza no para y un diario de sueño de 4 semanas.' ),
 			'consciente' => array( 'Un año con más calma e intención', 'El <strong>Pack Año Consciente 2027</strong>: Kit Visión, Diario de Gratitud, Cuaderno de Amor Propio y Guía de Calma. Cuatro guías en PDF por 27,90 € en lugar de 41,60 €.' ),
 			'naturaleza' => array( 'La naturaleza, todo el año', 'El <strong>Pack Magia de la Naturaleza</strong>: La Rueda del Año y El Pequeño Pueblo juntos, por 18,90 € en lugar de 24,80 €.' ),
-			'biblioteca' => array( 'Todas las guías en una', 'La <strong>Biblioteca Luminanima</strong>: las 30 guías en PDF, de los rituales lunares a la astrología, más de 950 páginas por 69,90 € en lugar de 299,00 €.' ),
+			'biblioteca' => array( 'Todas las guías en una', 'La <strong>Biblioteca Luminanima</strong>: las 33 guías en PDF, de los rituales lunares a la astrología y el tarot, más de 1.050 páginas por 69,90 € en lugar de 327,70 €.' ),
 			'tarot'      => array( 'Aprende tarot escribiendo', 'El <strong>Cuaderno de Tarot para principiantes</strong> en PDF: las 78 cartas con su imagen, sus claves y una pregunta para escribir, seis tiradas sencillas y un reto de 22 días.' ),
 			'suenos'     => array( 'Lo que la noche te cuenta', 'El <strong>Diario de Sueños</strong> en PDF: trucos para recordar lo que sueñas, 30 símbolos frecuentes, tu propio diccionario y una página para cada sueño durante 30 noches.' ),
 			'sombra'     => array( 'Conoce tu lado oculto', 'El cuaderno <strong>Luz y sombra</strong> en PDF: 30 preguntas para ver, comprender y abrazar lo que escondes, el ejercicio del espejo y tus dones escondidos.' ),
@@ -283,6 +286,9 @@ class Luna_Shop {
 			'horo2027'     => array( 'Tu año 2027, mes a mes', 'El <strong>Horóscopo 2027</strong> en PDF: el año de los 12 signos, con amor, trabajo, bienestar, tus mejores meses y una tabla mes a mes con lunas y eclipses.' ),
 			'mercurio'     => array( 'Mercurio retrógrado, sin miedo', 'La guía <strong>Mercurio retrógrado 2027</strong> en PDF: las fechas exactas de los 3 periodos con horas de España y México, qué revisar y cómo lo vive cada signo.' ),
 			'compat'       => array( '¿Cómo os lleváis?', 'La guía <strong>Compatibilidad entre signos</strong> en PDF: las 78 parejas del zodiaco, con lo que os une, vuestro reto, un plan y la clave para entenderos.' ),
+			'numero'       => array( 'Tus números para 2027', 'La guía <strong>Numerología 2027</strong> en PDF: calcula tu número de vida y tu año personal, con el significado del 1 al 9, los números maestros y tus meses personales.' ),
+			'runas'        => array( 'Piedras que hablan', 'La guía <strong>Las runas</strong> en PDF: las 24 runas del futhark antiguo con su mensaje, cómo hacerlas a mano, cuatro tiradas y un diario rúnico.' ),
+			'tiradas'      => array( 'Una tirada para cada pregunta', 'La guía <strong>30 tiradas de tarot</strong> en PDF: amor, trabajo, decisiones, autoconocimiento, lunas y estaciones, la cruz celta y la herradura, con esquemas y espacio para escribir.' ),
 			'meditaciones' => array( 'Medita con tu propia voz', 'El <strong>Cuaderno de Meditaciones guiadas</strong> en PDF: 12 guiones para leer o grabar, de la respiración ancla a la luna llena, con un reto de 30 días y diario.' ),
 			'afirmaciones' => array( 'Háblate con más cariño', 'El <strong>Diario de Afirmaciones</strong> en PDF: cómo escribir frases que te creas, 120 afirmaciones en 10 temas, 30 días de práctica y 32 tarjetas para recortar.' ),
 			'cristales'    => array( 'Una llama y una piedra', 'La <strong>Guía de Cristales y Velas</strong> en PDF: el significado tradicional de 12 colores y 16 cristales, seguridad con el fuego y 8 rituales sencillos.' ),

@@ -458,6 +458,7 @@ function luna_dp_render_index( $page ) {
 	echo luna_pr_faq_html( luna_dp_faq() ); // phpcs:ignore WordPress.Security.EscapeOutput
 	echo Luna_Shop::promo( 'consciente' ); // phpcs:ignore WordPress.Security.EscapeOutput
 	echo Luna_Shop::promo( 'gratitud' ); // phpcs:ignore WordPress.Security.EscapeOutput
+	echo Luna_Shop::promo( 'tiradas' ); // phpcs:ignore WordPress.Security.EscapeOutput
 	echo luna_pr_tarot_cta(); // phpcs:ignore WordPress.Security.EscapeOutput
 	return ob_get_clean();
 }
