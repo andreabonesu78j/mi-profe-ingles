@@ -1,4 +1,4 @@
-// Biblioteca image with all 33 guides (69,90 €). Needs out/covers/<pdf-name>.png (page 1 at 110 dpi).
+// Biblioteca image with all 33 guides (79,90 €). Needs out/covers/<pdf-name>.png (page 1 at 110 dpi).
 const fs = require('fs');
 const path = require('path');
 const L = require('./lib');
@@ -28,7 +28,7 @@ const scenes = {
     <div class="tag" style="top:70px;font-size:72px;font-weight:300">Biblioteca <i>Luminanima</i></div>
     <div class="tag sub" style="top:185px">Las 33 guías PDF · más de 1.050 páginas</div>
     <div style="position:absolute;left:70px;right:70px;top:330px;display:flex;flex-wrap:wrap;justify-content:center;gap:40px 18px">${ALL30.map((n) => `<div style="width:140px;aspect-ratio:1/1.414;background:#251b3d url(${cv(n)}) center/${n.startsWith("calendario") ? "contain" : "cover"} no-repeat;border-radius:5px;box-shadow:0 14px 30px rgba(0,0,0,.45)"></div>`).join('')}</div>
-    <div class="badge" style="left:50%;transform:translateX(-50%);top:1400px;white-space:nowrap">TODAS LAS GUÍAS · 69,90 € EN LUGAR DE 327,70 €</div></div>`,
+    <div class="badge" style="left:50%;transform:translateX(-50%);top:1400px;white-space:nowrap">TODAS LAS GUÍAS · 79,90 € EN LUGAR DE 327,70 €</div></div>`,
 };
 (async () => {
   const { chromium } = require('playwright');
