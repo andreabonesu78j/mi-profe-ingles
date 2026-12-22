@@ -32,6 +32,11 @@ const MANUAL = {
   4: [0, 3.80, 7.80, 8.63, 10.52, 13.70, 15.81, 20.26, 22.45, 26.16, 28.5],
   5: [0, 2.86, 5.14, 8.25, 11.60, 14.34, 18.54, 21.12, 22.91],
 };
+const MANUAL2 = {
+  2: [0, 3.03, 5.67, 9.84, 10.64, 11.65, 12.69, 15.06, 19.72, 24.94],
+  4: [0, 4.11, 4.91, 6.96, 11.31, 13.47, 17.39, 20.19, 23.01, 25.29],
+  6: [0, 2.77, 4.45, 7.31, 10.13, 12.85, 15.78, 17.54, 19.30, 22.61, 27.01],
+};
 function timing(text, mp3, n) {
   const dur = duration(mp3), sil = silences(mp3);
   const sents = text.match(/[^.?]+[.?]+/g).map((s) => s.trim());
@@ -49,7 +54,8 @@ function timing(text, mp3, n) {
   let j = 0; for (let q = 1; q < m; q++) if (D[k - 1][q] < D[k - 1][j]) j = q;
   const pick = []; for (let i = k - 1; i >= 0; i--) { pick.unshift(sil[j].t - 0.08); j = Pv[i][j]; }
   let S = [0, ...pick];
-  if (LOTE === 1 && MANUAL[n] && MANUAL[n].length === sents.length) S = MANUAL[n].map((x, i) => (i ? x - 0.08 : 0));
+  const MAN = LOTE === 1 ? MANUAL : LOTE === 2 ? MANUAL2 : {};
+  if (MAN[n] && MAN[n].length === sents.length) S = MAN[n].map((x, i) => (i ? x - 0.08 : 0));
   S.push(dur);
   const chunks = [];
   sents.forEach((s, i) => {
