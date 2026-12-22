@@ -1,17 +1,20 @@
-// Monta los vídeos verticales (1080x1920, 30 fps) del lote 1 con la voz de Andrea.
-// Uso: node render.js [1-5]   → social/video/out/lote01-vN.mp4
+// Monta los vídeos verticales (1080x1920, 30 fps) con la voz de Andrea.
+// Uso: node render.js [n]            → lote 1: social/video/out/lote01-vN.mp4
+//      LOTE=2 node render.js [n]     → lote 2: voces-lote02.json, voz/lote02/vN.mp3, scenes-lote02.js
 // Imágenes propias: cartas de Pamela Colman Smith (1909, dominio público), mockups de las guías.
 const fs = require('fs');
 const path = require('path');
 const { execFileSync, spawn } = require('child_process');
 
 const ROOT = path.join(__dirname, '..', '..');
-const VOZ = path.join(__dirname, '..', 'voz');
+const LOTE = Number(process.env.LOTE || 1);
+const TAG = 'lote' + String(LOTE).padStart(2, '0');
+const VOZ = LOTE === 1 ? path.join(__dirname, '..', 'voz') : path.join(__dirname, '..', 'voz', TAG);
 const OUT = path.join(__dirname, 'out');
 fs.mkdirSync(OUT, { recursive: true });
 const F = (p) => 'file://' + path.join(ROOT, p);
 const FPS = 30, W = 1080, H = 1920;
-const SCRIPTS = JSON.parse(fs.readFileSync(path.join(__dirname, 'voces.json'), 'utf8'));
+const SCRIPTS = JSON.parse(fs.readFileSync(path.join(__dirname, LOTE === 1 ? 'voces.json' : `voces-${TAG}.json`), 'utf8'));
 
 function duration(mp3) {
   return parseFloat(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', mp3]).toString());
@@ -46,7 +49,7 @@ function timing(text, mp3, n) {
   let j = 0; for (let q = 1; q < m; q++) if (D[k - 1][q] < D[k - 1][j]) j = q;
   const pick = []; for (let i = k - 1; i >= 0; i--) { pick.unshift(sil[j].t - 0.08); j = Pv[i][j]; }
   let S = [0, ...pick];
-  if (MANUAL[n] && MANUAL[n].length === sents.length) S = MANUAL[n].map((x, i) => (i ? x - 0.08 : 0));
+  if (LOTE === 1 && MANUAL[n] && MANUAL[n].length === sents.length) S = MANUAL[n].map((x, i) => (i ? x - 0.08 : 0));
   S.push(dur);
   const chunks = [];
   sents.forEach((s, i) => {
@@ -101,7 +104,7 @@ function head(t,list){const h=list.find(h=>t>=h[0]&&t<h[1]);if(!h)return'';const
 </script>`;
 
 // Escenas: S = inicio de cada frase (y fin), en segundos. Devuelven HTML para el instante t.
-const SCENES = {
+const SCENES = LOTE !== 1 ? require(`./scenes-${TAG}.js`)(F) : {
   1: (S) => `function SCENE(t){const E=${S[S.length - 1]};let h='';
     h+=L(vis(t,-1,${S[2]}),'<div class="ab c" style="top:560px">'+grapes(470,t<${S[1]}?0:Math.floor(clamp((t-${S[1]})/(${S[2]}-${S[1]})*1.1)*12),20+10*Math.sin(t*3))+'</div>');
     h+=L(vis(t,${S[2]},${S[3]}),'<div class="ab mock" style="left:200px;top:470px;width:680px;height:962px;background-image:url(${F('productos/out/uv-04.png')});transform:scale('+(1+.04*(t-${S[2]}))+')"></div>');
@@ -155,7 +158,7 @@ async function make(n) {
   S[S.length - 1] = +end.toFixed(2);
   console.log(`v${n}`, T.sents.length, 'frases', S.join(' '));
   const html = PAGE + `<script>const CH=${JSON.stringify(T.chunks)};${SCENES[n](S)}</script>`;
-  const f = path.join(OUT, `v${n}.html`);
+  const f = path.join(OUT, `${TAG}-v${n}.html`);
   fs.writeFileSync(f, html);
   if (process.env.HTML_ONLY) return;
   const { chromium } = require('playwright');
@@ -165,7 +168,7 @@ async function make(n) {
   await p.evaluate(() => document.fonts.ready);
   await p.evaluate(() => window.render(0));
   await p.waitForTimeout(800);
-  const mp4 = path.join(OUT, `lote01-v${n}.mp4`);
+  const mp4 = path.join(OUT, `${TAG}-v${n}.mp4`);
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-', '-i', mp3,
     '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-af', 'apad', '-t', end.toFixed(2), '-movflags', '+faststart', mp4]);
   const frames = Math.ceil(end * FPS);
@@ -181,6 +184,6 @@ async function make(n) {
 }
 
 (async () => {
-  const which = process.argv[2] ? [Number(process.argv[2])] : [1, 2, 3, 4, 5];
+  const which = process.argv[2] ? [Number(process.argv[2])] : SCRIPTS.map((_, i) => i + 1);
   for (const n of which) await make(n);
 })();

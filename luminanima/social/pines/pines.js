@@ -1,5 +1,5 @@
 // Pines de Pinterest 1000x1500 a partir de los mockups de producto.
-// Uso: node pines.js   (salida en out/pin-NN.jpg)
+// Uso: node pines.js [pines-lote02.json]   (salida en out/<prefijo>-NN.jpg)
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
@@ -9,7 +9,9 @@ const F = (p) => 'file://' + path.join(ROOT, p);
 const OUT = path.join(__dirname, 'out');
 fs.mkdirSync(OUT, { recursive: true });
 
-const PINES = require('./pines.json');
+const SRC = process.argv[2] || 'pines.json';
+const PRE = SRC === 'pines.json' ? 'pin' : SRC.replace('.json', '');
+const PINES = require('./' + SRC);
 
 const html = (p) => `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:Literata;src:url(${F('productos/fonts/Literata72pt-Light.woff2')});font-weight:300}
@@ -35,7 +37,7 @@ h1 i{font-style:italic;font-weight:300;color:#e2c47c}
   const b = await chromium.launch();
   const pg = await b.newPage({ viewport: { width: 1000, height: 1500 } });
   for (const [i, p] of PINES.entries()) {
-    const f = path.join(OUT, `pin-${String(i + 1).padStart(2, '0')}.html`);
+    const f = path.join(OUT, `${PRE}-${String(i + 1).padStart(2, '0')}.html`);
     fs.writeFileSync(f, html(p));
     await pg.goto('file://' + f);
     await pg.evaluate(() => document.fonts.ready);
