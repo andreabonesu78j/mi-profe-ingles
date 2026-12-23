@@ -14,3 +14,13 @@ Cielo (efemérides de `productos/lib.js`): luna nueva 6 feb 15:56 UTC (09:56 CDM
 
 Guiones: `video/voces-lote03.json`. Textos: `video/textos-lote03.json`.
 Seguridad: vela nunca sola; eclipse solo con gafas homologadas; sin amarres en el vídeo de amor.
+
+## Programado (vidIQ, TikTok + Facebook, 20:00 CDMX)
+| Fecha | postId |
+|---|---|
+| 1 feb | 33ce701c-aee4-40a4-b677-6de80aa9e529 |
+| 5 feb | 4c612c69-e52f-49bc-8a55-ce2a649f9f19 |
+| 8 feb | 8dd6473f-7f61-4473-b63f-4ccffa2021e0 |
+| 11 feb | 6f3c7633-4d32-4f91-b056-2b7c902db9b6 |
+| 16 feb | fc68ea80-d83f-423c-876e-81a0f32fa763 |
+| 19 feb | 32b9aaae-56bf-4e1d-b90c-19d00c5695a8 |
