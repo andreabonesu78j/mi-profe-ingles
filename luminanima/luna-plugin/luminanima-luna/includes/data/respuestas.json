@@ -1,0 +1,226 @@
+{
+ "tagLabels": {
+  "delicado": "Delicado",
+  "spam": "Spam / estafa",
+  "insulto": "Insulto",
+  "critica": "Crítica"
+ },
+ "flags": [
+  {
+   "tag": "delicado",
+   "stop": true,
+   "re": "suicid|matarme|quitarme la vida|hacerme dano|no quiero vivir|no quiero seguir|quiero morir|me autolesion|me corto|me pega|me maltrat|maltrato|violencia|abus|depresion|ansiedad muy fuerte|enfermedad grave",
+   "note": "Comentario delicado: responde con cariño, sin vender nada. Si es urgente, contesta lo antes posible.",
+   "replies": [
+    "Gracias por contarlo, te mando un abrazo muy grande 🤍 No estás sola/o: en España puedes llamar al 024, en México a la Línea de la Vida (800 911 2000), y si es urgente al 112 o 911. Hablar con alguien de confianza también ayuda."
+   ]
+  },
+  {
+   "tag": "spam",
+   "stop": true,
+   "re": "escribeme al (privado|dm|whats)|whatsapp|wa\\.me|telegram|\\+?\\d[\\d ]{8,}|gana dinero|ganar dinero|inversion|bitcoin|cripto|forex|amarre|endulzamiento|brujo|chaman|trabajo espiritual|limpia a distancia|visita mi perfil|sigueme y te sigo|follow back|http",
+   "note": "Parece spam o una estafa (a veces suplantan a cuentas de tarot). No respondas: elimina o oculta el comentario y bloquea la cuenta.",
+   "replies": []
+  },
+  {
+   "tag": "insulto",
+   "stop": true,
+   "re": "idiota|estupid|imbecil|basura|pendej|\\bput[ao]s?\\b|mierda|asqueros",
+   "note": "Insulto: no discutas. Oculta o elimina el comentario.",
+   "replies": []
+  },
+  {
+   "tag": "critica",
+   "stop": false,
+   "re": "estafa|mentira|tonteria|farsa|charlatan|satan|demonio|pecado|diabol|no creo en|eso no existe|pseudociencia",
+   "replies": [
+    "Gracias por pasar 🤍 Aquí lo vemos como una herramienta para reflexionar, no para adivinar, y cada quien decide qué le sirve.",
+    "Respeto tu opinión 🤍 Para mí es un momento para pararme y pensar, nada más."
+   ]
+  }
+ ],
+ "intents": [
+  {
+   "re": "donde|link|enlace|como (lo )?(compro|consigo|descargo|obtengo)|precio|cuanto (cuesta|vale)|lo quiero|me interesa|info",
+   "replies": [
+    "Lo tienes en el enlace de mi perfil, en luminanima.com ✨ Son PDF: los descargas al momento.",
+    "¡Claro! Está en luminanima.com (enlace en el perfil). Si no lo encuentras, dime y te ayudo 🤍"
+   ]
+  },
+  {
+   "re": "fisico|imprim|papel|envio|enviais|mandan",
+   "replies": [
+    "Son PDF: los descargas al momento y los imprimes en casa o los usas en la tableta o el móvil 📄"
+   ]
+  },
+  {
+   "re": "leeme|lectura|me lees|consulta|tirada para mi|me haces una|puedes ver mi",
+   "replies": [
+    "De momento no hago lecturas personalizadas, pero tienes la carta del día gratis en la app Lumia Tarot (Google Play) ✨"
+   ]
+  },
+  {
+   "re": "baraja|mazo|cualquier (tarot|carta)|oraculo",
+   "replies": [
+    "¡Sí! Sirve con cualquier tarot, y también con una baraja de oráculo 🃏"
+   ]
+  },
+  {
+   "re": "volvera|me (daran|llamara|escribira)|va a volver|sera que|me quiere|me ama|conseguire",
+   "replies": [
+    "El tarot no adivina, te ayuda a mirar la pregunta 🤍 ¿Qué harías hoy si la respuesta fuera sí?"
+   ]
+  },
+  {
+   "re": "app|aplicacion|google play|iphone|ios",
+   "replies": [
+    "La app Lumia Tarot está en Google Play, con la carta del día gratis ✨ Para iPhone, de momento puedes usarla en luminanima.com/espiritualidad/."
+   ]
+  },
+  {
+   "re": "gracias|me encanta|precios|hermos|bonit|lindo|genial|que bien|amo esto|maravill|❤|🥰|😍|✨|🙏|💜",
+   "replies": [
+    "¡Gracias a ti! 🤍 Me alegra mucho que te guste.",
+    "Qué bonito leerte ✨ Gracias por estar aquí.",
+    "🤍✨"
+   ]
+  },
+  {
+   "re": "fecha|hora|cuando es|a que hora",
+   "replies": [
+    "Tienes la fecha y la hora en la descripción del vídeo 🌙 Y todas las de 2027 en mi calendario lunar (enlace en el perfil)."
+   ]
+  }
+ ],
+ "fallback": [
+  "Gracias por comentar ✨",
+  "🤍 Gracias por pasar."
+ ],
+ "signs": {
+  "aries": "fuego",
+  "leo": "fuego",
+  "sagitario": "fuego",
+  "tauro": "tierra",
+  "virgo": "tierra",
+  "capricornio": "tierra",
+  "geminis": "aire",
+  "libra": "aire",
+  "acuario": "aire",
+  "cancer": "agua",
+  "escorpio": "agua",
+  "escorpion": "agua",
+  "piscis": "agua"
+ },
+ "pairs": {
+  "same": "mismo elemento, se entienden sin palabras ✨ El reto: no quedaros en la zona cómoda.",
+  "fuego+fuego": "fuego con fuego: mucha pasión y energía 🔥 El reto: turnaros para ceder.",
+  "tierra+tierra": "tierra con tierra: estabilidad y planes en común 🌿 El reto: dejar espacio a la sorpresa.",
+  "aire+aire": "aire con aire: conversación infinita 💨 El reto: pasar de las ideas a los hechos.",
+  "agua+agua": "agua con agua: se sienten sin hablar 💧 El reto: no ahogarse en las emociones.",
+  "aire+fuego": "fuego y aire se avivan 🔥💨 Mucha chispa e ideas; el reto es aterrizar los planes juntos.",
+  "agua+tierra": "tierra y agua se cuidan 🌿💧 Mucha ternura; el reto es hablar de lo que sienten.",
+  "fuego+tierra": "el fuego pone el impulso y la tierra la constancia 🔥🌿 Si respetan sus ritmos, construyen mucho.",
+  "agua+fuego": "pasión e intensidad 🔥💧 El reto: no tomarse todo tan a pecho.",
+  "aire+tierra": "ideas y realismo 💨🌿 Juntos aterrizan sueños; el reto es tenerse paciencia.",
+  "agua+aire": "cabeza y corazón 💨💧 Se complementan si se escuchan sin juzgar.",
+  "aire+agua": "cabeza y corazón 💨💧 Se complementan si se escuchan sin juzgar.",
+  "close": "Recuerda: la compatibilidad se construye 🤍"
+ },
+ "contexts": [
+  {
+   "id": "general",
+   "label": "General / otro vídeo",
+   "link": "",
+   "generic": []
+  },
+  {
+   "id": "anio",
+   "label": "Año personal 2027 (número)",
+   "link": "Lo tienes mes a mes en Numerología 2027, enlace en el perfil ✨",
+   "numbers": {
+    "1": "Año 1: año de empezar. Lo que siembres en 2027 marca los próximos nueve años: elige una sola cosa nueva y dale prioridad ✨",
+    "2": "Año 2: paciencia y alianzas. Lo bueno llega acompañado y a su ritmo, cuida tus vínculos 🤍",
+    "3": "Año 3: año de expresarte. Crea, comunica, disfruta, aunque no sea perfecto ✨",
+    "4": "Año 4: año de construir. Orden, rutina y bases firmes: lo que hagas paso a paso se queda 🌿",
+    "5": "Año 5: cambio y movimiento. Di sí a lo nuevo, con cabeza ✨",
+    "6": "Año 6: hogar y cuidado. Familia, pareja, casa… y cuidarte tú también cuenta 🤍",
+    "7": "Año 7: mirar hacia dentro. Estudiar, descansar, conocerte: menos ruido, más intuición 🌙",
+    "8": "Año 8: cosechar y tomar las riendas. Decisiones y límites con calma ✨",
+    "9": "Año 9: cerrar ciclos. Suelta lo que ya no va contigo para hacer sitio a lo nuevo 🌙",
+    "11": "11, número maestro en año maestro: intuición a tope. Confía en lo que sientes, pero baja a tierra 🌟",
+    "22": "22, número maestro: año para construir algo grande, poco a poco 🌟"
+   },
+   "generic": [
+    "¡Casi! Suma día + mes + 11 y reduce hasta una cifra (el 11 y el 22 se quedan). ¿Me dices tu día y mes y lo vemos?"
+   ]
+  },
+  {
+   "id": "sino",
+   "label": "Pregunta de sí o no (Sol, Estrella, Templanza)",
+   "link": "Tu carta del día, gratis en la app Lumia Tarot ✨",
+   "numbers": {
+    "1": "El Sol: ¡un sí luminoso! Ve a por ello con alegría ☀️",
+    "2": "La Estrella: un sí con paciencia, lo que esperas va llegando. Cuídalo 🌟",
+    "3": "La Templanza: todavía no. Paso a paso, sin prisa, y llegará en su momento 🤍"
+   },
+   "generic": []
+  },
+  {
+   "id": "enero",
+   "label": "Carta para enero (Mago, Fuerza, Rueda)",
+   "link": "Aprende las 78 cartas con mi cuaderno de tarot, enlace en el perfil ✨",
+   "numbers": {
+    "1": "El Mago: tienes todo lo que necesitas para empezar. Da el primer paso esta semana ✨",
+    "2": "La Fuerza: este mes avanzas con calma y paciencia, y eso también es fuerza 🦁",
+    "3": "La Rueda de la Fortuna: algo se mueve. Deja que cambie y súbete a lo nuevo 🌀"
+   },
+   "generic": []
+  },
+  {
+   "id": "amor",
+   "label": "Tarot del amor febrero (Enamorados, Emperatriz, Ermitaño)",
+   "link": "Tienes 30 tiradas, también de amor, en el enlace del perfil 💗",
+   "numbers": {
+    "1": "Los Enamorados: una decisión desde el corazón. Elige lo que te hace bien 💗",
+    "2": "La Emperatriz: cuídate primero, y el amor que llegue te encontrará floreciendo 🌸",
+    "3": "El Ermitaño: toca escucharte antes de dar el siguiente paso 🕯️"
+   },
+   "generic": []
+  },
+  {
+   "id": "palabra",
+   "label": "Una palabra para 2027",
+   "link": "Si quieres convertirla en plan, tienes el Kit Visión 2027 en el perfil ✨",
+   "generic": [
+    "¡Qué palabra tan bonita! ✨ Escríbela donde la veas cada día y deja que te guíe.",
+    "Me encanta 🤍 Que 2027 se parezca mucho a esa palabra."
+   ]
+  },
+  {
+   "id": "signos",
+   "label": "Compatibilidad de signos",
+   "link": "Las 78 parejas del zodiaco están en mi guía de compatibilidad, enlace en el perfil 💞",
+   "generic": [
+    "¡Dime los dos signos y te cuento qué os une! 💞"
+   ]
+  },
+  {
+   "id": "luna",
+   "label": "Luna llena / luna nueva / gratitud",
+   "link": "Todas las lunas de 2027 en mi calendario lunar, enlace en el perfil 🌙",
+   "generic": [
+    "Qué bonito 🤍 Guárdalo bien, que esas cosas pequeñas son las que más sostienen.",
+    "Gracias por compartirlo ✨ Que esta luna te acompañe."
+   ]
+  },
+  {
+   "id": "ritual",
+   "label": "Ritual (canela, uvas, vela, limpieza)",
+   "link": "El ritual completo está en la guía del enlace del perfil ✨",
+   "generic": [
+    "¡Qué bien! ✨ Cuéntame cómo te fue.",
+    "Hazlo con calma y a tu manera, que lo importante es la intención 🤍"
+   ]
+  }
+ ]
+}
