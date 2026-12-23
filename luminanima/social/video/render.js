@@ -37,6 +37,9 @@ const MANUAL2 = {
   4: [0, 4.11, 4.91, 6.96, 11.31, 13.47, 17.39, 20.19, 23.01, 25.29],
   6: [0, 2.77, 4.45, 7.31, 10.13, 12.85, 15.78, 17.54, 19.30, 22.61, 27.01],
 };
+const MANUAL3 = {
+  5: [0, 2.50, 5.94, 8.39, 12.43, 14.69, 18.59, 20.77, 23.55, 25.80],
+};
 function timing(text, mp3, n) {
   const dur = duration(mp3), sil = silences(mp3);
   const sents = text.match(/[^.?]+[.?]+/g).map((s) => s.trim());
@@ -54,7 +57,7 @@ function timing(text, mp3, n) {
   let j = 0; for (let q = 1; q < m; q++) if (D[k - 1][q] < D[k - 1][j]) j = q;
   const pick = []; for (let i = k - 1; i >= 0; i--) { pick.unshift(sil[j].t - 0.08); j = Pv[i][j]; }
   let S = [0, ...pick];
-  const MAN = LOTE === 1 ? MANUAL : LOTE === 2 ? MANUAL2 : {};
+  const MAN = LOTE === 1 ? MANUAL : LOTE === 2 ? MANUAL2 : LOTE === 3 ? MANUAL3 : {};
   if (MAN[n] && MAN[n].length === sents.length) S = MAN[n].map((x, i) => (i ? x - 0.08 : 0));
   S.push(dur);
   const chunks = [];
