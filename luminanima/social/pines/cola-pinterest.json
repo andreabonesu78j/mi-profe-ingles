@@ -61,7 +61,7 @@
  },
  {
   "n": 5,
-  "published": false,
+  "published": true,
   "args": {
    "board_id": "944559790537713981",
    "title": "Meditaciones de los 7 chakras: guía para principiantes con afirmaciones",
@@ -76,7 +76,7 @@
  },
  {
   "n": 6,
-  "published": false,
+  "published": true,
   "args": {
    "board_id": "944559790537713980",
    "title": "Los 12 signos del zodiaco: personalidad, elementos y compatibilidades",
