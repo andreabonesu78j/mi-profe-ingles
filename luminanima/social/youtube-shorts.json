@@ -12,7 +12,9 @@
    "año nuevo",
    "rituales"
   ],
-  "youtube_id": "w_R421hVFtw"
+  "youtube_id": "w_R421hVFtw",
+  "playlist": "PLexqd6G1Jy1Y",
+  "en_playlist": true
  },
  {
   "fecha": "2026-12-29",
@@ -26,7 +28,9 @@
    "numero 11",
    "2027"
   ],
-  "youtube_id": "up7hj9_gcic"
+  "youtube_id": "up7hj9_gcic",
+  "playlist": "PLbtAse3JP9_o",
+  "en_playlist": true
  },
  {
   "fecha": "2026-12-30",
@@ -40,7 +44,9 @@
    "elige una carta",
    "tarot en español"
   ],
-  "youtube_id": "xvo-YIanuE4"
+  "youtube_id": "xvo-YIanuE4",
+  "playlist": "PLATQo2vBDR1A",
+  "en_playlist": true
  },
  {
   "fecha": "2026-12-31",
@@ -54,7 +60,9 @@
    "tarot 2027",
    "año nuevo"
   ],
-  "youtube_id": "vuAR6B59J-Y"
+  "youtube_id": "vuAR6B59J-Y",
+  "playlist": "PLATQo2vBDR1A",
+  "en_playlist": true
  },
  {
   "fecha": "2027-01-01",
@@ -68,7 +76,9 @@
    "rituales",
    "año nuevo 2027"
   ],
-  "youtube_id": "WHlDJbQr5LA"
+  "youtube_id": "WHlDJbQr5LA",
+  "playlist": "PLexqd6G1Jy1Y",
+  "en_playlist": true
  },
  {
   "fecha": "2027-01-03",
@@ -81,7 +91,9 @@
    "metas 2027",
    "vision board",
    "manifestar"
-  ]
+  ],
+  "playlist": "PLexqd6G1Jy1Y",
+  "en_playlist": false
  },
  {
   "fecha": "2027-01-06",
@@ -94,7 +106,9 @@
    "ritual luna nueva",
    "intenciones",
    "luna enero 2027"
-  ]
+  ],
+  "playlist": "PLexqd6G1Jy1Y",
+  "en_playlist": false
  },
  {
   "fecha": "2027-01-13",
@@ -107,7 +121,9 @@
    "elige una carta",
    "tarot enero",
    "tarot en español"
-  ]
+  ],
+  "playlist": "PLATQo2vBDR1A",
+  "en_playlist": false
  },
  {
   "fecha": "2027-01-21",
@@ -120,7 +136,9 @@
    "luna llena enero",
    "luna llena 2027",
    "ritual luna llena"
-  ]
+  ],
+  "playlist": "PLexqd6G1Jy1Y",
+  "en_playlist": false
  },
  {
   "fecha": "2027-01-28",
@@ -133,7 +151,9 @@
    "signos zodiacales",
    "astrologia",
    "horoscopo"
-  ]
+  ],
+  "playlist": "PLbtAse3JP9_o",
+  "en_playlist": false
  },
  {
   "fecha": "2027-02-01",
@@ -146,7 +166,9 @@
    "imbolc",
    "ritual vela blanca",
    "rueda del año"
-  ]
+  ],
+  "playlist": "PLexqd6G1Jy1Y",
+  "en_playlist": false
  },
  {
   "fecha": "2027-02-05",
@@ -159,7 +181,9 @@
    "luna nueva acuario",
    "eclipse febrero",
    "ritual eclipse"
-  ]
+  ],
+  "playlist": "PLbtAse3JP9_o",
+  "en_playlist": false
  },
  {
   "fecha": "2027-02-08",
@@ -172,7 +196,9 @@
    "mercurio retrogrado 2027",
    "astrologia",
    "horoscopo"
-  ]
+  ],
+  "playlist": "PLbtAse3JP9_o",
+  "en_playlist": false
  },
  {
   "fecha": "2027-02-11",
@@ -185,7 +211,9 @@
    "san valentin",
    "autocuidado",
    "journaling"
-  ]
+  ],
+  "playlist": "PLexqd6G1Jy1Y",
+  "en_playlist": false
  },
  {
   "fecha": "2027-02-16",
@@ -198,7 +226,9 @@
    "tarot",
    "elige una carta",
    "tarot en español"
-  ]
+  ],
+  "playlist": "PLATQo2vBDR1A",
+  "en_playlist": false
  },
  {
   "fecha": "2027-02-19",
@@ -211,6 +241,8 @@
    "limpieza energetica",
    "ritual luna llena",
    "hogar"
-  ]
+  ],
+  "playlist": "PLexqd6G1Jy1Y",
+  "en_playlist": false
  }
 ]
