@@ -1,0 +1,522 @@
+[
+ {
+  "name": "enero",
+  "m": 1,
+  "news": [
+   {
+    "ts": 1799353494,
+    "es": {
+     "d": 7,
+     "m": "enero",
+     "hm": "21:24"
+    },
+    "mx": {
+     "d": 7,
+     "m": "enero",
+     "hm": "14:24"
+    },
+    "sign": "Capricornio",
+    "idea": "tus metas y la constancia",
+    "eclipse": ""
+   }
+  ],
+  "fulls": [
+   {
+    "ts": 1800620267,
+    "es": {
+     "d": 22,
+     "m": "enero",
+     "hm": "13:17"
+    },
+    "mx": {
+     "d": 22,
+     "m": "enero",
+     "hm": "06:17"
+    },
+    "sign": "Leo",
+    "idea": "lo que has creado",
+    "eclipse": "",
+    "name": "Luna del Lobo"
+   }
+  ],
+  "merc": ""
+ },
+ {
+  "name": "febrero",
+  "m": 2,
+  "news": [
+   {
+    "ts": 1801929394,
+    "es": {
+     "d": 6,
+     "m": "febrero",
+     "hm": "16:56"
+    },
+    "mx": {
+     "d": 6,
+     "m": "febrero",
+     "hm": "09:56"
+    },
+    "sign": "Acuario",
+    "idea": "amistades y proyectos",
+    "eclipse": "Eclipse anular de Sol"
+   }
+  ],
+  "fulls": [
+   {
+    "ts": 1803165838,
+    "es": {
+     "d": 21,
+     "m": "febrero",
+     "hm": "00:23"
+    },
+    "mx": {
+     "d": 20,
+     "m": "febrero",
+     "hm": "17:23"
+    },
+    "sign": "Virgo",
+    "idea": "tus rutinas",
+    "eclipse": "Eclipse penumbral de Luna",
+    "name": "Luna de Nieve"
+   }
+  ],
+  "merc": "☿ Mercurio retrógrado: 9 feb – 3 mar"
+ },
+ {
+  "name": "marzo",
+  "m": 3,
+  "news": [
+   {
+    "ts": 1804498195,
+    "es": {
+     "d": 8,
+     "m": "marzo",
+     "hm": "10:29"
+    },
+    "mx": {
+     "d": 8,
+     "m": "marzo",
+     "hm": "03:29"
+    },
+    "sign": "Piscis",
+    "idea": "intuición y descanso",
+    "eclipse": ""
+   }
+  ],
+  "fulls": [
+   {
+    "ts": 1805712247,
+    "es": {
+     "d": 22,
+     "m": "marzo",
+     "hm": "11:44"
+    },
+    "mx": {
+     "d": 22,
+     "m": "marzo",
+     "hm": "04:44"
+    },
+    "sign": "Libra",
+    "idea": "tus vínculos",
+    "eclipse": "",
+    "name": "Luna de Gusano"
+   }
+  ],
+  "merc": "☿ Mercurio retrógrado hasta el 3 de marzo"
+ },
+ {
+  "name": "abril",
+  "m": 4,
+  "news": [
+   {
+    "ts": 1807055494,
+    "es": {
+     "d": 7,
+     "m": "abril",
+     "hm": "01:51"
+    },
+    "mx": {
+     "d": 6,
+     "m": "abril",
+     "hm": "17:51"
+    },
+    "sign": "Aries",
+    "idea": "empezar con valentía",
+    "eclipse": ""
+   }
+  ],
+  "fulls": [
+   {
+    "ts": 1808260050,
+    "es": {
+     "d": 21,
+     "m": "abril",
+     "hm": "00:27"
+    },
+    "mx": {
+     "d": 20,
+     "m": "abril",
+     "hm": "16:27"
+    },
+    "sign": "Escorpio",
+    "idea": "lo que soltaste",
+    "eclipse": "",
+    "name": "Luna Rosa"
+   }
+  ],
+  "merc": ""
+ },
+ {
+  "name": "mayo",
+  "m": 5,
+  "news": [
+   {
+    "ts": 1809601139,
+    "es": {
+     "d": 6,
+     "m": "mayo",
+     "hm": "12:58"
+    },
+    "mx": {
+     "d": 6,
+     "m": "mayo",
+     "hm": "04:58"
+    },
+    "sign": "Tauro",
+    "idea": "cuidar tu cuerpo y tu dinero",
+    "eclipse": ""
+   }
+  ],
+  "fulls": [
+   {
+    "ts": 1810810765,
+    "es": {
+     "d": 20,
+     "m": "mayo",
+     "hm": "12:59"
+    },
+    "mx": {
+     "d": 20,
+     "m": "mayo",
+     "hm": "04:59"
+    },
+    "sign": "Escorpio",
+    "idea": "lo que soltaste",
+    "eclipse": "",
+    "name": "Luna de las Flores"
+   }
+  ],
+  "merc": ""
+ },
+ {
+  "name": "junio",
+  "m": 6,
+  "news": [
+   {
+    "ts": 1812138048,
+    "es": {
+     "d": 4,
+     "m": "junio",
+     "hm": "21:40"
+    },
+    "mx": {
+     "d": 4,
+     "m": "junio",
+     "hm": "13:40"
+    },
+    "sign": "Géminis",
+    "idea": "aprender y conversar",
+    "eclipse": ""
+   }
+  ],
+  "fulls": [
+   {
+    "ts": 1813365895,
+    "es": {
+     "d": 19,
+     "m": "junio",
+     "hm": "02:44"
+    },
+    "mx": {
+     "d": 18,
+     "m": "junio",
+     "hm": "18:44"
+    },
+    "sign": "Sagitario",
+    "idea": "lo que has vivido",
+    "eclipse": "",
+    "name": "Luna de Fresa"
+   }
+  ],
+  "merc": "☿ Mercurio retrógrado: 10 jun – 4 jul"
+ },
+ {
+  "name": "julio",
+  "m": 7,
+  "news": [
+   {
+    "ts": 1814670156,
+    "es": {
+     "d": 4,
+     "m": "julio",
+     "hm": "05:02"
+    },
+    "mx": {
+     "d": 3,
+     "m": "julio",
+     "hm": "21:02"
+    },
+    "sign": "Cáncer",
+    "idea": "tu hogar y tu familia",
+    "eclipse": ""
+   }
+  ],
+  "fulls": [
+   {
+    "ts": 1815925531,
+    "es": {
+     "d": 18,
+     "m": "julio",
+     "hm": "17:45"
+    },
+    "mx": {
+     "d": 18,
+     "m": "julio",
+     "hm": "09:45"
+    },
+    "sign": "Capricornio",
+    "idea": "tus logros",
+    "eclipse": "Eclipse penumbral de Luna",
+    "name": "Luna del Ciervo"
+   }
+  ],
+  "merc": "☿ Mercurio retrógrado hasta el 4 de julio"
+ },
+ {
+  "name": "agosto",
+  "m": 8,
+  "news": [
+   {
+    "ts": 1817201140,
+    "es": {
+     "d": 2,
+     "m": "agosto",
+     "hm": "12:05"
+    },
+    "mx": {
+     "d": 2,
+     "m": "agosto",
+     "hm": "04:05"
+    },
+    "sign": "Leo",
+    "idea": "tu creatividad y tu alegría",
+    "eclipse": "Eclipse total de Sol · sur de España"
+   },
+   {
+    "ts": 1819734097,
+    "es": {
+     "d": 31,
+     "m": "agosto",
+     "hm": "19:41"
+    },
+    "mx": {
+     "d": 31,
+     "m": "agosto",
+     "hm": "11:41"
+    },
+    "sign": "Virgo",
+    "idea": "el orden y la salud",
+    "eclipse": ""
+   }
+  ],
+  "fulls": [
+   {
+    "ts": 1818487754,
+    "es": {
+     "d": 17,
+     "m": "agosto",
+     "hm": "09:29"
+    },
+    "mx": {
+     "d": 17,
+     "m": "agosto",
+     "hm": "01:29"
+    },
+    "sign": "Acuario",
+    "idea": "tus amistades",
+    "eclipse": "Eclipse penumbral de Luna",
+    "name": "Luna del Esturión"
+   }
+  ],
+  "merc": ""
+ },
+ {
+  "name": "septiembre",
+  "m": 9,
+  "news": [
+   {
+    "ts": 1822271795,
+    "es": {
+     "d": 30,
+     "m": "septiembre",
+     "hm": "04:36"
+    },
+    "mx": {
+     "d": 29,
+     "m": "septiembre",
+     "hm": "20:36"
+    },
+    "sign": "Libra",
+    "idea": "tus relaciones",
+    "eclipse": ""
+   }
+  ],
+  "fulls": [
+   {
+    "ts": 1821049446,
+    "es": {
+     "d": 16,
+     "m": "septiembre",
+     "hm": "01:04"
+    },
+    "mx": {
+     "d": 15,
+     "m": "septiembre",
+     "hm": "17:04"
+    },
+    "sign": "Piscis",
+    "idea": "tus sueños",
+    "eclipse": "",
+    "name": "Luna de la Cosecha"
+   }
+  ],
+  "merc": ""
+ },
+ {
+  "name": "octubre",
+  "m": 10,
+  "news": [
+   {
+    "ts": 1824817018,
+    "es": {
+     "d": 29,
+     "m": "octubre",
+     "hm": "15:36"
+    },
+    "mx": {
+     "d": 29,
+     "m": "octubre",
+     "hm": "07:36"
+    },
+    "sign": "Escorpio",
+    "idea": "soltar y transformarte",
+    "eclipse": ""
+   }
+  ],
+  "fulls": [
+   {
+    "ts": 1823608051,
+    "es": {
+     "d": 15,
+     "m": "octubre",
+     "hm": "15:47"
+    },
+    "mx": {
+     "d": 15,
+     "m": "octubre",
+     "hm": "07:47"
+    },
+    "sign": "Aries",
+    "idea": "tu valentía",
+    "eclipse": "",
+    "name": "Luna del Cazador"
+   }
+  ],
+  "merc": "☿ Mercurio retrógrado: 7 – 28 oct"
+ },
+ {
+  "name": "noviembre",
+  "m": 11,
+  "news": [
+   {
+    "ts": 1827372289,
+    "es": {
+     "d": 28,
+     "m": "noviembre",
+     "hm": "04:24"
+    },
+    "mx": {
+     "d": 27,
+     "m": "noviembre",
+     "hm": "21:24"
+    },
+    "sign": "Sagitario",
+    "idea": "viajes y estudios",
+    "eclipse": ""
+   }
+  ],
+  "fulls": [
+   {
+    "ts": 1826162779,
+    "es": {
+     "d": 14,
+     "m": "noviembre",
+     "hm": "04:26"
+    },
+    "mx": {
+     "d": 13,
+     "m": "noviembre",
+     "hm": "21:26"
+    },
+    "sign": "Tauro",
+    "idea": "lo que ya tienes",
+    "eclipse": "",
+    "name": "Luna del Castor"
+   }
+  ],
+  "merc": ""
+ },
+ {
+  "name": "diciembre",
+  "m": 12,
+  "news": [
+   {
+    "ts": 1829938371,
+    "es": {
+     "d": 27,
+     "m": "diciembre",
+     "hm": "21:12"
+    },
+    "mx": {
+     "d": 27,
+     "m": "diciembre",
+     "hm": "14:12"
+    },
+    "sign": "Capricornio",
+    "idea": "tus metas y la constancia",
+    "eclipse": ""
+   }
+  ],
+  "fulls": [
+   {
+    "ts": 1828714156,
+    "es": {
+     "d": 13,
+     "m": "diciembre",
+     "hm": "17:09"
+    },
+    "mx": {
+     "d": 13,
+     "m": "diciembre",
+     "hm": "10:09"
+    },
+    "sign": "Géminis",
+    "idea": "lo que has aprendido",
+    "eclipse": "",
+    "name": "Luna Fría"
+   }
+  ],
+  "merc": ""
+ }
+]
