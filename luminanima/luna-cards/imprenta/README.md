@@ -1,6 +1,6 @@
-# Madame Luna: archivos de imprenta
+# Lumia Tarot: archivos de imprenta
 
-`madame-luna-tarot-imprenta.zip` contiene 81 JPG (RGB, 300 ppp, calidad 95):
+`lumia-tarot-imprenta.zip` contiene 81 JPG (RGB, 300 ppp, calidad 95):
 
 | archivo | qué es |
 | --- | --- |
