@@ -9,3 +9,5 @@ img/
 out/voz/
 out/ref.wav
 out/voz.log
+out/*.log
+out/voz-largo/
