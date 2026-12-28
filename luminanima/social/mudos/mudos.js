@@ -62,61 +62,86 @@ const ctaJS = (a, E, d) => `
   h+=L(vis(t,${a},${E}+1),'<div class="ab" style="left:140px;top:520px;width:800px;height:800px" ><div class="mock" style="width:100%;height:100%;background-image:url(${F('social/mudos/img/' + d.producto + '.jpg')});transform:scale('+(1+.02*(t-${a}))+')"></div></div>');
   h+=head(t,${a},${E}+1,'${d.cta}<br><b>enlace en mi perfil</b>');`;
 
+// Duración de cada tramo: con voz (VOZ=1) se alarga lo necesario para que quepa su frase.
+const VOZ = process.env.VOZ ? path.join(OUT, 'voz') : null;
+const wavDur = (f) => Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).toString());
+function timeline(d, mins) {
+  const lines = VOZ ? mins.map((_, k) => k < mins.length - 1 ? path.join(VOZ, `${String(d.n).padStart(2, '0')}-${String(k).padStart(2, '0')}.wav`) : path.join(VOZ, '00-00.wav')) : [];
+  const dur = mins.map((m, k) => VOZ ? Math.max(m, wavDur(lines[k]) + 0.75) : m);
+  const A = []; let t = 0; for (const x of dur) { A.push(+t.toFixed(2)); t += x; }
+  return { A, E: +t.toFixed(2), lines };
+}
+
 function scene(d) {
   if (d.tipo === 'elige') {
-    const T0 = 3, T1 = 5.2, STEP = 4.6, END = T1 + 3 * STEP, E = END + 3.6;
-    const js = `function SCENE(t){let h='';
+    const { A, E, lines } = timeline(d, [5.2, 4.6, 4.6, 4.6, 1.8, 3.6]);
+    const T1 = A[1], T0 = +(T1 * 0.55).toFixed(2), END = A[4];
+    const js = `function SCENE(t){let h='';const A=${JSON.stringify(A)};
       const C=${JSON.stringify(d.cartas.map((s) => [cardImg(s), cardName(s)]))};const M=${JSON.stringify(d.mensajes)};
       h+=L(vis(t,-1,${T1}+.2),C.map((c,i)=>{const app=clamp((t-.2-i*.25)/.45);const fy=Math.sin(t*1.6+i)*14;return '<div class="ab" style="left:'+(70+i*330)+'px;top:'+(620+fy+(1-app)*60)+'px;opacity:'+app+'">'+card(c[0],0,280)+'<div class="serif gold" style="text-align:center;font-size:110px;margin-top:20px">'+(i+1)+'</div></div>'}).join(''));
       h+=head(t,-1,${T0},${JSON.stringify(d.titulo)});
       h+=head(t,${T0},${T1},'Elige: <b>1, 2 o 3</b><br><span style=\\'font-size:44px\\'>pausa el vídeo</span>');
-      for(let i=0;i<3;i++){const a=${T1}+i*${STEP},b=a+${STEP};const fl=clamp((t-a-.2)/.8);
+      for(let i=0;i<3;i++){const a=A[i+1],b=A[i+2];const fl=clamp((t-a-.2)/.8);
         h+=L(vis(t,a,b),'<div class="ab c" style="top:420px"><div style="display:inline-block">'+card(C[i][0],fl,360)+'</div><div class="serif" style="font-size:72px;margin-top:26px"><span class="gold">'+(i+1)+' ·</span> '+C[i][1]+'</div></div><div class="ab c" style="top:1330px;padding:0 70px;opacity:'+clamp((t-a-1)/.4)+'"><span class="box">'+M[i]+'</span></div>');}
-      h+=head(t,${END},${END}+1.8,'¿Qué carta<br><b>te salió?</b> 👇');
-      ${ctaJS(END + 1.8, E, d)}
+      h+=head(t,${END},${A[5]},'¿Qué carta<br><b>te salió?</b> 👇');
+      ${ctaJS(A[5], E, d)}
       return h}`;
-    return { js, dur: E };
+    return { js, dur: E, A, lines };
   }
   if (d.tipo === 'lista') {
     const hasCard = typeof d.items[0][1] === 'string' && CARDS[d.items[0][1]];
-    const STEP = hasCard ? 2.1 : 3.6, T0 = 2.6, END = T0 + d.items.length * STEP, E = END + 2.6 + 3.4;
+    const STEP = hasCard ? 2.1 : 3.6, n = d.items.length;
+    const { A, E, lines } = timeline(d, [2.6, ...d.items.map(() => STEP), 2.6, 3.4]);
+    const T0 = A[1], END = A[n + 1];
     const items = d.items.map((x) => hasCard ? [x[0], cardImg(x[1]), cardName(x[1])] : x);
-    const js = `function SCENE(t){let h='';const I=${JSON.stringify(items)};
+    const js = `function SCENE(t){let h='';const A=${JSON.stringify(A)};const I=${JSON.stringify(items)};
       h+=head(t,-1,${END}+.2,${JSON.stringify(d.titulo)});
       h+=L(vis(t,.3,${T0}),'<div class="ab c serif gold" style="top:760px;font-size:120px;font-style:italic">${hasCard ? '¿Cuál eres tú?' : '¿Y tú?'}</div>');
-      for(let i=0;i<I.length;i++){const a=${T0}+i*${STEP},b=a+${STEP};const o=vis(t,a,b,.25);if(o<=0)continue;
+      for(let i=0;i<I.length;i++){const a=A[i+1],b=A[i+2];const o=vis(t,a,b,.25);if(o<=0)continue;
         ${hasCard
           ? `const fl=clamp((t-a)/.6);h+=L(o,'<div class="ab c" style="top:560px"><div class="serif" style="font-size:96px;margin-bottom:26px">'+I[i][0]+'</div><div style="display:inline-block">'+card(I[i][1],fl,330)+'</div><div class="serif gold" style="font-size:66px;margin-top:22px;font-style:italic">'+I[i][2]+'</div></div>');`
           : `h+=L(o,'<div class="ab c" style="top:620px"><div class="serif" style="font-size:130px">'+I[i][0]+'</div><div style="font-family:Manrope;font-weight:700;font-size:40px;color:#e2c47c;letter-spacing:.06em;margin:10px 0 70px">'+I[i][1]+'</div><div style="padding:0 70px"><span class="box">'+I[i][2]+'</span></div></div>');`}
       }
       ${d.nota ? `h+=L(vis(t,.3,${END}),'<div class="ab c note" style="top:1480px">${d.nota}</div>');` : ''}
-      h+=L(vis(t,${END},${END}+2.6),'<div class="ab c serif" style="top:700px;font-size:120px;line-height:1.2">${d.final.replace('<b>', '<span class="gold" style="font-style:italic">').replace('</b>', '</span>')}</div>');
-      ${ctaJS(END + 2.6, E, d)}
+      h+=L(vis(t,${END},${A[n + 2]}),'<div class="ab c serif" style="top:700px;font-size:120px;line-height:1.2">${d.final.replace('<b>', '<span class="gold" style="font-style:italic">').replace('</b>', '</span>')}</div>');
+      ${ctaJS(A[n + 2], E, d)}
       return h}`;
-    return { js, dur: E };
+    return { js, dur: E, A, lines };
   }
   // diario
-  const T0 = 3.2, STEP = 3.8, END = T0 + 3 * STEP, E = END + 2.6 + 3.4;
-  const js = `function SCENE(t){let h='';const P=${JSON.stringify(d.preguntas)};
+  const { A, E, lines } = timeline(d, [3.2, 3.8, 3.8, 3.8, 2.6, 3.4]);
+  const T0 = A[1], END = A[4];
+  const js = `function SCENE(t){let h='';const A=${JSON.stringify(A)};const P=${JSON.stringify(d.preguntas)};
     h+=head(t,-1,${END}+.2,${JSON.stringify(d.titulo)});
     const big=t<${T0};const fl=clamp((t-1)/.8);const w=big?380:220;
     h+=L(vis(t,-1,${END}+.2),'<div class="ab c" style="top:'+(big?560:500)+'px"><div style="display:inline-block">'+card(${JSON.stringify(cardImg(d.carta))},fl,w)+'</div><div class="serif gold" style="font-size:'+(big?70:48)+'px;font-style:italic;margin-top:18px">${cardName(d.carta)}</div></div>');
-    for(let i=0;i<3;i++){const a=${T0}+i*${STEP},b=a+${STEP};const o=vis(t,a,b,.3);if(o<=0)continue;
+    for(let i=0;i<3;i++){const a=A[i+1],b=A[i+2];const o=vis(t,a,b,.3);if(o<=0)continue;
       h+=L(o,'<div class="ab c" style="top:1040px"><div class="serif gold" style="font-size:120px;line-height:1">'+(i+1)+'</div><div style="padding:30px 70px 0"><span class="box">'+P[i]+'</span></div></div>');}
     ${d.nota ? `h+=L(vis(t,.3,${END}),'<div class="ab c note" style="top:1530px">${d.nota}</div>');` : ''}
-    h+=L(vis(t,${END},${END}+2.6),'<div class="ab c serif" style="top:700px;font-size:110px;line-height:1.2">Guárdalo y<br><i class="gold">escríbelo esta noche</i> ✍️</div>');
-    ${ctaJS(END + 2.6, E, d)}
+    h+=L(vis(t,${END},${A[5]}),'<div class="ab c serif" style="top:700px;font-size:110px;line-height:1.2">Guárdalo y<br><i class="gold">escríbelo esta noche</i> ✍️</div>');
+    ${ctaJS(A[5], E, d)}
     return h}`;
-  return { js, dur: E };
+  return { js, dur: E, A, lines };
+}
+
+// Voz encima de la música: cada frase empieza 0,25 s después de su tramo; música más baja.
+function mixVoice(music, A, lines, out) {
+  const args = ['-y', '-loglevel', 'error', '-i', music];
+  lines.forEach((f) => args.push('-i', f));
+  const parts = lines.map((_, k) => `[${k + 1}:a]aresample=44100,adelay=${Math.round((A[k] + 0.25) * 1000)}:all=1[v${k}]`);
+  const fc = parts.join(';') + `;${lines.map((_, k) => `[v${k}]`).join('')}amix=inputs=${lines.length}:normalize=0,loudnorm=I=-15:TP=-1.5[vo];[0:a]volume=0.45[mu];[mu][vo]amix=inputs=2:normalize=0:duration=first[m]`;
+  args.push('-filter_complex', fc, '-map', '[m]', '-c:a', 'aac', '-b:a', '192k', out);
+  execFileSync('ffmpeg', args);
 }
 
 async function make(d) {
   const tag = 'mudo-' + String(d.n).padStart(2, '0');
-  const { js, dur } = scene(d);
+  const { js, dur, A, lines } = scene(d);
   const html = path.join(OUT, tag + '.html');
   fs.writeFileSync(html, PAGE + '<script>' + js + '</script>');
   const aac = path.join(OUT, tag + '.m4a');
   music(dur, d.n, aac);
+  if (VOZ) { const mixed = path.join(OUT, tag + '-voz.m4a'); mixVoice(aac, A, lines, mixed); fs.renameSync(mixed, aac); }
   if (process.env.STILLS) {
     const { chromium } = require('playwright');
     const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: W, height: H } });
@@ -134,7 +159,7 @@ async function make(d) {
   await p.evaluate(() => document.fonts.ready);
   await p.evaluate(() => window.render(0));
   await p.waitForTimeout(800);
-  const mp4 = path.join(OUT, tag + '.mp4');
+  const mp4 = path.join(OUT, tag + (VOZ ? '-voz' : '') + '.mp4');
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-', '-i', aac,
     '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-t', dur.toFixed(2), '-movflags', '+faststart', mp4]);
   const frames = Math.ceil(dur * FPS);
