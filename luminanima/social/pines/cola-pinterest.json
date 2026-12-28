@@ -121,7 +121,7 @@
  },
  {
   "n": 9,
-  "published": false,
+  "published": true,
   "args": {
    "board_id": "944559790537713982",
    "title": "Hadas, duendes y elfos del folclore: guía del Pequeño Pueblo con rituales",
@@ -136,7 +136,7 @@
  },
  {
   "n": 10,
-  "published": false,
+  "published": true,
   "args": {
    "board_id": "944559790537713979",
    "title": "Las runas para principiantes: significado de las 24 runas y tiradas",
