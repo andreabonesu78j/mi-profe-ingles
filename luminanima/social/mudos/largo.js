@@ -47,9 +47,18 @@ const months = MESES.map((name, i) => {
 });
 
 // Línea de tiempo (segundos)
-const INTRO = 9, USO = 12, MES = 14, ECL = 14, OUTRO = 12;
-const tMes = (i) => INTRO + USO + i * MES;
-const T_ECL = tMes(12), T_OUT = T_ECL + ECL, DUR = T_OUT + OUTRO;
+// Tramos: intro, uso, 12 meses, eclipses, final. Con VOZ=1 cada tramo dura lo que su narración (+1,2 s).
+const VOZ = process.env.VOZ ? path.join(OUT, 'voz-largo') : null;
+const NARR = VOZ ? require('./voz-largo.json') : null;
+const wavDur = (f) => Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).toString());
+const GAP = 0.3, LEAD = 0.5;
+const segLines = (i) => NARR[i].map((_, k) => path.join(VOZ, `${String(i).padStart(2, '0')}-${String(k).padStart(2, '0')}.wav`));
+const MINS = [9, 12, ...Array(12).fill(14), 14, 12];
+const SEGD = MINS.map((m, i) => VOZ ? Math.max(VOZ ? 6 : m, LEAD + segLines(i).reduce((a, f) => a + wavDur(f) + GAP, 0) + 1.0) : m).map((x) => Math.round(x * 10) / 10);
+const SEGA = []; { let t = 0; for (const d of SEGD) { SEGA.push(Math.round(t * 10) / 10); t += d; } }
+const INTRO = SEGD[0], USO = SEGD[1];
+const tMes = (i) => SEGA[i + 2];
+const T_ECL = SEGA[14], T_OUT = SEGA[15], DUR = Math.ceil(SEGA[15] + SEGD[15]);
 const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
 const PAGE = `<!doctype html><meta charset="utf-8"><style>
@@ -94,8 +103,9 @@ function sceneJS() {
     // Cómo usarlo
     h+=Lr(vis(t,${INTRO},${INTRO + USO}),'<div class="ab c" style="top:170px"><div class="k">CÓMO USAR ESTE CALENDARIO</div></div><div class="ab" style="left:200px;top:300px;width:680px;text-align:center">'+'<div style="display:inline-block">'+moon(260,30,260)+'</div><div class="serif" style="font-size:76px;margin-top:30px">Luna <i class="gold">nueva</i></div><div class="tm" style="font-size:34px;margin-top:14px;line-height:1.4">Escribe 3 intenciones<br>y su primer paso</div></div><div class="ab" style="left:1040px;top:300px;width:680px;text-align:center"><div style="display:inline-block">'+moon(260,70,0)+'</div><div class="serif" style="font-size:76px;margin-top:30px">Luna <i class="gold">llena</i></div><div class="tm" style="font-size:34px;margin-top:14px;line-height:1.4">Agradece lo conseguido<br>y suelta lo que pesa</div></div>');
     // Meses
-    for(let i=0;i<12;i++){const a=${INTRO + USO}+i*${MES},b=a+${MES};const o=vis(t,a,b);if(o<=0)continue;const m=M[i];
-      const sh=260*(1-((t-a)/${MES}));
+    const SA=${JSON.stringify(SEGA)},SD=${JSON.stringify(SEGD)};
+    for(let i=0;i<12;i++){const a=SA[i+2],b=a+SD[i+2];const o=vis(t,a,b);if(o<=0)continue;const m=M[i];
+      const sh=260*(1-((t-a)/SD[i+2]));
       let rows='';[...m.news.map(x=>['nueva',x]),...m.fulls.map(x=>['llena',x])].sort((a,b)=>a[1].ts-b[1].ts).forEach(([k,x])=>rows+=row(k,x));
       h+=Lr(o,'<div class="ab" style="left:130px;top:170px;width:620px"><div class="k">LUNAS DE</div><div class="serif" style="font-size:136px;line-height:1.05;text-transform:capitalize">'+m.name+'</div><div class="serif gold" style="font-size:48px;font-style:italic">2027</div><div style="margin-top:50px">'+moon(300,50,Math.max(0,sh))+'</div>'+(m.merc?'<div style="margin-top:40px"><span class="badge" style="background:transparent;color:#e2c47c;border:2px solid #e2c47c">'+m.merc+'</span></div>':'')+'</div><div class="ab" style="left:860px;top:'+(m.news.length+m.fulls.length>2?90:150)+'px;width:930px;transform:scale('+(m.news.length+m.fulls.length>2?.86:1)+');transform-origin:top left">'+rows+'</div>');}
     // Eclipses
@@ -120,7 +130,7 @@ async function shoot(html, list, size) {
   const caps = ['0:00 Calendario lunar 2027', `${mmss(INTRO)} Cómo usar la luna nueva y la luna llena`]
     .concat(MESES.map((m, i) => `${mmss(tMes(i))} Lunas de ${m} 2027`))
     .concat([`${mmss(T_ECL)} Eclipses de 2027`, `${mmss(T_OUT)} Calendario lunar en PDF`]);
-  fs.writeFileSync(path.join(OUT, 'capitulos.txt'), caps.join('\n') + '\n');
+  fs.writeFileSync(path.join(OUT, VOZ ? 'capitulos-voz.txt' : 'capitulos.txt'), caps.join('\n') + '\n');
   fs.writeFileSync(path.join(OUT, 'meses.json'), JSON.stringify(months, null, 1));
   if (process.env.STILLS) {
     await shoot(html, process.env.STILLS.split(',').map(Number).map((t) => [t, path.join(OUT, `largo-t${t}.jpg`)]), { width: W, height: H });
@@ -138,10 +148,20 @@ async function shoot(html, list, size) {
   const expr = f.map((x, i) => `${(i === 4 ? 0.07 : 0.045).toFixed(3)}*sin(2*PI*${x.toFixed(2)}*t)*(0.55+0.45*sin(2*PI*${(0.05 + i * 0.019).toFixed(3)}*t+${i}))`).join('+');
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', `aevalsrc='${expr}':s=44100:d=${DUR}`,
     '-af', `lowpass=f=1800,aecho=0.8:0.85:700|1100:0.35|0.25,volume=1.6,afade=t=in:d=2,afade=t=out:st=${DUR - 3}:d=3`, '-c:a', 'aac', '-b:a', '160k', aac]);
+  if (VOZ) {
+    const files = [], at = [];
+    SEGA.forEach((a, i) => { let t = a + LEAD; segLines(i).forEach((f) => { files.push(f); at.push(t); t += wavDur(f) + GAP; }); });
+    const args = ['-y', '-loglevel', 'error', '-i', aac]; files.forEach((f) => args.push('-i', f));
+    const fc = files.map((_, k) => `[${k + 1}:a]aresample=44100,adelay=${Math.round(at[k] * 1000)}:all=1[v${k}]`).join(';') +
+      `;${files.map((_, k) => `[v${k}]`).join('')}amix=inputs=${files.length}:normalize=0,loudnorm=I=-15:TP=-1.5[vo];[0:a]volume=0.4[mu];[mu][vo]amix=inputs=2:normalize=0:duration=first[m]`;
+    const mixed = path.join(OUT, 'largo-voz.m4a');
+    execFileSync('ffmpeg', [...args, '-filter_complex', fc, '-map', '[m]', '-c:a', 'aac', '-b:a', '192k', mixed]);
+    fs.renameSync(mixed, aac);
+  }
   const { chromium } = require('playwright');
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: W, height: H } });
   await p.goto('file://' + html); await p.evaluate(() => document.fonts.ready); await p.evaluate(() => window.render(0)); await p.waitForTimeout(800);
-  const mp4 = path.join(OUT, 'calendario-lunar-2027.mp4');
+  const mp4 = path.join(OUT, VOZ ? 'calendario-lunar-2027-voz.mp4' : 'calendario-lunar-2027.mp4');
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-', '-i', aac,
     '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-t', String(DUR), '-movflags', '+faststart', mp4]);
   const frames = DUR * FPS;
