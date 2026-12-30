@@ -235,7 +235,7 @@ class Luna_Respuestas {
 	}
 
 	public static function rest_yt_delete( WP_REST_Request $req ) {
-		$id = preg_replace( '/[^0-9A-Za-z_\-]/', '', (string) $req->get_param( 'id' ) );
+		$id = preg_replace( '/[^0-9A-Za-z_.\-]/', '', (string) $req->get_param( 'id' ) );
 		if ( '' === $id ) {
 			return self::rest_out( new WP_Error( 'args', 'Falta id.' ) );
 		}
