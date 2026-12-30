@@ -6,8 +6,8 @@
  *   banco de respuestas de la marca (reglas por palabras clave, en el navegador, coste cero).
  * - Facebook e Instagram: lee los comentarios con la API Graph de Meta (gratis, con un token de
  *   página guardado aquí) y publica u oculta respuestas con un clic.
- * - YouTube: lee los comentarios con una clave de API gratuita; la respuesta se copia y se abre
- *   el comentario en YouTube (responder por API exigiría OAuth).
+ * - YouTube: lee los comentarios con una clave de API gratuita. Si se conecta la cuenta del canal
+ *   (OAuth de Google, con el ID de cliente del proyecto propio), publica respuestas con un clic, gratis.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -23,6 +23,155 @@ class Luna_Respuestas {
 		add_action( 'wp_ajax_luna_resp_fetch', array( __CLASS__, 'ajax_fetch' ) );
 		add_action( 'wp_ajax_luna_resp_reply', array( __CLASS__, 'ajax_reply' ) );
 		add_action( 'wp_ajax_luna_resp_hide', array( __CLASS__, 'ajax_hide' ) );
+		add_action( 'admin_post_luna_resp_yt_connect', array( __CLASS__, 'yt_connect' ) );
+		add_action( 'admin_post_luna_resp_yt_disconnect', array( __CLASS__, 'yt_disconnect' ) );
+		add_action( 'rest_api_init', function () {
+			register_rest_route( 'luna/v1', '/yt-oauth', array(
+				'methods'             => 'GET',
+				'callback'            => array( __CLASS__, 'yt_callback' ),
+				'permission_callback' => '__return_true', // protegido por el parámetro state de un solo uso
+			) );
+		} );
+	}
+
+	/* ---------- YouTube OAuth (para publicar respuestas) ---------- */
+
+	const YT_SCOPE = 'https://www.googleapis.com/auth/youtube.force-ssl';
+
+	public static function yt_redirect_uri() {
+		return rest_url( 'luna/v1/yt-oauth' );
+	}
+
+	public static function yt_connect() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( 'No permitido' );
+		}
+		check_admin_referer( 'luna_resp_yt_connect' );
+		$s = self::settings();
+		if ( '' === $s['yt_client_id'] || '' === $s['yt_client_secret'] ) {
+			wp_safe_redirect( admin_url( 'admin.php?page=luna-respuestas&yt=nocreds#ajustes' ) );
+			exit;
+		}
+		$state = wp_generate_password( 32, false );
+		set_transient( 'luna_yt_state_' . $state, get_current_user_id(), 15 * MINUTE_IN_SECONDS );
+		$url = add_query_arg( array(
+			'client_id'              => $s['yt_client_id'],
+			'redirect_uri'           => self::yt_redirect_uri(),
+			'response_type'          => 'code',
+			'scope'                  => self::YT_SCOPE,
+			'access_type'            => 'offline',
+			'prompt'                 => 'consent',
+			'include_granted_scopes' => 'true',
+			'state'                  => $state,
+		), 'https://accounts.google.com/o/oauth2/v2/auth' );
+		wp_redirect( $url ); // phpcs:ignore WordPress.Security.SafeRedirect -- Google
+		exit;
+	}
+
+	public static function yt_callback( WP_REST_Request $req ) {
+		$back  = admin_url( 'admin.php?page=luna-respuestas' );
+		$state = preg_replace( '/[^A-Za-z0-9]/', '', (string) $req->get_param( 'state' ) );
+		if ( '' === $state || ! get_transient( 'luna_yt_state_' . $state ) ) {
+			wp_safe_redirect( $back . '&yt=state#ajustes' );
+			exit;
+		}
+		delete_transient( 'luna_yt_state_' . $state );
+		$code = (string) $req->get_param( 'code' );
+		if ( '' === $code ) {
+			wp_safe_redirect( $back . '&yt=denied#ajustes' );
+			exit;
+		}
+		$s = self::settings();
+		$r = wp_remote_post( 'https://oauth2.googleapis.com/token', array(
+			'timeout' => 20,
+			'body'    => array(
+				'code'          => $code,
+				'client_id'     => $s['yt_client_id'],
+				'client_secret' => $s['yt_client_secret'],
+				'redirect_uri'  => self::yt_redirect_uri(),
+				'grant_type'    => 'authorization_code',
+			),
+		) );
+		$b = is_wp_error( $r ) ? array() : json_decode( wp_remote_retrieve_body( $r ), true );
+		if ( empty( $b['refresh_token'] ) ) {
+			wp_safe_redirect( $back . '&yt=token#ajustes' );
+			exit;
+		}
+		$s['yt_refresh'] = $b['refresh_token'];
+		set_transient( 'luna_yt_access', $b['access_token'], max( 60, (int) ( $b['expires_in'] ?? 3600 ) - 120 ) );
+		// ¿Qué canal se ha conectado?
+		$c = wp_remote_get( 'https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true', array(
+			'timeout' => 20,
+			'headers' => array( 'Authorization' => 'Bearer ' . $b['access_token'] ),
+		) );
+		$cb                   = is_wp_error( $c ) ? array() : json_decode( wp_remote_retrieve_body( $c ), true );
+		$s['yt_oauth_chan']   = $cb['items'][0]['id'] ?? '';
+		$s['yt_oauth_name']   = $cb['items'][0]['snippet']['title'] ?? '';
+		update_option( self::OPT, $s, false );
+		wp_safe_redirect( $back . '&yt=ok#ajustes' );
+		exit;
+	}
+
+	public static function yt_disconnect() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( 'No permitido' );
+		}
+		check_admin_referer( 'luna_resp_yt_disconnect' );
+		$s = self::settings();
+		if ( '' !== $s['yt_refresh'] ) {
+			wp_remote_post( 'https://oauth2.googleapis.com/revoke', array( 'timeout' => 15, 'body' => array( 'token' => $s['yt_refresh'] ) ) );
+		}
+		$s['yt_refresh'] = $s['yt_oauth_chan'] = $s['yt_oauth_name'] = '';
+		update_option( self::OPT, $s, false );
+		delete_transient( 'luna_yt_access' );
+		wp_safe_redirect( admin_url( 'admin.php?page=luna-respuestas&yt=off#ajustes' ) );
+		exit;
+	}
+
+	private static function yt_token() {
+		$t = get_transient( 'luna_yt_access' );
+		if ( $t ) {
+			return $t;
+		}
+		$s = self::settings();
+		if ( '' === $s['yt_refresh'] ) {
+			return new WP_Error( 'yt_off', 'YouTube no está conectado (Ajustes → Conectar YouTube).' );
+		}
+		$r = wp_remote_post( 'https://oauth2.googleapis.com/token', array(
+			'timeout' => 20,
+			'body'    => array(
+				'client_id'     => $s['yt_client_id'],
+				'client_secret' => $s['yt_client_secret'],
+				'refresh_token' => $s['yt_refresh'],
+				'grant_type'    => 'refresh_token',
+			),
+		) );
+		$b = is_wp_error( $r ) ? array() : json_decode( wp_remote_retrieve_body( $r ), true );
+		if ( empty( $b['access_token'] ) ) {
+			return new WP_Error( 'yt_refresh', 'Google ha cerrado la conexión de YouTube: vuelve a pulsar «Conectar YouTube» en Ajustes.' );
+		}
+		set_transient( 'luna_yt_access', $b['access_token'], max( 60, (int) ( $b['expires_in'] ?? 3600 ) - 120 ) );
+		return $b['access_token'];
+	}
+
+	private static function yt_reply( $thread_id, $text ) {
+		$tok = self::yt_token();
+		if ( is_wp_error( $tok ) ) {
+			return $tok;
+		}
+		$r = wp_remote_post( 'https://www.googleapis.com/youtube/v3/comments?part=snippet', array(
+			'timeout' => 20,
+			'headers' => array( 'Authorization' => 'Bearer ' . $tok, 'Content-Type' => 'application/json' ),
+			'body'    => wp_json_encode( array( 'snippet' => array( 'parentId' => $thread_id, 'textOriginal' => $text ) ) ),
+		) );
+		if ( is_wp_error( $r ) ) {
+			return $r;
+		}
+		$b = json_decode( wp_remote_retrieve_body( $r ), true );
+		if ( isset( $b['error'] ) ) {
+			return new WP_Error( 'yt', 'YouTube: ' . ( $b['error']['message'] ?? 'error' ) );
+		}
+		return $b;
 	}
 
 	public static function menu() {
@@ -33,6 +182,7 @@ class Luna_Respuestas {
 		$s = get_option( self::OPT, array() );
 		return wp_parse_args( is_array( $s ) ? $s : array(), array(
 			'page_id' => '', 'page_token' => '', 'ig_id' => '', 'yt_key' => '', 'yt_channel' => '',
+			'yt_client_id' => '', 'yt_client_secret' => '', 'yt_refresh' => '', 'yt_oauth_chan' => '', 'yt_oauth_name' => '',
 		) );
 	}
 
@@ -42,12 +192,12 @@ class Luna_Respuestas {
 		}
 		check_admin_referer( 'luna_resp_save' );
 		$old = self::settings();
-		$new = array();
-		foreach ( array( 'page_id', 'ig_id', 'yt_channel' ) as $k ) {
+		$new = $old; // conserva la conexión de YouTube (yt_refresh y canal)
+		foreach ( array( 'page_id', 'ig_id', 'yt_channel', 'yt_client_id' ) as $k ) {
 			$new[ $k ] = sanitize_text_field( wp_unslash( $_POST[ $k ] ?? '' ) );
 		}
 		// Los secretos solo se cambian si se escribe algo nuevo (el campo se muestra vacío).
-		foreach ( array( 'page_token', 'yt_key' ) as $k ) {
+		foreach ( array( 'page_token', 'yt_key', 'yt_client_secret' ) as $k ) {
 			$v         = trim( sanitize_text_field( wp_unslash( $_POST[ $k ] ?? '' ) ) );
 			$new[ $k ] = '' !== $v ? $v : $old[ $k ];
 			if ( ! empty( $_POST[ 'clear_' . $k ] ) ) {
@@ -204,7 +354,7 @@ class Luna_Respuestas {
 				'post'     => '',
 				'link'     => 'https://www.youtube.com/watch?v=' . rawurlencode( $vid ) . '&lc=' . rawurlencode( $t['id'] ),
 				'answered' => $answered,
-				'can_post' => false,
+				'can_post' => '' !== $s['yt_refresh'],
 			);
 		}
 		return $out;
@@ -250,6 +400,8 @@ class Luna_Respuestas {
 			$r = self::graph( $id . '/comments', array( 'message' => $text ), 'POST' );
 		} elseif ( 'instagram' === $net ) {
 			$r = self::graph( $id . '/replies', array( 'message' => $text ), 'POST' );
+		} elseif ( 'youtube' === $net ) {
+			$r = self::yt_reply( $id, $text );
 		} else {
 			wp_send_json_error( 'Esta red no permite responder desde aquí: copia la respuesta.' );
 		}
@@ -335,14 +487,49 @@ class Luna_Respuestas {
 							<?php if ( $s['page_token'] ) : ?><label><input type="checkbox" name="clear_page_token" value="1"> Borrar</label><?php endif; ?></td></tr>
 						<tr><th>ID de la cuenta de Instagram (opcional)</th><td><input name="ig_id" class="regular-text" value="<?php echo esc_attr( $s['ig_id'] ); ?>"><p class="description">Solo si tu Instagram es profesional y está vinculado a la página.</p></td></tr>
 					</table>
-					<h2>YouTube (solo lectura, gratis)</h2>
+					<h2>YouTube (gratis)</h2>
 					<table class="form-table">
 						<tr><th>ID del canal (empieza por UC)</th><td><input name="yt_channel" class="regular-text" value="<?php echo esc_attr( $s['yt_channel'] ); ?>"></td></tr>
 						<tr><th>Clave de API de YouTube</th><td><input type="password" name="yt_key" class="regular-text" autocomplete="off" placeholder="<?php echo $s['yt_key'] ? 'Guardada · escribe una nueva para cambiarla' : 'Pega aquí la clave'; ?>">
 							<?php if ( $s['yt_key'] ) : ?><label><input type="checkbox" name="clear_yt_key" value="1"> Borrar</label><?php endif; ?></td></tr>
+						<tr><th>ID de cliente OAuth (para publicar respuestas)</th><td><input name="yt_client_id" class="large-text" value="<?php echo esc_attr( $s['yt_client_id'] ); ?>" placeholder="….apps.googleusercontent.com"></td></tr>
+						<tr><th>Secreto del cliente OAuth</th><td><input type="password" name="yt_client_secret" class="regular-text" autocomplete="off" placeholder="<?php echo $s['yt_client_secret'] ? 'Guardado · escribe uno nuevo para cambiarlo' : 'Pega aquí el secreto'; ?>">
+							<?php if ( $s['yt_client_secret'] ) : ?><label><input type="checkbox" name="clear_yt_client_secret" value="1"> Borrar</label><?php endif; ?></td></tr>
+						<tr><th>URI de redireccionamiento</th><td><code><?php echo esc_html( self::yt_redirect_uri() ); ?></code><p class="description">Cópiala tal cual en Google Cloud (paso 4 de la ayuda de abajo).</p></td></tr>
 					</table>
 					<?php submit_button( 'Guardar' ); ?>
 				</form>
+				<?php
+				$ytmsg = array(
+					'ok'      => array( 'success', 'YouTube conectado. Ya puedes publicar respuestas desde la bandeja.' ),
+					'off'     => array( 'success', 'YouTube desconectado.' ),
+					'nocreds' => array( 'error', 'Primero guarda el ID de cliente y el secreto OAuth.' ),
+					'denied'  => array( 'error', 'No se dio permiso en Google. Vuelve a intentarlo.' ),
+					'state'   => array( 'error', 'El enlace de conexión caducó. Vuelve a pulsar «Conectar YouTube».' ),
+					'token'   => array( 'error', 'Google no devolvió el permiso. Revisa el ID de cliente, el secreto y la URI de redireccionamiento.' ),
+				);
+				$k = sanitize_key( $_GET['yt'] ?? '' );
+				if ( isset( $ytmsg[ $k ] ) ) :
+					?><div class="notice notice-<?php echo esc_attr( $ytmsg[ $k ][0] ); ?>"><p><?php echo esc_html( $ytmsg[ $k ][1] ); ?></p></div><?php
+				endif;
+				?>
+				<h2>Publicar respuestas en YouTube</h2>
+				<?php if ( '' !== $s['yt_refresh'] ) : ?>
+					<p>✅ Conectado como <b><?php echo esc_html( $s['yt_oauth_name'] ?: 'canal de YouTube' ); ?></b>
+					<?php if ( $s['yt_channel'] && $s['yt_oauth_chan'] && $s['yt_oauth_chan'] !== $s['yt_channel'] ) : ?>
+						<span class="lr-warn">⚠️ Este no es el canal del ID de arriba: desconecta y elige el canal correcto en Google.</span>
+					<?php endif; ?></p>
+					<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+						<input type="hidden" name="action" value="luna_resp_yt_disconnect"><?php wp_nonce_field( 'luna_resp_yt_disconnect' ); ?>
+						<button class="button">Desconectar YouTube</button>
+					</form>
+				<?php else : ?>
+					<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+						<input type="hidden" name="action" value="luna_resp_yt_connect"><?php wp_nonce_field( 'luna_resp_yt_connect' ); ?>
+						<button class="button button-primary" <?php disabled( '' === $s['yt_client_id'] || '' === $s['yt_client_secret'] ); ?>>Conectar YouTube</button>
+						<span class="description">Entra con la cuenta de Google del canal Luminanima y, si te pregunta, elige el canal Luminanima.</span>
+					</form>
+				<?php endif; ?>
 				<details class="lr-help"><summary>Cómo conseguir el token de Facebook (una vez, gratis)</summary><ol>
 					<li>Entra en developers.facebook.com con tu cuenta, «Mis apps» → «Crear app» → tipo «Empresa». Nombre: Luminanima Respuestas.</li>
 					<li>Abre «Herramientas» → «Explorador de la API Graph». Arriba a la derecha elige tu app.</li>
@@ -356,6 +543,14 @@ class Luna_Respuestas {
 					<li>«API y servicios» → «Biblioteca» → activa «YouTube Data API v3».</li>
 					<li>«Credenciales» → «Crear credenciales» → «Clave de API». Restríngela a YouTube Data API v3 y pégala aquí.</li>
 					<li>El ID del canal está en YouTube → Configuración → Configuración avanzada.</li>
+				</ol></details>
+				<details class="lr-help"><summary>Cómo conseguir el ID de cliente OAuth para publicar en YouTube (gratis, una vez)</summary><ol>
+					<li>console.cloud.google.com, en el mismo proyecto de la clave de YouTube.</li>
+					<li>«API y servicios» → «Pantalla de consentimiento de OAuth» (o «Google Auth Platform»): tipo <b>Externo</b>, nombre «Luminanima Respuestas», tu correo de asistencia y de contacto. Guarda.</li>
+					<li>En «Público» (o «Usuarios de prueba») pulsa <b>«Publicar app» → pasar a Producción</b>. Si se queda en «Prueba», Google desconecta YouTube cada 7 días.</li>
+					<li>«Credenciales» → «Crear credenciales» → «ID de cliente de OAuth» → tipo <b>Aplicación web</b>. En «URI de redireccionamiento autorizados» pega exactamente la URI de arriba. Crear.</li>
+					<li>Copia el <b>ID de cliente</b> y el <b>secreto del cliente</b>, pégalos arriba y pulsa Guardar.</li>
+					<li>Pulsa «Conectar YouTube». Google avisará «Google no ha verificado esta aplicación»: es tu propia app, pulsa «Configuración avanzada» → «Ir a Luminanima Respuestas» → Continuar.</li>
 				</ol></details>
 				<p class="description">TikTok y Pinterest no permiten leer ni responder comentarios con una API gratuita: usa la pestaña «Pegar comentarios» y el botón Copiar.</p>
 			</section>
@@ -413,7 +608,7 @@ class Luna_Respuestas {
 				'<textarea rows="2">'+esc(s.opts[0]||'')+'</textarea>'+
 				(s.opts.length>1?'<div>'+s.opts.slice(1,4).map((o,i)=>'<span class="lr-alt" data-i="'+(i+1)+'">Otra opción '+(i+1)+'</span>').join(' · ')+'</div>':'')+
 				'<div class="lr-acts"><button class="button lr-copy">Copiar</button>'+
-				(postable&&item.can_post?'<button class="button button-primary lr-send">Publicar respuesta</button><button class="button lr-hide">Ocultar comentario</button>':'')+
+				(postable&&item.can_post?'<button class="button button-primary lr-send">Publicar respuesta</button>'+(item.net!=='youtube'?'<button class="button lr-hide">Ocultar comentario</button>':''):'')+
 				(item.link?'<a class="button" target="_blank" rel="noopener" href="'+esc(item.link)+'">Abrir</a>':'')+'</div>';
 			const ta=el.querySelector('textarea');
 			el.querySelectorAll('.lr-alt').forEach(a=>a.onclick=()=>{ta.value=s.opts[+a.dataset.i]});
