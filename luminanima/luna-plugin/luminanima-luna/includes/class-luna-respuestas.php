@@ -31,6 +31,23 @@ class Luna_Respuestas {
 				'callback'            => array( __CLASS__, 'yt_callback' ),
 				'permission_callback' => '__return_true', // protegido por el parámetro state de un solo uso
 			) );
+			// Endpoints de administración (contraseña de aplicación de un administrador): estado, leer, responder, borrar.
+			$admin = function () {
+				return current_user_can( 'manage_options' );
+			};
+			register_rest_route( 'luna/v1', '/resp/youtube', array(
+				array( 'methods' => 'GET', 'callback' => array( __CLASS__, 'rest_yt_list' ), 'permission_callback' => $admin ),
+			) );
+			register_rest_route( 'luna/v1', '/resp/youtube/status', array(
+				array( 'methods' => 'GET', 'callback' => array( __CLASS__, 'rest_yt_status' ), 'permission_callback' => $admin ),
+			) );
+			register_rest_route( 'luna/v1', '/resp/youtube/reply', array(
+				array( 'methods' => 'POST', 'callback' => array( __CLASS__, 'rest_yt_reply' ), 'permission_callback' => $admin ),
+			) );
+			register_rest_route( 'luna/v1', '/resp/youtube/comment', array(
+				array( 'methods' => 'POST', 'callback' => array( __CLASS__, 'rest_yt_comment' ), 'permission_callback' => $admin ),
+				array( 'methods' => 'DELETE', 'callback' => array( __CLASS__, 'rest_yt_delete' ), 'permission_callback' => $admin ),
+			) );
 		} );
 	}
 
@@ -152,6 +169,77 @@ class Luna_Respuestas {
 		}
 		set_transient( 'luna_yt_access', $b['access_token'], max( 60, (int) ( $b['expires_in'] ?? 3600 ) - 120 ) );
 		return $b['access_token'];
+	}
+
+	private static function yt_api( $method, $path, $body = null ) {
+		$tok = self::yt_token();
+		if ( is_wp_error( $tok ) ) {
+			return $tok;
+		}
+		$args = array( 'method' => $method, 'timeout' => 20, 'headers' => array( 'Authorization' => 'Bearer ' . $tok ) );
+		if ( null !== $body ) {
+			$args['headers']['Content-Type'] = 'application/json';
+			$args['body']                    = wp_json_encode( $body );
+		}
+		$r = wp_remote_request( 'https://www.googleapis.com/youtube/v3/' . $path, $args );
+		if ( is_wp_error( $r ) ) {
+			return $r;
+		}
+		$code = wp_remote_retrieve_response_code( $r );
+		$b    = json_decode( wp_remote_retrieve_body( $r ), true );
+		if ( $code >= 300 || isset( $b['error'] ) ) {
+			return new WP_Error( 'yt', 'YouTube: ' . ( $b['error']['message'] ?? ( 'HTTP ' . $code ) ) );
+		}
+		return is_array( $b ) ? $b : array( 'ok' => true );
+	}
+
+	private static function rest_out( $r ) {
+		return is_wp_error( $r ) ? new WP_REST_Response( array( 'error' => $r->get_error_message() ), 400 ) : rest_ensure_response( $r );
+	}
+
+	public static function rest_yt_status() {
+		$s = self::settings();
+		$c = self::yt_api( 'GET', 'channels?part=snippet&mine=true' );
+		return self::rest_out( is_wp_error( $c ) ? $c : array(
+			'connected'      => true,
+			'channel_id'     => $c['items'][0]['id'] ?? '',
+			'channel_name'   => $c['items'][0]['snippet']['title'] ?? '',
+			'expected'       => $s['yt_channel'],
+			'read_key_saved' => '' !== $s['yt_key'],
+		) );
+	}
+
+	public static function rest_yt_list() {
+		return self::rest_out( self::fetch_youtube() );
+	}
+
+	public static function rest_yt_reply( WP_REST_Request $req ) {
+		$id   = preg_replace( '/[^0-9A-Za-z_\-]/', '', (string) $req->get_param( 'parent_id' ) );
+		$text = sanitize_textarea_field( (string) $req->get_param( 'text' ) );
+		if ( '' === $id || '' === $text ) {
+			return self::rest_out( new WP_Error( 'args', 'Faltan parent_id o text.' ) );
+		}
+		return self::rest_out( self::yt_reply( $id, $text ) );
+	}
+
+	public static function rest_yt_comment( WP_REST_Request $req ) {
+		$s    = self::settings();
+		$vid  = preg_replace( '/[^0-9A-Za-z_\-]/', '', (string) $req->get_param( 'video_id' ) );
+		$text = sanitize_textarea_field( (string) $req->get_param( 'text' ) );
+		if ( '' === $vid || '' === $text ) {
+			return self::rest_out( new WP_Error( 'args', 'Faltan video_id o text.' ) );
+		}
+		return self::rest_out( self::yt_api( 'POST', 'commentThreads?part=snippet', array(
+			'snippet' => array( 'channelId' => $s['yt_channel'], 'videoId' => $vid, 'topLevelComment' => array( 'snippet' => array( 'textOriginal' => $text ) ) ),
+		) ) );
+	}
+
+	public static function rest_yt_delete( WP_REST_Request $req ) {
+		$id = preg_replace( '/[^0-9A-Za-z_\-]/', '', (string) $req->get_param( 'id' ) );
+		if ( '' === $id ) {
+			return self::rest_out( new WP_Error( 'args', 'Falta id.' ) );
+		}
+		return self::rest_out( self::yt_api( 'DELETE', 'comments?id=' . rawurlencode( $id ) ) );
 	}
 
 	private static function yt_reply( $thread_id, $text ) {
