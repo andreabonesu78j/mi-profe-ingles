@@ -181,7 +181,7 @@ class Luna_Respuestas {
 	private static function settings() {
 		$s = get_option( self::OPT, array() );
 		return wp_parse_args( is_array( $s ) ? $s : array(), array(
-			'page_id' => '', 'page_token' => '', 'ig_id' => '', 'yt_key' => '', 'yt_channel' => '',
+			'page_id' => '1524999430694609', 'page_token' => '', 'ig_id' => '', 'yt_key' => '', 'yt_channel' => 'UCvZdYRvVnjbSPONL3kNUKDw',
 			'yt_client_id' => '', 'yt_client_secret' => '', 'yt_refresh' => '', 'yt_oauth_chan' => '', 'yt_oauth_name' => '',
 		) );
 	}
@@ -203,6 +203,12 @@ class Luna_Respuestas {
 			if ( ! empty( $_POST[ 'clear_' . $k ] ) ) {
 				$new[ $k ] = '';
 			}
+		}
+		if ( '' !== $new['yt_client_id'] && ! preg_match( '/\.apps\.googleusercontent\.com$/', $new['yt_client_id'] ) ) {
+			$new['yt_client_id'] = ''; // el navegador a veces rellena aquí el correo
+		}
+		if ( '' !== $new['page_token'] && strlen( $new['page_token'] ) < 60 ) {
+			$new['page_token'] = $old['page_token']; // una contraseña autorrellenada no es un token de Meta
 		}
 		update_option( self::OPT, $new, false );
 		wp_safe_redirect( admin_url( 'admin.php?page=luna-respuestas&saved=1#ajustes' ) );
@@ -477,23 +483,23 @@ class Luna_Respuestas {
 
 			<section id="ajustes" class="lr-panel" hidden>
 				<?php if ( isset( $_GET['saved'] ) ) : ?><div class="notice notice-success"><p>Guardado.</p></div><?php endif; ?>
-				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+				<form method="post" autocomplete="off" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 					<input type="hidden" name="action" value="luna_resp_save">
 					<?php wp_nonce_field( 'luna_resp_save' ); ?>
 					<h2>Facebook e Instagram (API Graph de Meta, gratis)</h2>
 					<table class="form-table">
 						<tr><th>ID de la página de Facebook</th><td><input name="page_id" class="regular-text" value="<?php echo esc_attr( $s['page_id'] ); ?>"></td></tr>
-						<tr><th>Token de la página</th><td><input type="password" name="page_token" class="regular-text" autocomplete="off" placeholder="<?php echo $s['page_token'] ? 'Guardado · escribe uno nuevo para cambiarlo' : 'Pega aquí el token'; ?>">
+						<tr><th>Token de la página</th><td><input type="password" data-lpignore="true" name="page_token" class="regular-text" autocomplete="new-password" placeholder="<?php echo $s['page_token'] ? 'Guardado · escribe uno nuevo para cambiarlo' : 'Pega aquí el token'; ?>">
 							<?php if ( $s['page_token'] ) : ?><label><input type="checkbox" name="clear_page_token" value="1"> Borrar</label><?php endif; ?></td></tr>
 						<tr><th>ID de la cuenta de Instagram (opcional)</th><td><input name="ig_id" class="regular-text" value="<?php echo esc_attr( $s['ig_id'] ); ?>"><p class="description">Solo si tu Instagram es profesional y está vinculado a la página.</p></td></tr>
 					</table>
 					<h2>YouTube (gratis)</h2>
 					<table class="form-table">
 						<tr><th>ID del canal (empieza por UC)</th><td><input name="yt_channel" class="regular-text" value="<?php echo esc_attr( $s['yt_channel'] ); ?>"></td></tr>
-						<tr><th>Clave de API de YouTube</th><td><input type="password" name="yt_key" class="regular-text" autocomplete="off" placeholder="<?php echo $s['yt_key'] ? 'Guardada · escribe una nueva para cambiarla' : 'Pega aquí la clave'; ?>">
+						<tr><th>Clave de API de YouTube</th><td><input type="password" data-lpignore="true" name="yt_key" class="regular-text" autocomplete="new-password" placeholder="<?php echo $s['yt_key'] ? 'Guardada · escribe una nueva para cambiarla' : 'Pega aquí la clave'; ?>">
 							<?php if ( $s['yt_key'] ) : ?><label><input type="checkbox" name="clear_yt_key" value="1"> Borrar</label><?php endif; ?></td></tr>
-						<tr><th>ID de cliente OAuth (para publicar respuestas)</th><td><input name="yt_client_id" class="large-text" value="<?php echo esc_attr( $s['yt_client_id'] ); ?>" placeholder="….apps.googleusercontent.com"></td></tr>
-						<tr><th>Secreto del cliente OAuth</th><td><input type="password" name="yt_client_secret" class="regular-text" autocomplete="off" placeholder="<?php echo $s['yt_client_secret'] ? 'Guardado · escribe uno nuevo para cambiarlo' : 'Pega aquí el secreto'; ?>">
+						<tr><th>ID de cliente OAuth (para publicar respuestas)</th><td><input name="yt_client_id" class="large-text" autocomplete="off" data-lpignore="true" value="<?php echo esc_attr( $s['yt_client_id'] ); ?>" placeholder="….apps.googleusercontent.com"></td></tr>
+						<tr><th>Secreto del cliente OAuth</th><td><input type="password" data-lpignore="true" name="yt_client_secret" class="regular-text" autocomplete="new-password" placeholder="<?php echo $s['yt_client_secret'] ? 'Guardado · escribe uno nuevo para cambiarlo' : 'Pega aquí el secreto'; ?>">
 							<?php if ( $s['yt_client_secret'] ) : ?><label><input type="checkbox" name="clear_yt_client_secret" value="1"> Borrar</label><?php endif; ?></td></tr>
 						<tr><th>URI de redireccionamiento</th><td><code><?php echo esc_html( self::yt_redirect_uri() ); ?></code><p class="description">Cópiala tal cual en Google Cloud (paso 4 de la ayuda de abajo).</p></td></tr>
 					</table>
