@@ -211,7 +211,7 @@
  },
  {
   "n": 15,
-  "published": false,
+  "published": true,
   "args": {
    "board_id": "944559790537713981",
    "title": "12 visualizaciones guiadas para relajarte y conectar contigo",
@@ -226,7 +226,7 @@
  },
  {
   "n": 16,
-  "published": false,
+  "published": true,
   "args": {
    "board_id": "944559790537713981",
    "title": "Reto de mindfulness de 21 días para principiantes (10 minutos al día)",
