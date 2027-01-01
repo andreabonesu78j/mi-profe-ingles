@@ -145,7 +145,7 @@ function mixVoice(music, A, lines, out, ev = []) {
   const L = lines.length;
   const sp = ev.map((e, j) => `[${L + 1 + j}:a]aresample=44100,aformat=channel_layouts=stereo,volume=${e[2]},adelay=${Math.round(e[1] * 1000)}:all=1[s${j}]`);
   const sfx = ev.length ? ';' + sp.join(';') + `;${ev.map((_, j) => `[s${j}]`).join('')}amix=inputs=${ev.length}:normalize=0[fx]` : '';
-  const fc = parts.join(';') + sfx + `;${lines.map((_, k) => `[v${k}]`).join('')}amix=inputs=${lines.length}:normalize=0,loudnorm=I=-15:TP=-1.5[vo];[0:a]volume=0.45[mu];[mu][vo]${ev.length ? '[fx]' : ''}amix=inputs=${ev.length ? 3 : 2}:normalize=0:duration=first,loudnorm=I=-14:TP=-2:LRA=11[m]`;
+  const fc = parts.join(';') + sfx + `;${lines.map((_, k) => `[v${k}]`).join('')}amix=inputs=${lines.length}:normalize=0,loudnorm=I=-15:TP=-1.5[vo];[0:a]volume=0.45[mu];[mu][vo]${ev.length ? '[fx]' : ''}amix=inputs=${ev.length ? 3 : 2}:normalize=0:duration=first,loudnorm=I=-14:TP=-2:LRA=11,alimiter=limit=0.79:level=false[m]`;
   args.push('-filter_complex', fc, '-map', '[m]', '-c:a', 'aac', '-b:a', '192k', out);
   execFileSync('ffmpeg', args);
 }
