@@ -1,9 +1,51 @@
 [
- {"fecha":"2027-01-01 20:00 MX","postId":"d3b83f58-6966-4a16-a2a7-3a3af6fbb98e","revision":"f84c0e41","que":"Reel testers Lumia (fijar arriba)"},
- {"fecha":"2027-01-02 20:00 MX","postId":"82274d1b-097f-439a-a1c1-664f86c4fff1","revision":"483a9e2a","que":"Reel elige una carta enero"},
- {"fecha":"2027-01-03 20:00 MX","postId":"c30ca695-5b7c-4f29-84e2-5a4466de458e","revision":"44a49450","que":"Reel 2027 año 11"},
- {"fecha":"2027-01-04 20:00 MX","postId":"bbdac1bf-9bac-4a6f-8340-d44a8909e6c1","revision":"49a6ec2f","que":"Carrusel 4 guías"},
- {"fecha":"2027-01-05 20:00 MX","postId":"a7b7f1fb-a122-4505-80e5-aea256eb595f","revision":"88612cc7","que":"Reel carta según tu signo"},
- {"fecha":"2027-01-07 20:00 MX","postId":"2c39d40c-5680-4cfc-a460-ae458079b8b4","revision":"02d10f6b","que":"Reel testers (recordatorio)"},
- {"fecha":"2027-01-21 20:00 MX","postId":"ed648460-ac77-4d10-8c8b-372d743d0043","revision":"d50c0262","que":"Reel luna llena del Lobo"}
+ {
+  "fecha": "2027-01-01 20:00 MX",
+  "postId": "d3b83f58-6966-4a16-a2a7-3a3af6fbb98e",
+  "revision": "f84c0e41",
+  "que": "Reel testers Lumia (fijar arriba)",
+  "estado": "programado"
+ },
+ {
+  "fecha": "2027-01-02 20:00 MX",
+  "postId": "82274d1b-097f-439a-a1c1-664f86c4fff1",
+  "revision": "483a9e2a",
+  "que": "Reel elige una carta enero",
+  "estado": "programado"
+ },
+ {
+  "fecha": "2027-01-03 20:00 MX",
+  "postId": "c30ca695-5b7c-4f29-84e2-5a4466de458e",
+  "revision": "44a49450",
+  "que": "Reel 2027 año 11",
+  "estado": "programado"
+ },
+ {
+  "fecha": "2027-01-04 20:00 MX",
+  "postId": "bbdac1bf-9bac-4a6f-8340-d44a8909e6c1",
+  "revision": "49a6ec2f",
+  "que": "Carrusel 4 guías",
+  "estado": "programado"
+ },
+ {
+  "fecha": "2027-01-05 20:00 MX",
+  "postId": "a7b7f1fb-a122-4505-80e5-aea256eb595f",
+  "revision": "88612cc7",
+  "que": "Reel carta según tu signo",
+  "estado": "programado"
+ },
+ {
+  "fecha": "2027-01-07 20:00 MX",
+  "postId": "2c39d40c-5680-4cfc-a460-ae458079b8b4",
+  "revision": "02d10f6b",
+  "que": "Reel testers (recordatorio)",
+  "estado": "programado"
+ },
+ {
+  "fecha": "2027-01-21 20:00 MX",
+  "postId": "ed648460-ac77-4d10-8c8b-372d743d0043",
+  "revision": "d50c0262",
+  "que": "Reel luna llena del Lobo",
+  "estado": "programado"
+ }
 ]

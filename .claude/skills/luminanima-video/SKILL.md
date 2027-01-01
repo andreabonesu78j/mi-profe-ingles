@@ -114,6 +114,7 @@ Pendiente: añadir `sfxEvents` a `video/render.js` y a `testers.js`, y sustituir
    - Crea el borrador con `vidiq_social_post_draft_create`, un destino por red:
      - TikTok: cuenta `_000Ly2WubCfRSEeotDVDIwToURisxiMNfy3`, `PUBLIC_TO_EVERYONE`, comentarios sí, música aceptada. Son los valores que Andrea aprobó; pregúntale si cambia algo.
      - Página de Facebook: `1524999430694609`.
+     - Instagram: cuenta `29558476187150305` (@luminanima_oficial). Los Reels van con el mismo vídeo; los carruseles, con las fotos de producto subidas con `vidiq_upload_image`.
    - Publica con `vidiq_social_post_publish`, solo después del sí de Andrea.
    - En TikTok el vídeo puede llegar como **borrador** a la app: avisa a Andrea para que lo publique desde allí.
    - En TikTok los enlaces no son clicables: di «enlace en mi perfil».
