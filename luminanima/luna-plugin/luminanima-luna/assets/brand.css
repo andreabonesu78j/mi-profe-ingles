@@ -1,0 +1,210 @@
+/* Luminanima brand layer (0.7.7): Literata headings, night & gold surfaces, shop pages. */
+@font-face { font-family: "Luna Literata"; src: url(fonts/literata-400.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Luna Literata"; src: url(fonts/literata-400-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Luna Literata"; src: url(fonts/literata-500.woff2) format("woff2"); font-weight: 500 700; font-style: normal; font-display: swap; }
+
+:root {
+	--lb-night: #1c1530; --lb-night-2: #2b2140; --lb-gold: #d6af5b; --lb-gold-light: #ecd49a; --lb-gold-dark: #8a6a1f;
+	--lb-cream: #fbfaf3; --lb-line-gold: rgba(214, 175, 91, .35);
+	--lb-serif: "Luna Literata", Georgia, "Times New Roman", serif;
+	--lb-shadow: 0 1px 2px rgba(28, 21, 48, .06), 0 12px 32px -12px rgba(28, 21, 48, .18);
+	--lb-glow: 0 0 0 1px var(--lb-line-gold), 0 20px 60px -20px rgba(214, 175, 91, .35);
+	--lb-night-bg: radial-gradient(120% 80% at 50% 0%, rgba(214, 175, 91, .16) 0%, transparent 55%), radial-gradient(60% 50% at 85% 100%, rgba(122, 92, 180, .25), transparent 70%), linear-gradient(180deg, #1c1530 0%, #2b2140 100%);
+}
+
+/* ---------- typography ---------- */
+.lp h1, .lp h2, .lp h3, .lp .lp-moon-name, .lp-shop h2 { font-family: var(--lb-serif); font-weight: 500; letter-spacing: -.01em; }
+.lp h1 { font-weight: 400; font-size: clamp(2.2rem, 1.5rem + 3vw, 3.6rem); line-height: 1.08; }
+.lp h2 { font-size: clamp(1.6rem, 1.25rem + 1.4vw, 2.3rem); }
+.lp p, .lp li, .lp dd { font-weight: 400; }
+.lp-kicker { letter-spacing: .2em; font-size: .74rem; }
+.lp-section > h2::after, .lp-band > h2::after { content: ""; display: block; width: 92px; height: 10px; margin-top: 10px;
+	background: linear-gradient(var(--lb-gold), var(--lb-gold)) left center / 38px 1px no-repeat, linear-gradient(var(--lb-gold), var(--lb-gold)) right center / 38px 1px no-repeat,
+	conic-gradient(from 45deg at 50% 50%, var(--lb-gold) 0 25%, transparent 0 50%, var(--lb-gold) 0 75%, transparent 0) center / 7px 7px no-repeat; }
+
+/* ---------- ritual hero: night panel ---------- */
+.lp-hero--ritual { position: relative; isolation: isolate; overflow: hidden; background: var(--lb-night-bg); color: #f4efe2; border-radius: 28px; padding: clamp(28px, 5vw, 64px); border: 1px solid var(--lb-line-gold); }
+.lp-hero--ritual::before { content: ""; position: absolute; z-index: -1; width: 520px; height: 520px; right: -140px; top: -160px; border-radius: 50%;
+	border: 1px dashed rgba(214, 175, 91, .35); box-shadow: 0 0 0 40px transparent, inset 0 0 0 60px rgba(214, 175, 91, .03); }
+.lp-hero--ritual h1 { color: #fbf6ea; }
+.lp-hero--ritual .lp-kicker { color: var(--lb-gold); }
+.lp-hero--ritual .lp-lead { color: #ddd5ea; }
+.lp-hero--ritual .lp-lead:first-of-type { font-family: var(--lb-serif); font-style: italic; font-size: 1.22rem; color: #f0e7d2; }
+.lp-hero--ritual .lp-moon-today { background: rgba(255, 255, 255, .04); border: 1px solid var(--lb-line-gold); backdrop-filter: blur(4px); box-shadow: var(--lb-glow); }
+.lp-hero--ritual .lp-moon .moon, .lp-hero--ritual .lp-moon-today svg { filter: drop-shadow(0 0 24px rgba(236, 212, 154, .35)); }
+@media (prefers-reduced-motion: no-preference) {
+	.lp-hero--ritual::before { animation: lb-orbit 240s linear infinite; }
+	@keyframes lb-orbit { to { transform: rotate(360deg); } }
+}
+
+/* ---------- steps: golden thread ---------- */
+.lp-steps { gap: 0; position: relative; }
+.lp-steps li { border: 0; border-radius: 0; padding: 4px 0 26px 66px; }
+.lp-steps li::after { content: ""; position: absolute; left: 20px; top: 46px; bottom: 0; width: 1px; background: linear-gradient(var(--lb-gold), var(--lb-line-gold)); }
+.lp-steps li:last-child::after { display: none; }
+.lp-steps li::before { left: 0; top: 0; width: 42px; height: 42px; background: var(--lb-cream); border: 1px solid var(--lb-gold); color: var(--lb-gold-dark); font-family: var(--lb-serif); font-weight: 500; font-size: 1.15rem; box-shadow: 0 0 0 5px #fff; }
+.lp-steps h3 { font-size: 1.2rem; padding-top: 8px; }
+
+/* ---------- cards ---------- */
+.lp-card { border-color: rgba(43, 33, 64, .08); border-radius: 18px; box-shadow: var(--lb-shadow); transition: transform .3s, box-shadow .3s, border-color .3s; }
+.lp-card:hover, .lp-anim .lp-card.is-in:hover { transform: translateY(-4px) !important; box-shadow: var(--lb-glow); border-color: var(--lb-line-gold); }
+.lp-card h3 { font-size: 1.25rem; }
+.lp-card .lp-card-icon, .lp-card > svg { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--lb-night-bg); color: var(--lb-gold-light); font-size: 26px; box-shadow: 0 0 0 1px var(--lb-line-gold); }
+.lp-card .lp-tag { align-self: flex-start; background: rgba(214, 175, 91, .15); color: var(--lb-gold-dark); border-radius: 99px; padding: 3px 10px; font-size: .74rem; letter-spacing: .04em; font-weight: 600; }
+
+/* ---------- notebook prompts ---------- */
+.lp-band { background: linear-gradient(180deg, #fbfaf3, #f4efe0); border: 1px solid rgba(214, 175, 91, .25); }
+
+/* ---------- WooCommerce: product, cart, checkout ---------- */
+body.woocommerce-page .wp-block-post-title, body.single-product .product_title, body.woocommerce-page h1, body.woocommerce-page h2.wp-block-heading { font-family: var(--lb-serif); font-weight: 400; letter-spacing: -.01em; }
+body.single-product .wp-block-post-title, body.single-product .product_title { font-size: clamp(1.9rem, 1.3rem + 2vw, 3rem); line-height: 1.1; }
+body.single-product .price, body.single-product .wc-block-components-product-price, body.single-product .wp-block-woocommerce-product-price { font-family: var(--lb-serif); font-size: 1.7rem !important; color: var(--lb-gold-dark); }
+body.single-product .price del { opacity: .5; font-size: .75em; }
+body.single-product .price ins { text-decoration: none; }
+body.single-product .woocommerce-product-gallery img, body.single-product .wp-block-woocommerce-product-image-gallery img, body.single-product .wc-block-product-gallery-large-image img { border-radius: 22px; box-shadow: var(--lb-glow); }
+body.woocommerce-page .single_add_to_cart_button, body.woocommerce-page .wc-block-components-button:not(.is-link), body.woocommerce-page .checkout-button, body.woocommerce-page .wp-block-button__link.add_to_cart_button {
+	background: linear-gradient(180deg, #e2bf72, #c99c42) !important; color: #1c1530 !important; border: 0 !important; border-radius: 999px !important;
+	padding: 1rem 2.2rem !important; font-weight: 700 !important; letter-spacing: .12em; text-transform: uppercase; font-size: .85rem !important;
+	box-shadow: 0 10px 30px -10px rgba(214, 175, 91, .7); transition: transform .2s, box-shadow .2s; }
+body.woocommerce-page .single_add_to_cart_button:hover, body.woocommerce-page .wc-block-components-button:not(.is-link):hover { transform: translateY(-2px); box-shadow: 0 14px 34px -10px rgba(214, 175, 91, .85); }
+.lb-trust { list-style: none; margin: 18px 0 0; padding: 16px 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; border: 1px solid var(--lb-line-gold); border-radius: 16px; background: linear-gradient(180deg, #fbfaf3, #f6efdf); font-size: .9rem; }
+.lb-trust li { display: flex; gap: 8px; align-items: center; color: #3a3346; }
+.lb-trust li::before { content: "✦"; color: var(--lb-gold); font-size: .8rem; }
+body.single-product .woocommerce-tabs ul.tabs, body.single-product .wc-tabs { border: 0 !important; }
+body.single-product .woocommerce-Tabs-panel, body.single-product .wp-block-woocommerce-product-details { max-width: 72ch; }
+body.single-product .woocommerce-Tabs-panel h3, body.single-product .wp-block-woocommerce-product-details h3 { font-family: var(--lb-serif); font-weight: 500; }
+body.single-product .woocommerce-Tabs-panel ul li::marker, body.single-product .wp-block-woocommerce-product-details ul li::marker { color: var(--lb-gold); }
+@media (max-width: 600px) { .lb-trust { grid-template-columns: 1fr; } }
+
+/* ---------- hub (0.7.8): night hero with today's moon ---------- */
+.lb-hero { position: relative; isolation: isolate; overflow: hidden; background: var(--lb-night-bg); color: #f4efe2; border-radius: 0 0 36px 36px; margin-top: 0 !important; margin-bottom: clamp(32px, 5vw, 64px) !important; padding: clamp(40px, 7vw, 96px) clamp(20px, 5vw, 64px); }
+.lb-hero-inner { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(24px, 5vw, 72px); align-items: center; }
+.lb-eyebrow { font: 600 .74rem/1.4 Manrope, system-ui, sans-serif; letter-spacing: .22em; text-transform: uppercase; color: var(--lb-gold); margin: 0 0 18px; }
+.lb-hero h1 { font-family: var(--lb-serif); font-weight: 400; font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.6rem); line-height: 1.04; letter-spacing: -.02em; color: #fbf6ea; margin: 0 0 20px; }
+.lb-hero h1 em { color: var(--lb-gold-light); }
+.lb-hero-sub { font-family: var(--lb-serif); font-style: italic; font-size: clamp(1.1rem, 1rem + .4vw, 1.3rem); line-height: 1.55; color: #e2dbec; max-width: 48ch; margin: 0 0 28px; }
+.lb-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+.lb-btn { display: inline-flex; align-items: center; justify-content: center; padding: 15px 28px; border-radius: 999px; font: 700 .82rem/1 Manrope, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; text-decoration: none !important; transition: transform .2s, box-shadow .2s, background .2s; }
+.lb-btn--gold { background: linear-gradient(180deg, #e2bf72, #c99c42); color: #1c1530 !important; box-shadow: 0 10px 30px -10px rgba(214, 175, 91, .75); }
+.lb-btn--ghost { color: #f4efe2 !important; box-shadow: inset 0 0 0 1px var(--lb-line-gold); }
+.lb-btn:hover { transform: translateY(-2px); }
+.lb-btn--ghost:hover { background: rgba(214, 175, 91, .12); }
+.lb-btn:focus-visible, .lb-today:focus-visible, .lb-path:focus-visible, .lb-hero-card:focus-visible { outline: 3px solid var(--lb-gold); outline-offset: 3px; }
+.lb-today { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border-radius: 999px; background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px var(--lb-line-gold); color: #e8e1f0 !important; text-decoration: none !important; font-size: .92rem; }
+.lb-today strong { color: #fff; font-weight: 600; }
+.lb-hero-art { position: relative; aspect-ratio: 1; width: 100%; max-width: 500px; justify-self: center; }
+.lb-orbit { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.lb-ring { fill: none; stroke: var(--lb-gold); stroke-width: .8; opacity: .55; }
+.lb-ring--dots { stroke-width: 2.4; stroke-dasharray: 0 13; stroke-linecap: round; opacity: .8; }
+.lb-ring--faint { opacity: .22; }
+.lb-planet { fill: var(--lb-gold-light); filter: drop-shadow(0 0 6px #ecd49a); }
+.lb-constellation polyline { fill: none; stroke: var(--lb-gold-light); stroke-width: .8; opacity: .45; }
+.lb-constellation circle { fill: var(--lb-gold-light); }
+.lb-star--big { filter: drop-shadow(0 0 5px #ecd49a); }
+.lb-orbit-spin { transform-origin: 250px 250px; }
+.lb-hero-moon { position: absolute; left: 50%; top: 50%; width: 40%; transform: translate(-50%, -50%); border-radius: 50%; box-shadow: 0 0 90px 24px rgba(236, 212, 154, .28); }
+.lb-hero-moon .lp-moon { display: block; width: 100%; height: auto; }
+.lb-hero-card { position: absolute; right: 2%; bottom: 0; width: 28%; transform: rotate(8deg); border-radius: 12px; overflow: hidden; box-shadow: var(--lb-glow), 0 24px 50px -10px rgba(0, 0, 0, .6); transition: transform .4s ease; }
+.lb-hero-card img { display: block; width: 100%; height: auto; }
+.lb-hero-card:hover { transform: rotate(3deg) translateY(-6px); }
+@media (prefers-reduced-motion: no-preference) {
+	.lb-orbit-spin { animation: lb-orbit 240s linear infinite; }
+	.lb-hero-moon { animation: lb-breathe 8s ease-in-out infinite; }
+	@keyframes lb-breathe { 50% { box-shadow: 0 0 110px 34px rgba(236, 212, 154, .36); } }
+}
+@media (max-width: 820px) {
+	.lb-hero-inner { grid-template-columns: 1fr; text-align: center; }
+	.lb-hero-art { order: -1; max-width: 300px; }
+	.lb-hero-sub { margin-left: auto; margin-right: auto; }
+	.lb-cta { justify-content: center; }
+}
+
+/* ---------- hub path cards ---------- */
+.lb-paths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 28px); margin: 28px auto 8px; }
+.lb-path { display: flex; flex-direction: column; background: #fff; border-radius: 160px 160px 20px 20px; border: 1px solid rgba(43, 33, 64, .08); box-shadow: var(--lb-shadow); text-decoration: none !important; color: #221b30 !important; overflow: hidden; transition: transform .3s, box-shadow .3s; }
+a.lb-path:hover { transform: translateY(-5px); box-shadow: var(--lb-glow); }
+.lb-path-arch { position: relative; isolation: isolate; overflow: hidden; display: grid; place-items: center; height: 170px; background: var(--lb-night-bg); border-radius: 160px 160px 0 0; outline: 1px solid var(--lb-line-gold); outline-offset: -8px; }
+.lb-icon { width: 62px; height: 62px; fill: none; stroke: var(--lb-gold-light); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 10px rgba(236, 212, 154, .35)); transition: transform .4s; }
+a.lb-path:hover .lb-icon { transform: scale(1.08) rotate(-4deg); }
+.lb-path-body { display: flex; flex-direction: column; gap: 8px; padding: 20px 22px 24px; text-align: center; }
+.lb-path-title { font-family: var(--lb-serif); font-size: 1.35rem; font-weight: 500; }
+.lb-path-text { color: #5b5468; font-size: .98rem; line-height: 1.55; }
+.lb-path-go { margin-top: 4px; font-weight: 700; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--lb-gold-dark); }
+.lb-path.is-soon { opacity: .72; }
+.lb-soon { display: inline-block; vertical-align: middle; margin-left: 6px; padding: 2px 9px; border-radius: 99px; background: rgba(214, 175, 91, .16); color: var(--lb-gold-dark); font: 700 .62rem/1.6 Manrope, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+@media (min-width: 1100px) { .lb-paths { grid-template-columns: repeat(4, minmax(0, 1fr)); } .lb-path-arch { height: 150px; } }
+@media (max-width: 900px) { .lb-paths { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .lb-paths { grid-template-columns: 1fr; } .lb-path-arch { height: 140px; } }
+
+/* ---------- hub page: the rest of the blocks ---------- */
+body.lb-hub h2.wp-block-heading, body.lb-hub h3.wp-block-heading { font-family: var(--lb-serif); font-weight: 400; letter-spacing: -.01em; }
+body.lb-hub h2.wp-block-heading { font-size: clamp(1.8rem, 1.3rem + 1.6vw, 2.6rem); }
+body.lb-hub .wp-block-details { border-bottom: 1px solid rgba(214, 175, 91, .3); padding: 14px 0; }
+body.lb-hub .wp-block-details summary { font-family: var(--lb-serif); font-size: 1.15rem; cursor: pointer; }
+body.lb-hub .wp-block-details summary::marker { color: var(--lb-gold); }
+body.lb-hub .wp-block-button__link { border-radius: 999px; }
+body.lb-hub .wp-block-post-title { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+body.lb-hub main.wp-block-group { margin-top: 0 !important; padding-top: 0 !important; }
+body.lb-hub main .wp-block-group.has-global-padding:first-child { padding-top: 0 !important; }
+
+/* ---------- Desarrollo personal: breathing guide and question of the day (0.8.0) ---------- */
+.lb-breath { display: grid; grid-template-columns: minmax(260px, 1fr) 1.2fr; gap: clamp(20px, 4vw, 56px); align-items: center; padding: clamp(24px, 4vw, 48px); border-radius: 28px; background: radial-gradient(circle at 30% 40%, #3e3166 0%, #251c3d 55%, #17112a 100%); color: #f4efe2; position: relative; overflow: hidden; isolation: isolate; }
+.lb-breath h2 { color: #f4efe2; margin-top: 0; }
+.lb-breath p { color: rgba(244, 239, 226, .86); }
+.lb-breath .lp-muted { color: rgba(244, 239, 226, .7); }
+.lb-breath-stage { position: relative; display: grid; place-items: center; aspect-ratio: 1; max-width: 340px; width: 100%; margin: 0 auto; }
+.lb-breath-orb { position: absolute; inset: 6%; border-radius: 50%; transform: scale(.62); will-change: transform; }
+.lb-breath-core { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fff6dc 0%, #e8cd8a 38%, #b8913f 72%, rgba(184, 145, 63, .15) 100%); box-shadow: 0 0 60px rgba(226, 196, 124, .45), inset 0 0 40px rgba(255, 255, 255, .35); }
+.lb-breath-ring { position: absolute; inset: -9%; border-radius: 50%; border: 1px dashed rgba(226, 196, 124, .55); animation: lb-spin 60s linear infinite; }
+.lb-breath-orb[data-phase="1"] .lb-breath-core, .lb-breath-orb[data-phase="3"] .lb-breath-core { animation: lb-glow 1.6s ease-in-out infinite alternate; }
+@keyframes lb-glow { to { box-shadow: 0 0 90px rgba(226, 196, 124, .7), inset 0 0 40px rgba(255, 255, 255, .5); } }
+@keyframes lb-spin { to { transform: rotate(360deg); } }
+.lb-breath-cue { position: relative; z-index: 1; margin: 0; font-family: "Luna Literata", Literata, Georgia, serif; font-size: clamp(20px, 2.4vw, 26px); color: #2b2140 !important; text-align: center; max-width: 60%; line-height: 1.2; }
+.lb-breath-count { position: absolute; bottom: 4%; margin: 0; font-size: 15px; letter-spacing: .2em; color: #e2c47c !important; min-height: 1.2em; }
+.lb-breath-modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 18px 0 10px; }
+.lb-breath-modes button { text-align: left; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(226, 196, 124, .35); background: rgba(255, 255, 255, .04); color: #f4efe2; cursor: pointer; font: inherit; display: grid; gap: 2px; transition: border-color .2s, background .2s; }
+.lb-breath-modes button span { font-size: 13px; color: #e2c47c; letter-spacing: .08em; }
+.lb-breath-modes button[aria-checked="true"] { border-color: #e2c47c; background: rgba(226, 196, 124, .14); }
+.lb-breath-modes button:focus-visible, .lb-breath-actions select:focus-visible { outline: 2px solid #e2c47c; outline-offset: 2px; }
+.lb-breath-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin: 14px 0; }
+.lb-breath-actions label { display: flex; gap: 8px; align-items: center; font-size: 15px; }
+.lb-breath-actions select { background: #251c3d; color: #f4efe2; border: 1px solid rgba(226, 196, 124, .5); border-radius: 10px; padding: 8px 10px; font: inherit; }
+.lb-breath .lp-note { background: rgba(255, 255, 255, .06); color: rgba(244, 239, 226, .85); border-color: rgba(226, 196, 124, .35); }
+.lb-breath .lp-btn { min-width: 140px; }
+@media (max-width: 820px) { .lb-breath { grid-template-columns: 1fr; } .lb-breath-stage { max-width: 260px; } }
+@media (max-width: 420px) { .lb-breath-modes { grid-template-columns: 1fr; } }
+
+.lb-question { text-align: center; padding: clamp(28px, 4vw, 48px) 24px; }
+.lp .lb-question .lp-kicker { color: #e2c47c; }
+.lp .lb-question .lb-question-text { font-family: "Luna Literata", Literata, Georgia, serif; font-style: italic; font-size: clamp(22px, 3vw, 32px); line-height: 1.3; max-width: 30ch; margin: 10px auto 14px; color: #fbf3df; }
+.lb-question-text.is-new { animation: lb-rise .6s ease; }
+.lp .lb-question .lb-question-help { color: rgba(255,255,255,.8); max-width: 52ch; margin-left: auto; margin-right: auto; }
+@keyframes lb-rise { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .lb-breath-ring, .lb-breath-orb .lb-breath-core, .lb-question-text.is-new { animation: none !important; } }
+/* Breathing session timer (0.8.1) */
+.lb-breath-progress { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); pointer-events: none; }
+.lb-breath-progress circle { fill: none; stroke: rgba(226, 196, 124, .14); stroke-width: 1.4; }
+.lb-breath-progress .lb-bp-bar { stroke: #e2c47c; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset .3s linear; }
+.lb-breath-timer { grid-column: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 340px; width: 100%; margin: 4px auto 0; text-align: center; }
+.lb-breath-timer > div { padding: 10px 6px; border-radius: 14px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(226, 196, 124, .22); }
+.lb-bt-num { display: block; font-family: "Luna Literata", Literata, Georgia, serif; font-size: 24px; color: #fbf3df; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.lb-bt-lab { display: block; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #e2c47c; margin-top: 3px; }
+.lb-breath.is-running .lb-breath-timer > div:first-child { border-color: #e2c47c; }
+.lb-breath-stage { grid-row: span 1; }
+@media (min-width: 821px) {
+	.lb-breath { grid-template-rows: auto auto; }
+	.lb-breath-stage { grid-column: 1; grid-row: 1; }
+	.lb-breath-timer { grid-column: 1; grid-row: 2; align-self: start; }
+	.lb-breath-panel { grid-column: 2; grid-row: 1 / span 2; }
+}
+
+/* ---------- meditation timer ---------- */
+.lb-med .lb-med-time { font-size: clamp(34px, 5vw, 52px); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.lb-med .lb-breath-count { letter-spacing: .08em; font-size: 14px; bottom: 6%; }
+.lb-med-orb { transform: scale(.78); transition: transform 1.2s ease; }
+.lb-med.is-med-running .lb-med-orb { animation: lb-med-pulse 10s ease-in-out infinite; }
+@keyframes lb-med-pulse { 0%, 100% { transform: scale(.74); } 50% { transform: scale(.86); } }
+.lb-med-opts { flex-direction: column; align-items: stretch; gap: 10px; }
+.lb-med-opts label { justify-content: space-between; }
+.lb-med-opts select { min-width: 190px; }
+@media (prefers-reduced-motion: reduce) { .lb-med.is-med-running .lb-med-orb { animation: none; } }

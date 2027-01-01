@@ -1,0 +1,788 @@
+{
+ "back": "img/reverso.webp",
+ "width": 700,
+ "height": 1200,
+ "source": "Pamela Colman Smith, 1909 (public domain); frame, names, colour grade and back: Luminanima",
+ "cards": [
+  {
+   "id": 0,
+   "slug": "el-loco",
+   "name_es": "El Loco",
+   "arcana": "major",
+   "suit": "none",
+   "number": 0,
+   "label_top": "0",
+   "file": "img/00-el-loco.webp"
+  },
+  {
+   "id": 1,
+   "slug": "el-mago",
+   "name_es": "El Mago",
+   "arcana": "major",
+   "suit": "none",
+   "number": 1,
+   "label_top": "I",
+   "file": "img/01-el-mago.webp"
+  },
+  {
+   "id": 2,
+   "slug": "la-sacerdotisa",
+   "name_es": "La Sacerdotisa",
+   "arcana": "major",
+   "suit": "none",
+   "number": 2,
+   "label_top": "II",
+   "file": "img/02-la-sacerdotisa.webp"
+  },
+  {
+   "id": 3,
+   "slug": "la-emperatriz",
+   "name_es": "La Emperatriz",
+   "arcana": "major",
+   "suit": "none",
+   "number": 3,
+   "label_top": "III",
+   "file": "img/03-la-emperatriz.webp"
+  },
+  {
+   "id": 4,
+   "slug": "el-emperador",
+   "name_es": "El Emperador",
+   "arcana": "major",
+   "suit": "none",
+   "number": 4,
+   "label_top": "IV",
+   "file": "img/04-el-emperador.webp"
+  },
+  {
+   "id": 5,
+   "slug": "el-sumo-sacerdote",
+   "name_es": "El Sumo Sacerdote",
+   "arcana": "major",
+   "suit": "none",
+   "number": 5,
+   "label_top": "V",
+   "file": "img/05-el-sumo-sacerdote.webp"
+  },
+  {
+   "id": 6,
+   "slug": "los-enamorados",
+   "name_es": "Los Enamorados",
+   "arcana": "major",
+   "suit": "none",
+   "number": 6,
+   "label_top": "VI",
+   "file": "img/06-los-enamorados.webp"
+  },
+  {
+   "id": 7,
+   "slug": "el-carro",
+   "name_es": "El Carro",
+   "arcana": "major",
+   "suit": "none",
+   "number": 7,
+   "label_top": "VII",
+   "file": "img/07-el-carro.webp"
+  },
+  {
+   "id": 8,
+   "slug": "la-fuerza",
+   "name_es": "La Fuerza",
+   "arcana": "major",
+   "suit": "none",
+   "number": 8,
+   "label_top": "VIII",
+   "file": "img/08-la-fuerza.webp"
+  },
+  {
+   "id": 9,
+   "slug": "el-ermitano",
+   "name_es": "El Ermitaño",
+   "arcana": "major",
+   "suit": "none",
+   "number": 9,
+   "label_top": "IX",
+   "file": "img/09-el-ermitano.webp"
+  },
+  {
+   "id": 10,
+   "slug": "la-rueda-de-la-fortuna",
+   "name_es": "La Rueda de la Fortuna",
+   "arcana": "major",
+   "suit": "none",
+   "number": 10,
+   "label_top": "X",
+   "file": "img/10-la-rueda-de-la-fortuna.webp"
+  },
+  {
+   "id": 11,
+   "slug": "la-justicia",
+   "name_es": "La Justicia",
+   "arcana": "major",
+   "suit": "none",
+   "number": 11,
+   "label_top": "XI",
+   "file": "img/11-la-justicia.webp"
+  },
+  {
+   "id": 12,
+   "slug": "el-colgado",
+   "name_es": "El Colgado",
+   "arcana": "major",
+   "suit": "none",
+   "number": 12,
+   "label_top": "XII",
+   "file": "img/12-el-colgado.webp"
+  },
+  {
+   "id": 13,
+   "slug": "la-muerte",
+   "name_es": "La Muerte",
+   "arcana": "major",
+   "suit": "none",
+   "number": 13,
+   "label_top": "XIII",
+   "file": "img/13-la-muerte.webp"
+  },
+  {
+   "id": 14,
+   "slug": "la-templanza",
+   "name_es": "La Templanza",
+   "arcana": "major",
+   "suit": "none",
+   "number": 14,
+   "label_top": "XIV",
+   "file": "img/14-la-templanza.webp"
+  },
+  {
+   "id": 15,
+   "slug": "el-diablo",
+   "name_es": "El Diablo",
+   "arcana": "major",
+   "suit": "none",
+   "number": 15,
+   "label_top": "XV",
+   "file": "img/15-el-diablo.webp"
+  },
+  {
+   "id": 16,
+   "slug": "la-torre",
+   "name_es": "La Torre",
+   "arcana": "major",
+   "suit": "none",
+   "number": 16,
+   "label_top": "XVI",
+   "file": "img/16-la-torre.webp"
+  },
+  {
+   "id": 17,
+   "slug": "la-estrella",
+   "name_es": "La Estrella",
+   "arcana": "major",
+   "suit": "none",
+   "number": 17,
+   "label_top": "XVII",
+   "file": "img/17-la-estrella.webp"
+  },
+  {
+   "id": 18,
+   "slug": "la-luna",
+   "name_es": "La Luna",
+   "arcana": "major",
+   "suit": "none",
+   "number": 18,
+   "label_top": "XVIII",
+   "file": "img/18-la-luna.webp"
+  },
+  {
+   "id": 19,
+   "slug": "el-sol",
+   "name_es": "El Sol",
+   "arcana": "major",
+   "suit": "none",
+   "number": 19,
+   "label_top": "XIX",
+   "file": "img/19-el-sol.webp"
+  },
+  {
+   "id": 20,
+   "slug": "el-juicio",
+   "name_es": "El Juicio",
+   "arcana": "major",
+   "suit": "none",
+   "number": 20,
+   "label_top": "XX",
+   "file": "img/20-el-juicio.webp"
+  },
+  {
+   "id": 21,
+   "slug": "el-mundo",
+   "name_es": "El Mundo",
+   "arcana": "major",
+   "suit": "none",
+   "number": 21,
+   "label_top": "XXI",
+   "file": "img/21-el-mundo.webp"
+  },
+  {
+   "id": 22,
+   "slug": "as-de-bastos",
+   "name_es": "As de Bastos",
+   "arcana": "minor",
+   "suit": "wands",
+   "number": 1,
+   "label_top": "I",
+   "file": "img/22-as-de-bastos.webp"
+  },
+  {
+   "id": 23,
+   "slug": "dos-de-bastos",
+   "name_es": "Dos de Bastos",
+   "arcana": "minor",
+   "suit": "wands",
+   "number": 2,
+   "label_top": "II",
+   "file": "img/23-dos-de-bastos.webp"
+  },
+  {
+   "id": 24,
+   "slug": "tres-de-bastos",
+   "name_es": "Tres de Bastos",
+   "arcana": "minor",
+   "suit": "wands",
+   "number": 3,
+   "label_top": "III",
+   "file": "img/24-tres-de-bastos.webp"
+  },
+  {
+   "id": 25,
+   "slug": "cuatro-de-bastos",
+   "name_es": "Cuatro de Bastos",
+   "arcana": "minor",
+   "suit": "wands",
+   "number": 4,
+   "label_top": "IV",
+   "file": "img/25-cuatro-de-bastos.webp"
+  },
+  {
+   "id": 26,
+   "slug": "cinco-de-bastos",
+   "name_es": "Cinco de Bastos",
+   "arcana": "minor",
+   "suit": "wands",
+   "number": 5,
+   "label_top": "V",
+   "file": "img/26-cinco-de-bastos.webp"
+  },
+  {
+   "id": 27,
+   "slug": "seis-de-bastos",
+   "name_es": "Seis de Bastos",
+   "arcana": "minor",
+   "suit": "wands",
+   "number": 6,
+   "label_top": "VI",
+   "file": "img/27-seis-de-bastos.webp"
+  },
+  {
+   "id": 28,
+   "slug": "siete-de-bastos",
+   "name_es": "Siete de Bastos",
+   "arcana": "minor",
+   "suit": "wands",
+   "number": 7,
+   "label_top": "VII",
+   "file": "img/28-siete-de-bastos.webp"
+  },
+  {
+   "id": 29,
+   "slug": "ocho-de-bastos",
+   "name_es": "Ocho de Bastos",
+   "arcana": "minor",
+   "suit": "wands",
+   "number": 8,
+   "label_top": "VIII",
+   "file": "img/29-ocho-de-bastos.webp"
+  },
+  {
+   "id": 30,
+   "slug": "nueve-de-bastos",
+   "name_es": "Nueve de Bastos",
+   "arcana": "minor",
+   "suit": "wands",
+   "number": 9,
+   "label_top": "IX",
+   "file": "img/30-nueve-de-bastos.webp"
+  },
+  {
+   "id": 31,
+   "slug": "diez-de-bastos",
+   "name_es": "Diez de Bastos",
+   "arcana": "minor",
+   "suit": "wands",
+   "number": 10,
+   "label_top": "X",
+   "file": "img/31-diez-de-bastos.webp"
+  },
+  {
+   "id": 32,
+   "slug": "sota-de-bastos",
+   "name_es": "Sota de Bastos",
+   "arcana": "minor",
+   "suit": "wands",
+   "number": 11,
+   "label_top": "BASTOS",
+   "file": "img/32-sota-de-bastos.webp"
+  },
+  {
+   "id": 33,
+   "slug": "caballo-de-bastos",
+   "name_es": "Caballo de Bastos",
+   "arcana": "minor",
+   "suit": "wands",
+   "number": 12,
+   "label_top": "BASTOS",
+   "file": "img/33-caballo-de-bastos.webp"
+  },
+  {
+   "id": 34,
+   "slug": "reina-de-bastos",
+   "name_es": "Reina de Bastos",
+   "arcana": "minor",
+   "suit": "wands",
+   "number": 13,
+   "label_top": "BASTOS",
+   "file": "img/34-reina-de-bastos.webp"
+  },
+  {
+   "id": 35,
+   "slug": "rey-de-bastos",
+   "name_es": "Rey de Bastos",
+   "arcana": "minor",
+   "suit": "wands",
+   "number": 14,
+   "label_top": "BASTOS",
+   "file": "img/35-rey-de-bastos.webp"
+  },
+  {
+   "id": 36,
+   "slug": "as-de-copas",
+   "name_es": "As de Copas",
+   "arcana": "minor",
+   "suit": "cups",
+   "number": 1,
+   "label_top": "I",
+   "file": "img/36-as-de-copas.webp"
+  },
+  {
+   "id": 37,
+   "slug": "dos-de-copas",
+   "name_es": "Dos de Copas",
+   "arcana": "minor",
+   "suit": "cups",
+   "number": 2,
+   "label_top": "II",
+   "file": "img/37-dos-de-copas.webp"
+  },
+  {
+   "id": 38,
+   "slug": "tres-de-copas",
+   "name_es": "Tres de Copas",
+   "arcana": "minor",
+   "suit": "cups",
+   "number": 3,
+   "label_top": "III",
+   "file": "img/38-tres-de-copas.webp"
+  },
+  {
+   "id": 39,
+   "slug": "cuatro-de-copas",
+   "name_es": "Cuatro de Copas",
+   "arcana": "minor",
+   "suit": "cups",
+   "number": 4,
+   "label_top": "IV",
+   "file": "img/39-cuatro-de-copas.webp"
+  },
+  {
+   "id": 40,
+   "slug": "cinco-de-copas",
+   "name_es": "Cinco de Copas",
+   "arcana": "minor",
+   "suit": "cups",
+   "number": 5,
+   "label_top": "V",
+   "file": "img/40-cinco-de-copas.webp"
+  },
+  {
+   "id": 41,
+   "slug": "seis-de-copas",
+   "name_es": "Seis de Copas",
+   "arcana": "minor",
+   "suit": "cups",
+   "number": 6,
+   "label_top": "VI",
+   "file": "img/41-seis-de-copas.webp"
+  },
+  {
+   "id": 42,
+   "slug": "siete-de-copas",
+   "name_es": "Siete de Copas",
+   "arcana": "minor",
+   "suit": "cups",
+   "number": 7,
+   "label_top": "VII",
+   "file": "img/42-siete-de-copas.webp"
+  },
+  {
+   "id": 43,
+   "slug": "ocho-de-copas",
+   "name_es": "Ocho de Copas",
+   "arcana": "minor",
+   "suit": "cups",
+   "number": 8,
+   "label_top": "VIII",
+   "file": "img/43-ocho-de-copas.webp"
+  },
+  {
+   "id": 44,
+   "slug": "nueve-de-copas",
+   "name_es": "Nueve de Copas",
+   "arcana": "minor",
+   "suit": "cups",
+   "number": 9,
+   "label_top": "IX",
+   "file": "img/44-nueve-de-copas.webp"
+  },
+  {
+   "id": 45,
+   "slug": "diez-de-copas",
+   "name_es": "Diez de Copas",
+   "arcana": "minor",
+   "suit": "cups",
+   "number": 10,
+   "label_top": "X",
+   "file": "img/45-diez-de-copas.webp"
+  },
+  {
+   "id": 46,
+   "slug": "sota-de-copas",
+   "name_es": "Sota de Copas",
+   "arcana": "minor",
+   "suit": "cups",
+   "number": 11,
+   "label_top": "COPAS",
+   "file": "img/46-sota-de-copas.webp"
+  },
+  {
+   "id": 47,
+   "slug": "caballo-de-copas",
+   "name_es": "Caballo de Copas",
+   "arcana": "minor",
+   "suit": "cups",
+   "number": 12,
+   "label_top": "COPAS",
+   "file": "img/47-caballo-de-copas.webp"
+  },
+  {
+   "id": 48,
+   "slug": "reina-de-copas",
+   "name_es": "Reina de Copas",
+   "arcana": "minor",
+   "suit": "cups",
+   "number": 13,
+   "label_top": "COPAS",
+   "file": "img/48-reina-de-copas.webp"
+  },
+  {
+   "id": 49,
+   "slug": "rey-de-copas",
+   "name_es": "Rey de Copas",
+   "arcana": "minor",
+   "suit": "cups",
+   "number": 14,
+   "label_top": "COPAS",
+   "file": "img/49-rey-de-copas.webp"
+  },
+  {
+   "id": 50,
+   "slug": "as-de-espadas",
+   "name_es": "As de Espadas",
+   "arcana": "minor",
+   "suit": "swords",
+   "number": 1,
+   "label_top": "I",
+   "file": "img/50-as-de-espadas.webp"
+  },
+  {
+   "id": 51,
+   "slug": "dos-de-espadas",
+   "name_es": "Dos de Espadas",
+   "arcana": "minor",
+   "suit": "swords",
+   "number": 2,
+   "label_top": "II",
+   "file": "img/51-dos-de-espadas.webp"
+  },
+  {
+   "id": 52,
+   "slug": "tres-de-espadas",
+   "name_es": "Tres de Espadas",
+   "arcana": "minor",
+   "suit": "swords",
+   "number": 3,
+   "label_top": "III",
+   "file": "img/52-tres-de-espadas.webp"
+  },
+  {
+   "id": 53,
+   "slug": "cuatro-de-espadas",
+   "name_es": "Cuatro de Espadas",
+   "arcana": "minor",
+   "suit": "swords",
+   "number": 4,
+   "label_top": "IV",
+   "file": "img/53-cuatro-de-espadas.webp"
+  },
+  {
+   "id": 54,
+   "slug": "cinco-de-espadas",
+   "name_es": "Cinco de Espadas",
+   "arcana": "minor",
+   "suit": "swords",
+   "number": 5,
+   "label_top": "V",
+   "file": "img/54-cinco-de-espadas.webp"
+  },
+  {
+   "id": 55,
+   "slug": "seis-de-espadas",
+   "name_es": "Seis de Espadas",
+   "arcana": "minor",
+   "suit": "swords",
+   "number": 6,
+   "label_top": "VI",
+   "file": "img/55-seis-de-espadas.webp"
+  },
+  {
+   "id": 56,
+   "slug": "siete-de-espadas",
+   "name_es": "Siete de Espadas",
+   "arcana": "minor",
+   "suit": "swords",
+   "number": 7,
+   "label_top": "VII",
+   "file": "img/56-siete-de-espadas.webp"
+  },
+  {
+   "id": 57,
+   "slug": "ocho-de-espadas",
+   "name_es": "Ocho de Espadas",
+   "arcana": "minor",
+   "suit": "swords",
+   "number": 8,
+   "label_top": "VIII",
+   "file": "img/57-ocho-de-espadas.webp"
+  },
+  {
+   "id": 58,
+   "slug": "nueve-de-espadas",
+   "name_es": "Nueve de Espadas",
+   "arcana": "minor",
+   "suit": "swords",
+   "number": 9,
+   "label_top": "IX",
+   "file": "img/58-nueve-de-espadas.webp"
+  },
+  {
+   "id": 59,
+   "slug": "diez-de-espadas",
+   "name_es": "Diez de Espadas",
+   "arcana": "minor",
+   "suit": "swords",
+   "number": 10,
+   "label_top": "X",
+   "file": "img/59-diez-de-espadas.webp"
+  },
+  {
+   "id": 60,
+   "slug": "sota-de-espadas",
+   "name_es": "Sota de Espadas",
+   "arcana": "minor",
+   "suit": "swords",
+   "number": 11,
+   "label_top": "ESPADAS",
+   "file": "img/60-sota-de-espadas.webp"
+  },
+  {
+   "id": 61,
+   "slug": "caballo-de-espadas",
+   "name_es": "Caballo de Espadas",
+   "arcana": "minor",
+   "suit": "swords",
+   "number": 12,
+   "label_top": "ESPADAS",
+   "file": "img/61-caballo-de-espadas.webp"
+  },
+  {
+   "id": 62,
+   "slug": "reina-de-espadas",
+   "name_es": "Reina de Espadas",
+   "arcana": "minor",
+   "suit": "swords",
+   "number": 13,
+   "label_top": "ESPADAS",
+   "file": "img/62-reina-de-espadas.webp"
+  },
+  {
+   "id": 63,
+   "slug": "rey-de-espadas",
+   "name_es": "Rey de Espadas",
+   "arcana": "minor",
+   "suit": "swords",
+   "number": 14,
+   "label_top": "ESPADAS",
+   "file": "img/63-rey-de-espadas.webp"
+  },
+  {
+   "id": 64,
+   "slug": "as-de-oros",
+   "name_es": "As de Oros",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "number": 1,
+   "label_top": "I",
+   "file": "img/64-as-de-oros.webp"
+  },
+  {
+   "id": 65,
+   "slug": "dos-de-oros",
+   "name_es": "Dos de Oros",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "number": 2,
+   "label_top": "II",
+   "file": "img/65-dos-de-oros.webp"
+  },
+  {
+   "id": 66,
+   "slug": "tres-de-oros",
+   "name_es": "Tres de Oros",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "number": 3,
+   "label_top": "III",
+   "file": "img/66-tres-de-oros.webp"
+  },
+  {
+   "id": 67,
+   "slug": "cuatro-de-oros",
+   "name_es": "Cuatro de Oros",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "number": 4,
+   "label_top": "IV",
+   "file": "img/67-cuatro-de-oros.webp"
+  },
+  {
+   "id": 68,
+   "slug": "cinco-de-oros",
+   "name_es": "Cinco de Oros",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "number": 5,
+   "label_top": "V",
+   "file": "img/68-cinco-de-oros.webp"
+  },
+  {
+   "id": 69,
+   "slug": "seis-de-oros",
+   "name_es": "Seis de Oros",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "number": 6,
+   "label_top": "VI",
+   "file": "img/69-seis-de-oros.webp"
+  },
+  {
+   "id": 70,
+   "slug": "siete-de-oros",
+   "name_es": "Siete de Oros",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "number": 7,
+   "label_top": "VII",
+   "file": "img/70-siete-de-oros.webp"
+  },
+  {
+   "id": 71,
+   "slug": "ocho-de-oros",
+   "name_es": "Ocho de Oros",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "number": 8,
+   "label_top": "VIII",
+   "file": "img/71-ocho-de-oros.webp"
+  },
+  {
+   "id": 72,
+   "slug": "nueve-de-oros",
+   "name_es": "Nueve de Oros",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "number": 9,
+   "label_top": "IX",
+   "file": "img/72-nueve-de-oros.webp"
+  },
+  {
+   "id": 73,
+   "slug": "diez-de-oros",
+   "name_es": "Diez de Oros",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "number": 10,
+   "label_top": "X",
+   "file": "img/73-diez-de-oros.webp"
+  },
+  {
+   "id": 74,
+   "slug": "sota-de-oros",
+   "name_es": "Sota de Oros",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "number": 11,
+   "label_top": "OROS",
+   "file": "img/74-sota-de-oros.webp"
+  },
+  {
+   "id": 75,
+   "slug": "caballo-de-oros",
+   "name_es": "Caballo de Oros",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "number": 12,
+   "label_top": "OROS",
+   "file": "img/75-caballo-de-oros.webp"
+  },
+  {
+   "id": 76,
+   "slug": "reina-de-oros",
+   "name_es": "Reina de Oros",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "number": 13,
+   "label_top": "OROS",
+   "file": "img/76-reina-de-oros.webp"
+  },
+  {
+   "id": 77,
+   "slug": "rey-de-oros",
+   "name_es": "Rey de Oros",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "number": 14,
+   "label_top": "OROS",
+   "file": "img/77-rey-de-oros.webp"
+  }
+ ]
+}

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Madame Luna · sistema de diseño</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+@font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Manrope;src:url(fonts/manrope-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Manrope;src:url(fonts/manrope-latin-600-normal.woff2) format('woff2');font-weight:500 700;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#24321F 0%,var(--luna-bg) 55%);color:var(--luna-text);font:var(--luna-text-base);min-height:100vh}
+main{max-width:var(--luna-max-width);margin:0 auto;padding:var(--luna-space-6) var(--luna-space-4) 120px}
+h1{font:var(--luna-text-display);margin:0 0 4px;color:var(--luna-candle)}
+h2{font:var(--luna-text-xl);margin:40px 0 12px}
+h3{font:var(--luna-text-lg);margin:0 0 8px}
+.muted{color:var(--luna-text-muted)}
+.small{font:var(--luna-text-sm)}
+.xs{font:var(--luna-text-xs);letter-spacing:.06em;text-transform:uppercase}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.panel{background:var(--luna-surface);border:1px solid var(--luna-border);border-radius:var(--luna-radius-lg);padding:var(--luna-space-5)}
+.velvet{background:radial-gradient(ellipse at 50% 30%,#35274A,var(--luna-surface-velvet) 70%);border-radius:var(--luna-radius-lg);padding:var(--luna-space-6) var(--luna-space-4)}
+:focus-visible{outline:2px solid var(--luna-focus);outline-offset:2px}
+.btn{font:var(--luna-text-sm);font-weight:600;min-height:44px;padding:0 22px;border-radius:var(--luna-radius-pill);border:2px solid transparent;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background var(--luna-motion-fast)}
+.btn.lg{min-height:52px;padding:0 28px;font-size:16px}
+.btn.primary{background:var(--luna-accent);color:var(--luna-on-accent)}
+.btn.primary:hover{background:var(--luna-accent-hover)}
+.btn.secondary{background:transparent;color:var(--luna-accent);border-color:var(--luna-accent)}
+.btn.ghost{background:transparent;color:var(--luna-text)}
+.btn.danger{background:transparent;color:var(--luna-danger);border-color:var(--luna-danger)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:r .8s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+.card{width:110px;aspect-ratio:var(--luna-card-ratio);border-radius:var(--luna-radius-card);box-shadow:var(--luna-shadow-card);border:0;padding:0;position:relative;cursor:pointer;transition:transform var(--luna-motion-base) var(--luna-motion-ease)}
+.card.back{background:
+  radial-gradient(circle at 50% 50%,transparent 22%,rgba(201,162,77,.9) 23%,rgba(201,162,77,.9) 24.5%,transparent 25.5%),
+  radial-gradient(circle at 50% 50%,#2E2242 0%,#1C1528 100%);
+  outline:1px solid rgba(201,162,77,.6);outline-offset:-7px}
+.card.back::after{content:"☾";position:absolute;inset:0;display:grid;place-items:center;color:var(--luna-accent);font-size:28px}
+.card.back:hover{transform:translateY(-6px)}
+.card.selected{box-shadow:0 0 0 2px var(--luna-accent),var(--luna-shadow-glow);transform:translateY(-10px)}
+.card.front{background:linear-gradient(#F6EEDC,#E9DCC0);color:#2A2016;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10px 6px;cursor:default}
+.card.front .num{font:600 14px var(--luna-font-display)}
+.card.front .art{font-size:40px}
+.card.front .name{font:600 15px/1.1 var(--luna-font-display);text-align:center}
+.card.rev .art{transform:rotate(180deg)}
+.cards4 .card{width:76px}.cards4 .card .art{font-size:28px}.cards4 .card .name{font-size:12px}.cards4 .card.back::after{font-size:20px}
+.slot{width:110px;aspect-ratio:var(--luna-card-ratio);border:1.5px dashed var(--luna-border-input);border-radius:var(--luna-radius-card);display:grid;place-items:center;text-align:center;padding:6px}
+.spread{display:flex;gap:14px;justify-content:center}
+.spread figure{margin:0;text-align:center}
+.spread figcaption{margin-top:8px}
+.chip{font:var(--luna-text-sm);font-weight:600;min-height:40px;padding:0 16px;border-radius:var(--luna-radius-pill);border:1.5px solid var(--luna-border-input);background:transparent;color:var(--luna-text);cursor:pointer}
+.chip[aria-checked=true]{background:var(--luna-accent);border-color:var(--luna-accent);color:var(--luna-on-accent)}
+label.field{display:block}
+textarea{width:100%;min-height:110px;margin-top:8px;background:var(--luna-bg);color:var(--luna-text);font:var(--luna-text-base);border:1.5px solid var(--luna-border-input);border-radius:var(--luna-radius-md);padding:12px}
+textarea::placeholder{color:var(--luna-text-muted)}
+.counter{text-align:right}
+.unlock{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:flex-start;padding:14px;border:1.5px solid var(--luna-border);border-radius:var(--luna-radius-md);background:var(--luna-surface);cursor:pointer}
+.opt[aria-checked=true]{border-color:var(--luna-accent);box-shadow:var(--luna-shadow-glow)}
+.opt .dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--luna-border-input);flex:none;margin-top:3px}
+.opt[aria-checked=true] .dot{border:5px solid var(--luna-accent)}
+.wait{text-align:center;padding:36px 16px}
+.flame{width:18px;height:30px;margin:0 auto 6px;background:radial-gradient(ellipse at 50% 70%,#FFF4D6 0%,var(--luna-candle) 40%,rgba(232,140,40,.0) 72%);border-radius:50% 50% 45% 45%/60% 60% 40% 40%;animation:fl 2.4s ease-in-out infinite;filter:drop-shadow(0 0 14px rgba(242,200,121,.7))}
+.candle{width:26px;height:46px;margin:0 auto 18px;background:linear-gradient(#F3EBDD,#CFC3AA);border-radius:4px}
+@keyframes fl{50%{transform:scale(1.08,.94) translateY(1px)}}
+@media (prefers-reduced-motion:reduce){.flame{animation:none}}
+.reading h3{font:var(--luna-text-xl);margin:4px 0 6px;color:var(--luna-candle)}
+.reading .pos{color:var(--luna-text-muted)}
+.reading .item{display:flex;gap:14px;margin-bottom:18px}
+.reading .item .card{width:64px;flex:none}
+.reading .item .card .name,.reading .item .card .num{display:none}
+.reading .item .card .art{font-size:26px;margin:auto}
+.foot{border-top:1px solid var(--luna-border);padding-top:12px;margin-top:8px}
+.price{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.price .panel{padding:14px;text-align:center}
+.price .amount{font:600 26px/32px var(--luna-font-display);white-space:nowrap}
+.badge{display:inline-block;white-space:nowrap;background:var(--luna-surface-velvet);color:var(--luna-candle);border-radius:var(--luna-radius-pill);padding:2px 10px;font:var(--luna-text-xs)}
+.toast{display:flex;gap:10px;align-items:center;padding:12px 16px;border-radius:var(--luna-radius-md);background:var(--luna-surface);border-left:4px solid var(--luna-success);box-shadow:var(--luna-shadow-pop)}
+.toast.err{border-left-color:var(--luna-danger)}
+.tabbar{position:sticky;left:0;right:0;bottom:0;height:64px;background:rgba(15,21,18,.96);border-top:1px solid var(--luna-border);display:flex;justify-content:space-around;align-items:center}
+.tabbar a{color:var(--luna-text-muted);text-decoration:none;font:var(--luna-text-xs);display:grid;justify-items:center;gap:3px;min-width:56px}
+.tabbar a[aria-current=page]{color:var(--luna-accent)}
+.ico{width:22px;height:22px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.streak{display:inline-flex;gap:6px;align-items:center;color:var(--luna-candle);font:var(--luna-text-sm);font-weight:600}
+.pill{background:var(--luna-surface);border:1px solid var(--luna-border);border-radius:var(--luna-radius-pill);padding:4px 12px;font:var(--luna-text-sm)}
+</style>
+</head>
+<body>
+<main>
+  <p class="xs muted">Luminanima · Espiritualidad</p>
+  <h1>Madame Luna</h1>
+  <p class="muted">Sistema de diseño: colores, letras y piezas de la app. Todas las combinaciones de color pasan el contraste AA.</p>
+
+  <h2>Botones</h2>
+  <div class="row">
+    <button class="btn primary lg">Preguntar a Madame Luna</button>
+    <button class="btn secondary">Ver mi diario</button>
+    <button class="btn ghost">Ahora no</button>
+    <button class="btn danger">Borrar cuenta</button>
+    <button class="btn primary" aria-busy="true"><span class="spin" aria-hidden="true"></span>Guardando…</button>
+    <button class="btn primary" disabled>Elige 3 cartas</button>
+  </div>
+
+  <h2>Cartas</h2>
+  <div class="row cards4">
+    <button class="card back" aria-label="Carta boca abajo"></button>
+    <button class="card back selected" aria-label="Carta elegida"></button>
+    <div class="card front" role="img" aria-label="El Sol, al derecho"><span class="num">XIX</span><span class="art">☀</span><span class="name">El Sol</span></div>
+    <div class="card front rev" role="img" aria-label="La Luna, invertida"><span class="num">XVIII</span><span class="art">☾</span><span class="name">La Luna<br><small>invertida</small></span></div>
+  </div>
+  <p class="small muted">Las ilustraciones finales serán el mazo de 1909 (dominio público) o arte propio; aquí son marcadores.</p>
+
+  <h2>Tirada sobre el tapete</h2>
+  <div class="velvet">
+    <ol class="spread" style="list-style:none;padding:0;margin:0">
+      <li><figure><div class="card front" role="img" aria-label="Pasado: Tres de Copas"><span class="num">III</span><span class="art">🍷</span><span class="name">Tres de Copas</span></div><figcaption class="xs muted">Pasado</figcaption></figure></li>
+      <li><figure><button class="card back" aria-label="Presente, boca abajo"></button><figcaption class="xs muted">Presente</figcaption></figure></li>
+      <li><figure><div class="slot xs muted">Futuro</div><figcaption class="xs muted">Futuro</figcaption></figure></li>
+    </ol>
+  </div>
+
+  <h2>Tu pregunta</h2>
+  <div class="panel">
+    <div class="row" role="radiogroup" aria-label="Tema" style="margin-bottom:14px">
+      <button class="chip" role="radio" aria-checked="false">General</button>
+      <button class="chip" role="radio" aria-checked="true">Amor</button>
+      <button class="chip" role="radio" aria-checked="false">Trabajo</button>
+      <button class="chip" role="radio" aria-checked="false">Dinero</button>
+      <button class="chip" role="radio" aria-checked="false">Espiritual</button>
+    </div>
+    <label class="field small">¿Qué quieres preguntar a las cartas?
+      <textarea placeholder="Escribe tu pregunta con calma…" aria-describedby="cnt">¿Qué necesito entender de esta relación para estar en paz?</textarea>
+    </label>
+    <p id="cnt" class="counter xs muted">58 / 600</p>
+  </div>
+
+  <h2>Desbloquear la lectura</h2>
+  <div class="unlock" role="radiogroup" aria-label="Cómo quieres recibir tu lectura">
+    <div class="opt" role="radio" aria-checked="true" tabindex="0"><span class="dot"></span><div><h3>Gratis con 1 anuncio corto</h3><p class="small muted" style="margin:0">Tu lectura gratis del mes. Puedes cerrar el anuncio cuando quieras, pero entonces no se desbloquea.</p></div></div>
+    <div class="opt" role="radio" aria-checked="false" tabindex="-1"><span class="dot"></span><div><h3>Usar 1 crédito</h3><p class="small muted" style="margin:0">Lectura completa y más profunda · te quedan 4 créditos</p></div></div>
+  </div>
+
+  <h2>Pantalla de espera</h2>
+  <div class="velvet wait" role="status" aria-live="polite">
+    <div class="flame" aria-hidden="true"></div><div class="candle" aria-hidden="true"></div>
+    <h3 style="font:var(--luna-text-xl);margin:0 0 6px">Madame Luna está leyendo tus cartas</h3>
+    <p class="muted" style="margin:0 0 14px">Puede tardar hasta 60 segundos. No cierres esta pantalla.</p>
+    <p class="small" style="color:var(--luna-candle);margin:0">El Tres de Copas habla de amistad y celebración…</p>
+  </div>
+
+  <h2>Lectura</h2>
+  <article class="panel reading">
+    <div class="item"><div class="card front" role="img" aria-label="Tres de Copas"><span class="art">🍷</span></div><div><p class="xs pos" style="margin:0">Pasado</p><h3>Tres de Copas</h3><p style="margin:0">Hubo una etapa de alegría compartida que todavía te sostiene…</p></div></div>
+    <h3>Lo que dicen juntas</h3>
+    <p>Tus cartas hablan de volver a escucharte antes de decidir…</p>
+    <h3>Un consejo de Madame Luna</h3>
+    <p>Esta semana, escribe tres cosas que necesitas para sentirte en calma.</p>
+    <p class="foot xs muted">Lectura generada con inteligencia artificial · para reflexionar, no es una predicción</p>
+  </article>
+
+  <h2>Precios</h2>
+  <div class="price">
+    <div class="panel"><p class="small muted" style="margin:0">3 lecturas</p><p class="amount" style="margin:6px 0">4,90 €</p><p class="xs muted" style="margin:0">1,63 € / lectura</p></div>
+    <div class="panel" style="border-color:var(--luna-accent)"><span class="badge">Mejor precio</span><p class="small muted" style="margin:6px 0 0">10 lecturas</p><p class="amount" style="margin:6px 0">12,90 €</p><p class="xs muted" style="margin:0">1,29 € / lectura</p></div>
+    <div class="panel"><p class="small muted" style="margin:0">25 lecturas</p><p class="amount" style="margin:6px 0">27,90 €</p><p class="xs muted" style="margin:0">1,12 € / lectura</p></div>
+  </div>
+  <p class="xs muted">Precios de ejemplo para ver el diseño; se deciden en /replica-launch. Sin pruebas que se renuevan solas.</p>
+
+  <h2>Estados</h2>
+  <div class="row"><span class="streak"><span class="ico" style="--i:url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjg3LjAgLSBJU0MgLS0+CjxzdmcKICBjbGFzcz0ibHVjaWRlIGx1Y2lkZS1mbGFtZSIKICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgd2lkdGg9IjI0IgogIGhlaWdodD0iMjQiCiAgdmlld0JveD0iMCAwIDI0IDI0IgogIGZpbGw9Im5vbmUiCiAgc3Ryb2tlPSJjdXJyZW50Q29sb3IiCiAgc3Ryb2tlLXdpZHRoPSIyIgogIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIKICBzdHJva2UtbGluZWpvaW49InJvdW5kIgo+CiAgPHBhdGggZD0iTTEyIDNxMSA0IDQgNi41dDMgNS41YTEgMSAwIDAgMS0xNCAwIDUgNSAwIDAgMSAxLTMgMSAxIDAgMCAwIDUgMGMwLTItMS41LTMtMS41LTVxMC0yIDIuNS00IiAvPgo8L3N2Zz4K)"></span>5 días seguidos</span><span class="pill">4 lecturas</span></div>
+  <div style="display:grid;gap:10px;margin-top:14px">
+    <div class="toast" role="status">Lectura guardada en tu diario</div>
+    <div class="toast err" role="alert">No pudimos completar la lectura. Te hemos devuelto tu crédito.</div>
+  </div>
+  <div class="panel" style="text-align:center;margin-top:14px"><div style="font-size:34px;color:var(--luna-accent)">☾</div><p style="margin:6px 0 14px">Tu diario está esperando tu primera pregunta</p><button class="btn primary">Hacer mi primera pregunta</button></div>
+</main>
+<nav class="tabbar" aria-label="Principal">
+  <a href="#" aria-current="page"><span class="ico" style="--i:url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjg3LjAgLSBJU0MgLS0+CjxzdmcKICBjbGFzcz0ibHVjaWRlIGx1Y2lkZS1zdW4iCiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iY3VycmVudENvbG9yIgogIHN0cm9rZS13aWR0aD0iMiIKICBzdHJva2UtbGluZWNhcD0icm91bmQiCiAgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIKPgogIDxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjQiIC8+CiAgPHBhdGggZD0iTTEyIDJ2MiIgLz4KICA8cGF0aCBkPSJNMTIgMjB2MiIgLz4KICA8cGF0aCBkPSJtNC45MyA0LjkzIDEuNDEgMS40MSIgLz4KICA8cGF0aCBkPSJtMTcuNjYgMTcuNjYgMS40MSAxLjQxIiAvPgogIDxwYXRoIGQ9Ik0yIDEyaDIiIC8+CiAgPHBhdGggZD0iTTIwIDEyaDIiIC8+CiAgPHBhdGggZD0ibTYuMzQgMTcuNjYtMS40MSAxLjQxIiAvPgogIDxwYXRoIGQ9Im0xOS4wNyA0LjkzLTEuNDEgMS40MSIgLz4KPC9zdmc+Cg==)"></span>Hoy</a>
+  <a href="#"><span class="ico" style="--i:url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjg3LjAgLSBJU0MgLS0+CjxzdmcKICBjbGFzcz0ibHVjaWRlIGx1Y2lkZS1zcGFya2xlcyIKICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgd2lkdGg9IjI0IgogIGhlaWdodD0iMjQiCiAgdmlld0JveD0iMCAwIDI0IDI0IgogIGZpbGw9Im5vbmUiCiAgc3Ryb2tlPSJjdXJyZW50Q29sb3IiCiAgc3Ryb2tlLXdpZHRoPSIyIgogIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIKICBzdHJva2UtbGluZWpvaW49InJvdW5kIgo+CiAgPHBhdGggZD0iTTExLjAxNyAyLjgxNGExIDEgMCAwIDEgMS45NjYgMGwxLjA1MSA1LjU1OGEyIDIgMCAwIDAgMS41OTQgMS41OTRsNS41NTggMS4wNTFhMSAxIDAgMCAxIDAgMS45NjZsLTUuNTU4IDEuMDUxYTIgMiAwIDAgMC0xLjU5NCAxLjU5NGwtMS4wNTEgNS41NThhMSAxIDAgMCAxLTEuOTY2IDBsLTEuMDUxLTUuNTU4YTIgMiAwIDAgMC0xLjU5NC0xLjU5NGwtNS41NTgtMS4wNTFhMSAxIDAgMCAxIDAtMS45NjZsNS41NTgtMS4wNTFhMiAyIDAgMCAwIDEuNTk0LTEuNTk0eiIgLz4KICA8cGF0aCBkPSJNMjAgMnY0IiAvPgogIDxwYXRoIGQ9Ik0yMiA0aC00IiAvPgogIDxjaXJjbGUgY3g9IjQiIGN5PSIyMCIgcj0iMiIgLz4KPC9zdmc+Cg==)"></span>Preguntar</a>
+  <a href="#"><span class="ico" style="--i:url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjg3LjAgLSBJU0MgLS0+CjxzdmcKICBjbGFzcz0ibHVjaWRlIGx1Y2lkZS1ib29rLW9wZW4iCiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iY3VycmVudENvbG9yIgogIHN0cm9rZS13aWR0aD0iMiIKICBzdHJva2UtbGluZWNhcD0icm91bmQiCiAgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIKPgogIDxwYXRoIGQ9Ik0xMiA1djE2IiAvPgogIDxwYXRoIGQ9Ik0yMC4wMDEgMTlBMiAyIDAgMCAwIDIyIDE3VjVhMiAyIDAgMCAwLTEuOTk5LTJMMTYgMy4wMDJBNSA1IDAgMCAwIDEyIDVhNSA1IDAgMCAwLTQtMkg0YTIgMiAwIDAgMC0yIDJ2MTJhMiAyIDAgMCAwIDEuOTk5IDJIOGE1IDUgMCAwIDEgNCAyIDUgNSAwIDAgMSA0LTJ6IiAvPgo8L3N2Zz4K)"></span>Diario</a>
+  <a href="#"><span class="ico" style="--i:url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjg3LjAgLSBJU0MgLS0+CjxzdmcKICBjbGFzcz0ibHVjaWRlIGx1Y2lkZS1tb29uIgogIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIKICB3aWR0aD0iMjQiCiAgaGVpZ2h0PSIyNCIKICB2aWV3Qm94PSIwIDAgMjQgMjQiCiAgZmlsbD0ibm9uZSIKICBzdHJva2U9ImN1cnJlbnRDb2xvciIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNMjAuOTg1IDEyLjQ4NmE5IDkgMCAxIDEtOS40NzMtOS40NzJjLjQwNS0uMDIyLjYxNy40Ni40MDIuODAzYTYgNiAwIDAgMCA4LjI2OCA4LjI2OGMuMzQ0LS4yMTUuODI1LS4wMDQuODAzLjQwMSIgLz4KPC9zdmc+Cg==)"></span>Cartas</a>
+  <a href="#"><span class="ico" style="--i:url(data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjg3LjAgLSBJU0MgLS0+CjxzdmcKICBjbGFzcz0ibHVjaWRlIGx1Y2lkZS11c2VyIgogIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIKICB3aWR0aD0iMjQiCiAgaGVpZ2h0PSIyNCIKICB2aWV3Qm94PSIwIDAgMjQgMjQiCiAgZmlsbD0ibm9uZSIKICBzdHJva2U9ImN1cnJlbnRDb2xvciIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNMTkgMjF2LTJhNCA0IDAgMCAwLTQtNEg5YTQgNCAwIDAgMC00IDR2MiIgLz4KICA8Y2lyY2xlIGN4PSIxMiIgY3k9IjciIHI9IjQiIC8+Cjwvc3ZnPgo=)"></span>Cuenta</a>
+</nav>
+</body>
+</html>

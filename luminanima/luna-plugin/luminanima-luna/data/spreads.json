@@ -1,0 +1,22 @@
+[
+ {
+  "slug": "pasado-presente-futuro",
+  "name": "Pasado, presente y futuro",
+  "topic": "general",
+  "tier": "free",
+  "positions": [
+   {
+    "i": 0,
+    "label": "Pasado"
+   },
+   {
+    "i": 1,
+    "label": "Presente"
+   },
+   {
+    "i": 2,
+    "label": "Futuro"
+   }
+  ]
+ }
+]
