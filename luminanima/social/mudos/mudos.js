@@ -125,11 +125,27 @@ function scene(d) {
 }
 
 // Voz encima de la música: cada frase empieza 0,25 s después de su tramo; música más baja.
-function mixVoice(music, A, lines, out) {
+// Efectos de sonido (SFX=1): kit de social/sfx/kit (Earshot y Openverse CC0), colocados en los cambios de escena.
+const SFXDIR = path.join(__dirname, '..', 'sfx', 'kit');
+function sfxEvents(d, A) {
+  if (!process.env.SFX) return [];
+  const ev = [], n = A.length;
+  for (let k = 1; k < n - 1; k++) ev.push(['whoosh.wav', A[k] - 0.12, 0.5]);       // cambio de escena
+  if (d.tipo === 'elige') { ev.push(['sparkle.wav', 0.25, 0.35]); for (let k = 1; k <= 3; k++) ev.push(['carta.wav', A[k] + 0.55, 0.8]); }
+  if (d.tipo === 'lista') for (let k = 1; k < n - 2; k++) ev.push(['carta.wav', A[k] + 0.3, 0.6]);
+  if (d.tipo === 'diario') ev.push(['carta.wav', 1.4, 0.8]);
+  ev.push(['campana.wav', A[n - 1] + 0.1, 0.45]);                                      // llamada final
+  return ev.filter((e) => e[1] >= 0);
+}
+function mixVoice(music, A, lines, out, ev = []) {
   const args = ['-y', '-loglevel', 'error', '-i', music];
   lines.forEach((f) => args.push('-i', f));
+  ev.forEach((e) => args.push('-i', path.join(SFXDIR, e[0])));
   const parts = lines.map((_, k) => `[${k + 1}:a]aresample=44100,adelay=${Math.round((A[k] + 0.25) * 1000)}:all=1[v${k}]`);
-  const fc = parts.join(';') + `;${lines.map((_, k) => `[v${k}]`).join('')}amix=inputs=${lines.length}:normalize=0,loudnorm=I=-15:TP=-1.5[vo];[0:a]volume=0.45[mu];[mu][vo]amix=inputs=2:normalize=0:duration=first[m]`;
+  const L = lines.length;
+  const sp = ev.map((e, j) => `[${L + 1 + j}:a]aresample=44100,aformat=channel_layouts=stereo,volume=${e[2]},adelay=${Math.round(e[1] * 1000)}:all=1[s${j}]`);
+  const sfx = ev.length ? ';' + sp.join(';') + `;${ev.map((_, j) => `[s${j}]`).join('')}amix=inputs=${ev.length}:normalize=0[fx]` : '';
+  const fc = parts.join(';') + sfx + `;${lines.map((_, k) => `[v${k}]`).join('')}amix=inputs=${lines.length}:normalize=0,loudnorm=I=-15:TP=-1.5[vo];[0:a]volume=0.45[mu];[mu][vo]${ev.length ? '[fx]' : ''}amix=inputs=${ev.length ? 3 : 2}:normalize=0:duration=first,loudnorm=I=-14:TP=-2:LRA=11[m]`;
   args.push('-filter_complex', fc, '-map', '[m]', '-c:a', 'aac', '-b:a', '192k', out);
   execFileSync('ffmpeg', args);
 }
@@ -141,7 +157,7 @@ async function make(d) {
   fs.writeFileSync(html, PAGE + '<script>' + js + '</script>');
   const aac = path.join(OUT, tag + '.m4a');
   music(dur, d.n, aac);
-  if (VOZ) { const mixed = path.join(OUT, tag + '-voz.m4a'); mixVoice(aac, A, lines, mixed); fs.renameSync(mixed, aac); }
+  if (VOZ) { const mixed = path.join(OUT, tag + '-voz.m4a'); mixVoice(aac, A, lines, mixed, sfxEvents(d, A)); fs.renameSync(mixed, aac); }
   if (process.env.STILLS) {
     const { chromium } = require('playwright');
     const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: W, height: H } });
@@ -159,7 +175,7 @@ async function make(d) {
   await p.evaluate(() => document.fonts.ready);
   await p.evaluate(() => window.render(0));
   await p.waitForTimeout(800);
-  const mp4 = path.join(OUT, tag + (VOZ ? '-voz' : '') + '.mp4');
+  const mp4 = path.join(OUT, tag + (VOZ ? '-voz' : '') + (process.env.SFX ? '-sfx' : '') + '.mp4');
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-', '-i', aac,
     '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-t', dur.toFixed(2), '-movflags', '+faststart', mp4]);
   const frames = Math.ceil(dur * FPS);
