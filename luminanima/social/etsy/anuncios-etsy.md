@@ -48,7 +48,7 @@ Una guía práctica en PDF para vivir el ciclo lunar: qué hacer en luna nueva, 
 • Todo el contenido está EN ESPAÑOL.
 
 💜 SOBRE LUMINANIMA
-Guías creadas por Luminanima (luminanima.com): espiritualidad práctica, sin miedo ni promesas mágicas. El tarot, la astrología y los rituales se presentan como herramientas de reflexión y bienestar, no como predicción ni sustituto de ayuda profesional.
+Guías creadas por Luminanima: espiritualidad práctica, sin miedo ni promesas mágicas. El tarot, la astrología y los rituales se presentan como herramientas de reflexión y bienestar, no como predicción ni sustituto de ayuda profesional.
 
 ⚖️ Uso personal. No se permite revender ni compartir el archivo. Por ser un producto digital descargable, no se aceptan devoluciones una vez descargado; si tienes cualquier problema con el archivo, escríbeme y lo soluciono.
 ```
@@ -91,7 +91,7 @@ Recibes 4 versiones: España, México, Colombia y Argentina. Elige la tuya (o im
 • Todo el contenido está EN ESPAÑOL.
 
 💜 SOBRE LUMINANIMA
-Guías creadas por Luminanima (luminanima.com): espiritualidad práctica, sin miedo ni promesas mágicas. El tarot, la astrología y los rituales se presentan como herramientas de reflexión y bienestar, no como predicción ni sustituto de ayuda profesional.
+Guías creadas por Luminanima: espiritualidad práctica, sin miedo ni promesas mágicas. El tarot, la astrología y los rituales se presentan como herramientas de reflexión y bienestar, no como predicción ni sustituto de ayuda profesional.
 
 ⚖️ Uso personal. No se permite revender ni compartir el archivo. Por ser un producto digital descargable, no se aceptan devoluciones una vez descargado; si tienes cualquier problema con el archivo, escríbeme y lo soluciono.
 ```
@@ -133,7 +133,7 @@ Un diario guiado con un tema para cada una de las 13 lunas de 2027 (comienzos, a
 • Todo el contenido está EN ESPAÑOL.
 
 💜 SOBRE LUMINANIMA
-Guías creadas por Luminanima (luminanima.com): espiritualidad práctica, sin miedo ni promesas mágicas. El tarot, la astrología y los rituales se presentan como herramientas de reflexión y bienestar, no como predicción ni sustituto de ayuda profesional.
+Guías creadas por Luminanima: espiritualidad práctica, sin miedo ni promesas mágicas. El tarot, la astrología y los rituales se presentan como herramientas de reflexión y bienestar, no como predicción ni sustituto de ayuda profesional.
 
 ⚖️ Uso personal. No se permite revender ni compartir el archivo. Por ser un producto digital descargable, no se aceptan devoluciones una vez descargado; si tienes cualquier problema con el archivo, escríbeme y lo soluciono.
 ```
@@ -173,7 +173,7 @@ pack lunar, rituales lunares, calendario lunar, diario lunar, luna llena, luna n
 • Todo el contenido está EN ESPAÑOL.
 
 💜 SOBRE LUMINANIMA
-Guías creadas por Luminanima (luminanima.com): espiritualidad práctica, sin miedo ni promesas mágicas. El tarot, la astrología y los rituales se presentan como herramientas de reflexión y bienestar, no como predicción ni sustituto de ayuda profesional.
+Guías creadas por Luminanima: espiritualidad práctica, sin miedo ni promesas mágicas. El tarot, la astrología y los rituales se presentan como herramientas de reflexión y bienestar, no como predicción ni sustituto de ayuda profesional.
 
 ⚖️ Uso personal. No se permite revender ni compartir el archivo. Por ser un producto digital descargable, no se aceptan devoluciones una vez descargado; si tienes cualquier problema con el archivo, escríbeme y lo soluciono.
 ```
@@ -218,7 +218,7 @@ Las ilustraciones son del tarot clásico de Pamela Colman Smith (1909), de domin
 • Todo el contenido está EN ESPAÑOL.
 
 💜 SOBRE LUMINANIMA
-Guías creadas por Luminanima (luminanima.com): espiritualidad práctica, sin miedo ni promesas mágicas. El tarot, la astrología y los rituales se presentan como herramientas de reflexión y bienestar, no como predicción ni sustituto de ayuda profesional.
+Guías creadas por Luminanima: espiritualidad práctica, sin miedo ni promesas mágicas. El tarot, la astrología y los rituales se presentan como herramientas de reflexión y bienestar, no como predicción ni sustituto de ayuda profesional.
 
 ⚖️ Uso personal. No se permite revender ni compartir el archivo. Por ser un producto digital descargable, no se aceptan devoluciones una vez descargado; si tienes cualquier problema con el archivo, escríbeme y lo soluciono.
 ```
@@ -258,7 +258,7 @@ tiradas de tarot, tarot spreads, tarot en español, tirada amor, tarot principia
 • Todo el contenido está EN ESPAÑOL.
 
 💜 SOBRE LUMINANIMA
-Guías creadas por Luminanima (luminanima.com): espiritualidad práctica, sin miedo ni promesas mágicas. El tarot, la astrología y los rituales se presentan como herramientas de reflexión y bienestar, no como predicción ni sustituto de ayuda profesional.
+Guías creadas por Luminanima: espiritualidad práctica, sin miedo ni promesas mágicas. El tarot, la astrología y los rituales se presentan como herramientas de reflexión y bienestar, no como predicción ni sustituto de ayuda profesional.
 
 ⚖️ Uso personal. No se permite revender ni compartir el archivo. Por ser un producto digital descargable, no se aceptan devoluciones una vez descargado; si tienes cualquier problema con el archivo, escríbeme y lo soluciono.
 ```
@@ -299,7 +299,7 @@ Este diario es una práctica de bienestar y no sustituye la ayuda profesional.
 • Todo el contenido está EN ESPAÑOL.
 
 💜 SOBRE LUMINANIMA
-Guías creadas por Luminanima (luminanima.com): espiritualidad práctica, sin miedo ni promesas mágicas. El tarot, la astrología y los rituales se presentan como herramientas de reflexión y bienestar, no como predicción ni sustituto de ayuda profesional.
+Guías creadas por Luminanima: espiritualidad práctica, sin miedo ni promesas mágicas. El tarot, la astrología y los rituales se presentan como herramientas de reflexión y bienestar, no como predicción ni sustituto de ayuda profesional.
 
 ⚖️ Uso personal. No se permite revender ni compartir el archivo. Por ser un producto digital descargable, no se aceptan devoluciones una vez descargado; si tienes cualquier problema con el archivo, escríbeme y lo soluciono.
 ```
@@ -339,7 +339,7 @@ numerologia, numerologia 2027, año personal, numero de vida, año 11, numeros m
 • Todo el contenido está EN ESPAÑOL.
 
 💜 SOBRE LUMINANIMA
-Guías creadas por Luminanima (luminanima.com): espiritualidad práctica, sin miedo ni promesas mágicas. El tarot, la astrología y los rituales se presentan como herramientas de reflexión y bienestar, no como predicción ni sustituto de ayuda profesional.
+Guías creadas por Luminanima: espiritualidad práctica, sin miedo ni promesas mágicas. El tarot, la astrología y los rituales se presentan como herramientas de reflexión y bienestar, no como predicción ni sustituto de ayuda profesional.
 
 ⚖️ Uso personal. No se permite revender ni compartir el archivo. Por ser un producto digital descargable, no se aceptan devoluciones una vez descargado; si tienes cualquier problema con el archivo, escríbeme y lo soluciono.
 ```
@@ -379,7 +379,7 @@ horoscopo 2027, horoscopo, 12 signos, astrologia 2027, signos zodiaco, zodiaco, 
 • Todo el contenido está EN ESPAÑOL.
 
 💜 SOBRE LUMINANIMA
-Guías creadas por Luminanima (luminanima.com): espiritualidad práctica, sin miedo ni promesas mágicas. El tarot, la astrología y los rituales se presentan como herramientas de reflexión y bienestar, no como predicción ni sustituto de ayuda profesional.
+Guías creadas por Luminanima: espiritualidad práctica, sin miedo ni promesas mágicas. El tarot, la astrología y los rituales se presentan como herramientas de reflexión y bienestar, no como predicción ni sustituto de ayuda profesional.
 
 ⚖️ Uso personal. No se permite revender ni compartir el archivo. Por ser un producto digital descargable, no se aceptan devoluciones una vez descargado; si tienes cualquier problema con el archivo, escríbeme y lo soluciono.
 ```
@@ -420,7 +420,7 @@ limpieza energetica, limpiar energia casa, bendicion hogar, ritual casa, limpiez
 • Todo el contenido está EN ESPAÑOL.
 
 💜 SOBRE LUMINANIMA
-Guías creadas por Luminanima (luminanima.com): espiritualidad práctica, sin miedo ni promesas mágicas. El tarot, la astrología y los rituales se presentan como herramientas de reflexión y bienestar, no como predicción ni sustituto de ayuda profesional.
+Guías creadas por Luminanima: espiritualidad práctica, sin miedo ni promesas mágicas. El tarot, la astrología y los rituales se presentan como herramientas de reflexión y bienestar, no como predicción ni sustituto de ayuda profesional.
 
 ⚖️ Uso personal. No se permite revender ni compartir el archivo. Por ser un producto digital descargable, no se aceptan devoluciones una vez descargado; si tienes cualquier problema con el archivo, escríbeme y lo soluciono.
 ```
