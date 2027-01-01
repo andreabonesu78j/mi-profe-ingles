@@ -31,7 +31,7 @@ h1 i{font-style:italic;font-weight:300;color:#e2c47c}
 <div class="safe"><div class="k">GUÍAS Y DIARIOS PDF EN ESPAÑOL</div>
 <h1>Lumin<i>anima</i></h1>
 <div class="sub">Tarot · Rituales lunares · Astrología · Bienestar ✨</div>
-<div class="b">LUMINANIMA.COM</div></div></body></html>`;
+<div class="b">DESCARGA INMEDIATA · IMPRIMIBLE</div></div></body></html>`;
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 3360, height: 840 } });
