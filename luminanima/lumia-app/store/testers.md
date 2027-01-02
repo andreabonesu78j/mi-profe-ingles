@@ -24,3 +24,6 @@ https://play.google.com/store/apps/details?id=com.luminanima.lumiatarot
 🙏 Muy importante: no salgas de la prueba ni desinstales la app durante 14 días, y ábrela de vez en cuando.
 
 Si algo no funciona o tienes ideas, escríbeme. ¡Gracias de corazón! ✨
+
+## Si Google Play muestra un error o un satélite
+Google tarda hasta 24 horas en activar el acceso después del paso 2. Comprobar que Play Store usa el mismo Gmail del grupo (foto de perfil → cambiar de cuenta) y volver a intentarlo más tarde. Este aviso está también en luminanima.com/lumia.
